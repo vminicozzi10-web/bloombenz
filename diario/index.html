@@ -98,6 +98,7 @@ main{padding-block:18px 70px}
 
 <section class="view" id="v-panoramica">
   <div class="hero" id="hero"></div>
+  <div id="exe"></div>
   <div id="hit"></div>
   <div class="tape" id="tape"></div>
   <div class="kpis" id="kpis"></div>
@@ -115,7 +116,13 @@ main{padding-block:18px 70px}
 .rr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;grid-column:1/-1}
 .seg{border-radius:8px;padding:6px 9px;font-size:12px;border:1px solid var(--line);color:var(--mute);background:var(--card2)}
 .seg b{display:block;font-family:"Share Tech Mono",monospace;font-weight:400;font-size:13px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.seg.attivo{border-color:var(--or);background:rgba(255,107,26,.08)}.seg.eseguito{border-color:var(--te);background:rgba(42,191,176,.12)}
+.seg.attivo{border-color:var(--or);background:rgba(255,107,26,.08)}
+.seg.eseguito{border-color:#22C55E;background:rgba(34,197,94,.18);color:#bbf7d0}.seg.eseguito b{color:#f0fdf4}
+.exe{display:flex;gap:12px;align-items:flex-start;background:rgba(34,197,94,.10);border:1px solid rgba(34,197,94,.5);border-radius:var(--r);padding:12px 14px;margin-bottom:12px;font-size:14px}
+.exe .ic{flex:none;width:24px;height:24px;border-radius:50%;background:#22C55E;color:#04140a;display:grid;place-items:center;font-weight:700;font-size:14px}
+.exe ul{margin:2px 0 0;padding:0;list-style:none;display:grid;gap:3px}.exe li b{color:#bbf7d0}.exe .mono{font-family:"Share Tech Mono",monospace}
+.exe.nuovo{animation:lampo 1.2s ease 3}@keyframes lampo{50%{box-shadow:0 0 0 4px rgba(34,197,94,.35)}}
+.toast.ok{border-color:#22C55E;background:#0d2416;color:#dcfce7}
 .cnt{font-family:"Share Tech Mono",monospace;font-size:13px;color:var(--mute);white-space:nowrap}
 .leg{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--mute);margin-top:12px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px;border:1px solid var(--line)}
@@ -250,6 +257,7 @@ const it=s=>s?pd(s).toLocaleDateString('it-IT'):'—';
 const today=new Date();today.setHours(0,0,0,0);
 const days=s=>Math.round((pd(s)-today)/864e5);
 const uid=()=>(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2)).replace(/-/g,'').slice(0,16);
+let visti=null,nuoviEseguiti=new Set();
 const S={conto:{},titoli:[],ordini:[],posizioni:[],eventi:[],registro:[],chiuse:[],storico:[],px:{},fx:null,pxAt:null};
 let db=null;
 
@@ -305,6 +313,11 @@ function render(){
      <div class="dl"><span>Ultima seduta <b class="${D.d<0?'neg':'pos'}">${ready&&D.ok?esc(eur(D.d))+' ('+(D.d>=0?'+':'')+num(dp,2)+'%)':'…'}</b></span><span>Totale P/L <b class="${T.pltot<0?'neg':'pos'}">${ready?esc(eur(T.pltot)):'…'}</b></span></div>
      <div class="s">${ready?'Aggiornato alle '+S.pxAt.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})+' · USA in tempo reale, Milano ~15 min':'Attendo i prezzi…'} · stima, scarto di pochi euro da DeGiro</div></div>
    <div>${chart(T)}</div>`;
+  const oggi=ymd(new Date()),ieri=ymd(new Date(Date.now()-864e5));
+  const quando=d=>d===oggi?'oggi':d===ieri?'ieri':'il '+esc(it(d));
+  const recenti=[...S.ordini.filter(o=>o.stato==='eseguito'&&o.ed&&(Date.now()-pd(o.ed))<3*864e5).map(o=>({d:o.ed,h:`<b>${esc(o.t)}</b> rata ${esc(o.rata)} · acquistate ${esc(o.q)} @ <span class="mono">${esc(fm(o.ep,o.cur))}</span>`})),
+    ...S.chiuse.filter(c=>c.d&&(Date.now()-pd(c.d))<3*864e5).map(c=>({d:c.d,h:`<b>${esc(c.t)}</b> · vendute ${esc(c.q)} @ <span class="mono">${esc(fm(c.pu,c.cur))}</span> · P/L <span class="mono">${esc(eur(c.lordo))}</span>`}))].sort((a,b)=>b.d.localeCompare(a.d));
+  $('exe').innerHTML=recenti.length?`<div class="exe${nuoviEseguiti.size?' nuovo':''}"><span class="ic">✓</span><div><b>Ordini eseguiti</b><ul>${recenti.map(r=>`<li>${quando(r.d)}: ${r.h}</li>`).join('')}</ul></div></div>`:'';
   const hits=act.filter(o=>{const n=priceOf(o.t);return n!=null&&n<=o.p});
   $('hit').innerHTML=hits.length?`<div class="hit"><span>⚠</span><span>Limite raggiunto: ${hits.map(o=>`<b>${esc(o.t)}</b> rata ${esc(o.rata)} (${esc(o.q)} @ ${esc(fm(o.p,o.cur))}, ora ${esc(fm(priceOf(o.t),o.cur))})`).join(' · ')}. Se su DeGiro risulta eseguito premi <b>Eseguito</b>, così il saldo resta giusto. <a href="#ordini">Vai agli ordini →</a></span></div>`:'';
 
@@ -316,7 +329,7 @@ function render(){
   $('tetto').textContent='tetto € '+num(S.titoli.filter(t=>t.tipo==='cassettista').reduce((a,t)=>a+(+t.tetto||0),0),0);
   $('plan').innerHTML=S.titoli.filter(t=>t.tipo==='cassettista').map(t=>{const o=S.ordini.filter(x=>x.t===t.id&&x.stato!=='cancellato').sort((a,b)=>a.rata-b.rata);
     const tot=o.reduce((a,x)=>a+x.q,0)+(+t.r3q||0),done=o.filter(x=>x.stato==='eseguito').reduce((a,x)=>a+x.q,0);
-    const seg=x=>`<div class="seg ${x.stato}">Rata ${x.rata} · ${x.stato==='eseguito'?'eseguita':'attiva'}<b>${x.q} @ ${esc(fm(x.stato==='eseguito'?x.ep:x.p,x.cur))}</b></div>`;
+    const seg=x=>`<div class="seg ${x.stato}">${x.stato==='eseguito'?'✓ ':''}Rata ${x.rata} · ${x.stato==='eseguito'?'eseguita':'attiva'}<b>${x.q} @ ${esc(fm(x.stato==='eseguito'?x.ep:x.p,x.cur))}</b></div>`;
     return `<div class="prow"><div class="tk">${esc(t.id)}<small>${esc(t.nome)} · tetto € ${num(+t.tetto,0)}</small></div><span class="cnt">${done}/${tot} az.</span><div class="rr">${o.map(seg).join('')}<div class="seg">Rata 3<b>${esc(t.r3q||'—')} az. dopo i conti</b></div></div></div>`}).join('')||'<p class="msg">Nessun titolo nel piano.</p>';
   const evs=allEvents();
   $('up').innerHTML=evs.filter(e=>days(e.d)>=0).slice(0,6).map(evItem).join('')||'<li style="display:block" class="mute">Nessuna scadenza.</li>';
@@ -368,7 +381,7 @@ const val=k=>{const el=$('f_'+k);return el?el.value.trim():''};
 const nv=k=>{const v=parseFloat(val(k).replace(',','.'));return isNaN(v)?null:v};
 $('ds').onclick=async()=>{if(!onSave)return;$('ds').disabled=true;try{const msg=await onSave();if(msg){$('de').textContent=msg}else close()}catch(e){$('de').textContent='Non salvato: '+(e&&e.message||e)}finally{$('ds').disabled=false}};
 let undo=null;
-function toast(t,u){$('tt').textContent=t;undo=u;$('tu').style.display=u?'':'none';$('toast').classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>$('toast').classList.remove('on'),6000)}
+function toast(t,u,cls){$('tt').textContent=t;undo=u;$('tu').style.display=u?'':'none';$('toast').className='toast on'+(cls?' '+cls:'');clearTimeout(toast.h);toast.h=setTimeout(()=>$('toast').className='toast',cls?10000:6000)}
 $('tu').onclick=async()=>{const u=undo;undo=null;$('toast').classList.remove('on');if(u)await u()};
 const put=(p,d)=>db.doc(p).set(d);
 const note=(tipo,testo)=>put('registro/'+uid(),{ts:new Date().toISOString(),autore:'Vincenzo',tipo,testo});
@@ -430,7 +443,12 @@ async function flush(){if(busy||!queue.length)return;busy=true;const ops=queue;q
     if(!j.ok)throw new Error(j.err==='token'?'codice non valido':j.err);apply(j)}
   catch(e){queue=ops.concat(queue);toast('Non salvato ('+(e.message||e)+'): riprovo tra poco');setTimeout(flush,8000)}
   finally{busy=false;if(queue.length)flush()}}
-function apply(j){const d=j.data||{};COLS.forEach(c=>S[c]=d[c]||[]);S.conto=(d.conto||[]).find(x=>x.id==='main')||{};
+function apply(j){const d=j.data||{};COLS.forEach(c=>S[c]=d[c]||[]);
+  const ids=new Set([...S.ordini.filter(o=>o.stato==='eseguito').map(o=>'o'+o.id),...S.chiuse.map(c=>'c'+c.id)]);
+  nuoviEseguiti=new Set(visti?[...ids].filter(x=>!visti.has(x)):[]);visti=ids;
+  if(nuoviEseguiti.size){const o=S.ordini.find(x=>nuoviEseguiti.has('o'+x.id)),c=S.chiuse.find(x=>nuoviEseguiti.has('c'+x.id));
+    toast(o?`✓ Ordine eseguito: ${o.t} rata ${o.rata}, ${o.q} @ ${fm(o.ep,o.cur)}`:`✓ Vendita eseguita: ${c.t}, ${c.q} @ ${fm(c.pu,c.cur)}`,null,'ok');
+    try{navigator.vibrate&&navigator.vibrate([120,80,120])}catch(e){}}S.conto=(d.conto||[]).find(x=>x.id==='main')||{};
   S.px=j.px||{};S.fx=S.px['FX:EURUSD']?S.px['FX:EURUSD'].close:null;S.pxAt=j.pxTs?new Date(j.pxTs):null;
   liveState();render()}
 async function leggi(r){const t=r.headers.get('content-type')||'';if(r.redirected||!t.includes('json')){sessione();throw new Error('sessione scaduta')}return r.json()}
@@ -440,7 +458,7 @@ async function load(){if(queue.length||busy)return;
     if(!j.ok){$('boot').style.display='';$('boot').textContent='Il foglio non risponde ('+j.err+').';return}
     apply(j)}
   catch(e){if(String(e.message).includes('sessione'))return;$('livebox').className='livebox err';$('livetxt').textContent='Senza connessione: riprovo tra un minuto';if(!S.titoli.length){$('boot').style.display='';$('boot').textContent='Non riesco a collegarmi al diario. Controlla la connessione.'}}}
-load();setInterval(()=>{if(document.visibilityState==='visible')load()},60000);
+load();setInterval(()=>{if(document.visibilityState==="visible")load()},30000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load()});
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
