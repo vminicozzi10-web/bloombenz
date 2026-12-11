@@ -9,7 +9,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Diario">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -74,10 +74,7 @@ main{padding-block:18px 70px}
 .ph a,.ph .mute{font-size:13px;color:var(--mute);text-decoration:none}
 .two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px;margin-top:12px}
 .msg{padding:14px;border:1px dashed var(--line);border-radius:10px;color:var(--mute);font-size:14px;margin:0}
-.login{max-width:340px;margin:8vh auto;display:grid;gap:12px;text-align:center;justify-items:center}
-.login[hidden]{display:none}.login img{border-radius:22px}.login p{margin:0;font-size:14px}
-.login input{font:22px "Share Tech Mono",monospace;text-align:center;letter-spacing:.3em;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;width:100%;min-height:52px}
-.login .btn{width:100%;min-height:48px}
+
 @media(max-width:820px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:18px;align-items:center;background:linear-gradient(135deg,rgba(255,107,26,.07),rgba(17,17,19,0) 55%),var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-bottom:12px}
 .hero .l{font-size:12px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:7px}
@@ -97,7 +94,7 @@ main{padding-block:18px 70px}
 </style>
 <main class="wrap">
 <p class="msg" id="boot">Carico il diario…</p>
-<form class="login" id="login" hidden><img src="icon-512.png" alt="" width="96" height="96"><h2>Diario DeGiro</h2><p class="mute">Scrivi il codice d'accesso. Lo chiede una volta sola su questo telefono.</p><input id="pin" inputmode="numeric" autocomplete="one-time-code" placeholder="Codice"><button class="btn" type="submit">Entra</button><p class="err" id="pinerr"></p></form>
+
 
 <section class="view" id="v-panoramica">
   <div class="hero" id="hero"></div>
@@ -423,27 +420,26 @@ const route=()=>{const h=location.hash.slice(1);const v=views.includes(h)?h:'pan
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();
 
 /* ---------- archivio: Google Fogli tramite Apps Script ---------- */
-const API='https://script.google.com/macros/s/AKfycbwLk3fD1_jHoa7r5IXj42igcWfH912PWH-H75ec3TYSG2JI_2kGOMz3fvsXWcoSz7u2oA/exec';
+const API='/diario/api'; // il Worker di bloombenz fa da ponte verso il foglio GUARDIAN (solo dopo il login)
 const COLS=['titoli','ordini','posizioni','eventi','registro','chiuse','storico'];
-let TOK='491081'; // codice interno tra pagina e foglio: non va inserito a mano
 let queue=[],qt=null,busy=false;
 db={doc:p=>({set:d=>enqueue({op:'set',path:p,data:d}),delete:()=>enqueue({op:'delete',path:p})})};
 function enqueue(op){queue.push(op);clearTimeout(qt);qt=setTimeout(flush,250);return Promise.resolve()}
 async function flush(){if(busy||!queue.length)return;busy=true;const ops=queue;queue=[];
-  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({token:TOK,ops})});const j=await r.json();
+  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},credentials:'same-origin',body:JSON.stringify({ops})});const j=await leggi(r);
     if(!j.ok)throw new Error(j.err==='token'?'codice non valido':j.err);apply(j)}
   catch(e){queue=ops.concat(queue);toast('Non salvato ('+(e.message||e)+'): riprovo tra poco');setTimeout(flush,8000)}
   finally{busy=false;if(queue.length)flush()}}
 function apply(j){const d=j.data||{};COLS.forEach(c=>S[c]=d[c]||[]);S.conto=(d.conto||[]).find(x=>x.id==='main')||{};
   S.px=j.px||{};S.fx=S.px['FX:EURUSD']?S.px['FX:EURUSD'].close:null;S.pxAt=j.pxTs?new Date(j.pxTs):null;
-  $('login').hidden=true;liveState();render()}
-async function load(){if(!TOK){askTok();return}if(queue.length||busy)return;
-  try{const r=await fetch(API+'?a=all&token='+encodeURIComponent(TOK),{cache:'no-store'});const j=await r.json();
+  liveState();render()}
+async function leggi(r){const t=r.headers.get('content-type')||'';if(r.redirected||!t.includes('json')){sessione();throw new Error('sessione scaduta')}return r.json()}
+function sessione(){$('boot').style.display='';$('boot').innerHTML='Sessione scaduta: <a href="/login" style="color:var(--or)">rientra con Google</a> e riapri il diario.'}
+async function load(){if(queue.length||busy)return;
+  try{const r=await fetch(API,{cache:'no-store',credentials:'same-origin'});const j=await leggi(r);
     if(!j.ok){$('boot').style.display='';$('boot').textContent='Il foglio non risponde ('+j.err+').';return}
     apply(j)}
-  catch(e){$('livebox').className='livebox err';$('livetxt').textContent='Senza connessione: riprovo tra un minuto';if(!S.titoli.length){$('boot').style.display='';$('boot').textContent='Non riesco a collegarmi al diario. Controlla la connessione.'}}}
-function askTok(msg){$('boot').style.display='none';views.forEach(n=>$('v-'+n).classList.remove('on'));$('login').hidden=false;$('pinerr').textContent=msg||'';$('pin').focus()}
-$('login').addEventListener('submit',e=>{e.preventDefault();const v=$('pin').value.trim();if(!v)return;TOK=v;try{localStorage.setItem('diarioTok',v)}catch(er){}$('login').hidden=true;$('boot').style.display='';$('boot').textContent='Carico il diario…';route();load()});
+  catch(e){if(String(e.message).includes('sessione'))return;$('livebox').className='livebox err';$('livetxt').textContent='Senza connessione: riprovo tra un minuto';if(!S.titoli.length){$('boot').style.display='';$('boot').textContent='Non riesco a collegarmi al diario. Controlla la connessione.'}}}
 load();setInterval(()=>{if(document.visibilityState==='visible')load()},60000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load()});
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
