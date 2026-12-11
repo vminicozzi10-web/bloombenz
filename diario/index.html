@@ -91,6 +91,9 @@ main{padding-block:18px 70px}
 /* grafici a linea: conto e titoli */
 .lc-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--mute)}
 .lc-head b{font-family:"Share Tech Mono",monospace;font-weight:400;font-size:15px}
+.lc-mode{display:inline-flex;background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:2px;gap:2px}
+.lc-mode button{font:500 12.5px "DM Sans",sans-serif;color:var(--mute);background:transparent;border:0;border-radius:7px;padding:5px 11px;min-height:30px}
+.lc-mode button.on{background:#2a2a2e;color:#fff}
 .lc-tabs{display:flex;gap:4px;margin:8px 0 6px;overflow-x:auto;scrollbar-width:none}
 .lc-tabs button{flex:none;font:500 13px "DM Sans",sans-serif;color:var(--mute);background:transparent;border:1px solid transparent;border-radius:8px;padding:5px 10px;min-height:34px}
 @media(max-width:560px){.lc-tabs{gap:2px}.lc-tabs button{flex:1 1 0;padding:5px 2px;font-size:12.5px}}
@@ -123,7 +126,7 @@ a.sm{display:inline-flex;align-items:center;text-decoration:none}
 
 <section class="view" id="v-panoramica">
   <div class="hero"><div id="heroL"></div>
-    <div class="acct"><div class="lc-head"><span>Andamento del conto</span><span id="acVar"></span></div>
+    <div class="acct"><div class="lc-head"><span class="lc-mode" id="acMode" role="group" aria-label="Cosa mostrare"></span><span id="acVar"></span></div>
       <div class="lc-tabs" id="acTabs" role="tablist" aria-label="Periodo"></div>
       <div class="lc-box" id="acBox"><svg aria-hidden="true"></svg><div class="lc-tip"></div></div>
       <div class="lc-note" id="acNote"></div></div></div>
@@ -361,10 +364,15 @@ function totals(){let val=0,pl=0,ok=true;for(const p of S.posizioni){const c=pos
   const liq=+S.conto.liquidita||0;return {val,pl,ok,tot:liq+val,pltot:(+S.conto.plChiuso||0)+pl}}
 /* variazione dell'ultima seduta: prezzo e cambio rispetto alla chiusura precedente */
 function dayCalc(){let d=0,ok=true;const fq=S.px['FX:EURUSD'];
+  const oggi=ymd(new Date());
   for(const p of S.posizioni){const q=S.px[symOf(p.t)];if(!q||!isFinite(q.close)){ok=false;continue}
-    const ch=isFinite(q.change)?q.change:0,prevPx=q.close/(1+ch/100);
-    if(p.cur==='USD'){if(!S.fx){ok=false;continue}const prevFx=S.fx/(1+((fq&&isFinite(fq.change))?fq.change:0)/100);d+=q.close*p.q/S.fx-prevPx*p.q/prevFx}
-    else d+=(q.close-prevPx)*p.q}
+    const ch=isFinite(q.change)?q.change:0,prevPx=q.close/(1+ch/100),usd=p.cur==='USD';
+    if(usd&&!S.fx){ok=false;continue}
+    // come DeGiro: le azioni comprate oggi contano dal prezzo d'acquisto (con le commissioni), le altre dalla chiusura di ieri
+    const buys=S.ordini.filter(o=>o.t===p.t&&o.stato==='eseguito'&&o.ed===oggi);
+    const qt=Math.min(p.q,buys.reduce((a,o)=>a+(+o.q||0),0)),spesaT=buys.reduce((a,o)=>a+(+o.ep||+o.p)*(+o.q||0)/(usd?(+o.fx||S.fx):1)+(+o.costi||0),0),qv=p.q-qt;
+    if(usd){const prevFx=S.fx/(1+((fq&&isFinite(fq.change))?fq.change:0)/100);d+=q.close*qv/S.fx-prevPx*qv/prevFx+q.close*qt/S.fx-spesaT}
+    else d+=(q.close-prevPx)*qv+q.close*qt-spesaT}
   return {d,ok}}
 /* ---------- grafico a linea (conto e titoli) ---------- */
 const PCT=n=>(n>=0?'+':'−')+num(Math.abs(n))+'%';
@@ -403,28 +411,35 @@ function lineChart(box,s,o){
 const dlab=d=>pd(d).toLocaleDateString('it-IT',{day:'2-digit',month:'short',year:'2-digit'});
 
 /* ---------- andamento del conto con i periodi ---------- */
-let acPer='Tutto';
+let acPer='Tutto',acMode='pl';try{acMode=localStorage.getItem('acMode')||'pl'}catch(e){}
 const AC_P=[['1S',7],['1M',31],['3M',92],['YTD','ytd'],['1A',366],['Tutto',null]];
-function flussi(dopo){return S.movimenti.filter(m=>m.d>dopo&&(m.tipo==='deposito'||m.tipo==='prelievo')).reduce((a,m)=>a+(m.tipo==='deposito'?1:-1)*(+m.importo||0),0)}
+// soldi versati (depositi meno prelievi) fino a una data compresa
+const versato=d=>S.movimenti.filter(m=>m.d<=d&&(m.tipo==='deposito'||m.tipo==='prelievo')).reduce((a,m)=>a+(m.tipo==='deposito'?1:-1)*(+m.importo||0),0);
 function drawAcct(T){
-  const box=$('acBox');
+  const box=$('acBox'),pl=acMode==='pl';
+  $('acMode').innerHTML=`<button type="button" data-am="pl" class="${pl?'on':''}">Guadagno</button><button type="button" data-am="saldo" class="${pl?'':'on'}">Saldo</button>`;
   $('acTabs').innerHTML=AC_P.map(([k])=>`<button type="button" role="tab" aria-selected="${k===acPer}" data-ac="${k}" class="${k===acPer?'on':''}">${k}</button>`).join('');
-  let pts=S.storico.filter(x=>isFinite(+x.tot)&&+x.tot>0&&x.d).map(x=>({d:x.d,y:+x.tot}));
-  const td=ymd(new Date());if(T.ok&&S.pxAt){pts=pts.filter(x=>x.d!==td);pts.push({d:td,y:T.tot,live:1})}
+  let pts=S.storico.filter(x=>isFinite(+x.tot)&&+x.tot>0&&x.d).map(x=>({d:x.d,tot:+x.tot}));
+  const td=ymd(new Date());if(T.ok&&S.pxAt){pts=pts.filter(x=>x.d!==td);pts.push({d:td,tot:T.tot,live:1})}
   pts.sort((a,b)=>a.d.localeCompare(b.d));
+  pts.forEach(p=>{p.y=pl?p.tot-versato(p.d):p.tot});
   const per=AC_P.find(p=>p[0]===acPer)[1];let start=null;
   if(per==='ytd')start=new Date().getFullYear()+'-01-01';else if(per)start=ymd(new Date(Date.now()-per*864e5));
   let s=pts;if(start){const i=pts.findIndex(p=>p.d>=start);s=i<0?pts.slice(-1):pts.slice(Math.max(0,i-1))}
   if(s.length<2){box.querySelector('svg').innerHTML='';box.onpointermove=null;$('acVar').innerHTML='';
     if(!box.querySelector('.msg'))box.insertAdjacentHTML('beforeend','<p class="msg">Pochi dati per questo periodo: il diario salva il saldo ogni sera.</p>');$('acNote').textContent='';return}
   const m=box.querySelector('.msg');m&&m.remove();
-  const base=s[0].y,last=s[s.length-1].y,fl=flussi(s[0].d),gain=last-base-fl,pc=gain/(base+Math.max(0,fl))*100;
+  const first=s[0],last=s[s.length-1];
+  // guadagno del periodo: variazione del saldo tolti i versamenti fatti nel periodo
+  const gain=(last.tot-versato(last.d))-(first.tot-versato(first.d)),cap=versato(last.d)||first.tot,pc=gain/cap*100;
   $('acVar').innerHTML=`<b class="${gain<0?'neg':'pos'}">${esc(eur(gain))}</b> <span class="${gain<0?'neg':'pos'}">(${PCT(pc)})</span>`;
-  lineChart(box,s.map(p=>({y:p.y,lab:p.live?'oggi':dlab(p.d)})),{id:'ac',base,showBase:true,gutter:54,fy:v=>num(v,0),ft:v=>'€ '+num(v)});
-  const note=[];if(fl)note.push(`al netto di ${eur(fl)} tra depositi e prelievi`);if(start&&pts[0]&&pts[0].d>start)note.push('dati dal '+it(pts[0].d));
-  $('acNote').textContent=note.length?note.join(' · '):'Variazione del saldo nel periodo';
+  lineChart(box,s.map(p=>({y:p.y,lab:p.live?'oggi':dlab(p.d)})),{id:'ac',base:pl?(acPer==='Tutto'?0:first.y):first.y,showBase:true,gutter:54,fy:v=>num(v,0),ft:v=>pl?eur(v):'€ '+num(v)});
+  const fl=versato(last.d)-versato(first.d);
+  $('acNote').textContent=pl?`Guadagno o perdita sui soldi versati (€ ${num(cap,0)})${acPer==='Tutto'?' · uguale al Totale P/L':''}`
+    :`Saldo del conto${fl?' · nel periodo hai versato '+eur(fl)+', non contati come guadagno':''}`;
 }
 $('acTabs').onclick=e=>{const k=e.target.closest('[data-ac]');if(k){acPer=k.dataset.ac;drawAcct(totals())}};
+$('acMode').onclick=e=>{const k=e.target.closest('[data-am]');if(k){acMode=k.dataset.am;try{localStorage.setItem('acMode',acMode)}catch(err){}drawAcct(totals())}};
 
 /* ---------- scheda del titolo ---------- */
 let TL=null,curView='panoramica',lastView='posizioni';
@@ -548,7 +563,7 @@ function render(){
   const D=dayCalc(),dp=T.tot-D.d?D.d/(T.tot-D.d)*100:0,ready=T.ok&&S.pxAt;
   $('heroL').innerHTML=`<div class="l">${ready?'<i></i>':''}Saldo conto stimato</div>
      <div class="big">${ready?'€ '+num(T.tot):'€ '+num(+S.conto.liquidita||0)}</div>
-     <div class="dl"><span>Ultima seduta <b class="${D.d<0?'neg':'pos'}">${ready&&D.ok?esc(eur(D.d))+' ('+(D.d>=0?'+':'')+num(dp,2)+'%)':'…'}</b></span><span>Totale P/L <b class="${T.pltot<0?'neg':'pos'}">${ready?esc(eur(T.pltot)):'…'}</b></span></div>
+     <div class="dl"><span>Oggi P/L <b class="${D.d<0?'neg':'pos'}">${ready&&D.ok?esc(eur(D.d))+' ('+(D.d>=0?'+':'')+num(dp,2)+'%)':'…'}</b></span><span>Totale P/L <b class="${T.pltot<0?'neg':'pos'}">${ready?esc(eur(T.pltot)):'…'}</b></span></div>
      <div class="s">${ready?'Aggiornato alle '+S.pxAt.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})+' · USA in tempo reale, Milano ~15 min':'Attendo i prezzi…'} · stima, scarto di pochi euro da DeGiro</div>
     <div class="ha"><button class="sm" data-act="movimento">± Deposito · prelievo · dividendo</button></div>`;
   drawAcct(T);
