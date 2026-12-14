@@ -51,15 +51,16 @@ header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#11
 .livebox i{width:8px;height:8px;border-radius:50%;background:#444;flex:none}
 .livebox.on i{background:var(--te);box-shadow:0 0 0 3px rgba(42,191,176,.18)}.livebox.old i{background:var(--ye)}.livebox.err i{background:var(--re)}
 nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
-nav a{flex:none;color:var(--mute);text-decoration:none;font-size:14px;padding:12px 14px;border-bottom:2px solid transparent;min-height:44px}
+nav a{flex:none;color:var(--mute);text-decoration:none;font-size:14.5px;padding:12px 16px;border-bottom:2px solid transparent;min-height:44px;display:flex;align-items:center;gap:8px}
+nav a i{width:8px;height:8px;border-radius:50%;flex:none}
 nav a.on{color:var(--ink);border-color:var(--or)}
 </style>
 <header>
   <div class="wrap bar">
-    <a class="brand" href="#panoramica" aria-label="BloomBenz · Diario"><img class="logo" src="data:image/png;base64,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" alt="" width="38" height="38"><div class="wm"><b>BLOOMBENZ</b><span class="bbar"><i></i><i></i><i></i><i></i></span><small>DIARIO · TRADING JOURNAL</small></div></a>
+    <a class="brand" href="#home" aria-label="Diario · BloomBenz"><img class="logo" src="data:image/png;base64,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" alt="" width="38" height="38"><div class="wm"><b>DIARIO</b><span class="bbar"><i></i><i></i><i></i><i></i></span><small>BLOOMBENZ · PATRIMONIO</small></div></a>
     <div class="livebox" id="livebox"><i></i><span id="livetxt">Prezzi: in collegamento…</span></div>
   </div>
-  <div class="wrap"><nav id="tabs" aria-label="Schede"><a href="#panoramica">Panoramica</a><a href="#ordini">Ordini</a><a href="#posizioni">Posizioni</a><a href="#calendario">Calendario</a><a href="#registro">Registro</a></nav></div>
+  <div class="wrap"><nav id="tabs" aria-label="Sezioni"><a href="#home" data-sez="home"><i style="background:var(--or)"></i>Home</a><a href="#panoramica" data-sez="degiro"><i style="background:var(--re)"></i>DeGiro</a><a href="#tr" data-sez="tr"><i style="background:var(--te)"></i>Trade Republic</a></nav></div>
 </header>
 
 <style>
@@ -114,14 +115,253 @@ a.sm{display:inline-flex;align-items:center;text-decoration:none}
 .hit a{color:var(--ye);white-space:nowrap}
 @media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){
- nav{justify-content:space-between;gap:0}nav a{padding:12px 5px;font-size:13.5px}
+ nav{justify-content:space-between;gap:0}nav a{padding:12px 6px;font-size:14px;gap:6px}
  .tape{margin-inline:calc(-1*max(4vw,14px));padding-inline:max(4vw,14px);scroll-padding-inline:max(4vw,14px)}
  .seg{padding:6px 7px}.seg b{font-size:12.5px}
  .hero{padding:16px}
 }
 </style>
+<style>
+/* ===== Diario: avvisi, sottoschede DeGiro, Home e Trade Republic ===== */
+:root{--bl:#5B8DEF;--vi:#A78BFA}
+main.wrap{padding-top:16px;padding-bottom:60px}
+.avv{display:flex;gap:12px;align-items:flex-start;background:rgba(232,84,84,.10);border:1px solid rgba(232,84,84,.55);border-radius:var(--r);padding:12px 14px;margin-bottom:12px;font-size:14px}
+.avv .ic{flex:none;width:24px;height:24px;border-radius:50%;background:var(--re);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.avv ul{margin:3px 0 0;padding:0 0 0 18px;display:grid;gap:3px}.avv b{color:#ffd0d0}
+.stabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 0 14px;padding:3px;background:var(--card);border:1px solid var(--line);border-radius:12px;width:max-content;max-width:100%}
+.stabs a{flex:none;color:var(--mute);text-decoration:none;font-size:13.5px;padding:7px 13px;border-radius:9px;min-height:36px;display:flex;align-items:center}
+.stabs a:hover{color:var(--ink)}.stabs a.on{background:#2a2a2e;color:#fff}
+@media(max-width:560px){.stabs{width:100%}.stabs a{flex:1 1 auto;justify-content:center;padding:7px 6px;font-size:13px}}
+.view.on.xin{animation:xin .25s ease}@keyframes xin{from{opacity:0;transform:translateY(4px)}}
+.xc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.xph{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.xph h2{font-size:18px}.xph .mute{font-size:12.5px}
+.xg{display:grid;gap:12px;margin-bottom:12px}
+.xg3{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr)}
+.xg64{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.xlab{font-size:11.5px;color:var(--mute);letter-spacing:.09em;text-transform:uppercase}
+.xbig{font-family:"Share Tech Mono",monospace;font-size:clamp(34px,5.6vw,50px);line-height:1.05;white-space:nowrap;margin-top:4px}
+.xsub{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-size:13.5px;color:var(--mute)}
+.xsub b{font-family:"Share Tech Mono",monospace;font-weight:400;font-size:16px;color:var(--ink)}
+.xhero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:20px;align-items:stretch;background:radial-gradient(120% 140% at 0% 0%,rgba(255,107,26,.10),transparent 55%),var(--card);margin-bottom:12px}
+.xhero.tr{background:radial-gradient(120% 140% at 0% 0%,rgba(42,191,176,.11),transparent 55%),var(--card)}
+.xhero .left{display:flex;flex-direction:column;justify-content:center}
+.xpills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.xpill{display:inline-flex;gap:6px;align-items:center;border-radius:99px;padding:3px 10px;font-size:12.5px;width:max-content;background:var(--card2);color:var(--mute)}
+.xpill b{font-family:"Share Tech Mono",monospace;font-weight:400;font-size:14px}
+.xpill.pos{background:rgba(42,191,176,.12);color:var(--te)}.xpill.neg{background:rgba(232,84,84,.12);color:var(--re)}
+.xseg{display:inline-flex;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:2px;gap:2px}
+.xseg button{font:500 12.5px "DM Sans",sans-serif;color:var(--mute);background:transparent;border:0;border-radius:8px;padding:6px 11px;min-height:32px;white-space:nowrap}
+.xseg button.on{background:#2a2a2e;color:#fff}
+.selw{display:flex;flex-wrap:wrap;gap:10px 14px}
+.selg{display:flex;flex-direction:column;gap:5px}
+.sell{font-size:10.5px;color:var(--mute);letter-spacing:.1em;text-transform:uppercase}
+.comp{margin-top:14px;font-size:12.5px;color:var(--mute);line-height:1.6}
+.cg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;max-width:380px}
+.cg b{font-family:"Share Tech Mono",monospace;font-weight:400;color:var(--ink);font-size:13.5px;text-align:right;white-space:nowrap}
+.cg .cs{grid-column:1/-1;height:1px;background:var(--line);margin:3px 0 1px}
+.cg .ct{color:var(--ink)}
+.cn{margin-top:6px;font-size:12px}
+/* grafici */
+.xch{position:relative}
+.xch svg{display:block;width:100%;height:100%;overflow:visible}
+.xch .msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:rgba(255,255,255,.015);font-size:13.5px;line-height:1.55;padding:14px}
+.xtip{position:absolute;top:0;pointer-events:none;background:#0d0d0f;border:1px solid rgba(255,255,255,.14);border-radius:9px;padding:7px 10px;font-size:12.5px;white-space:nowrap;transform:translateX(-50%);display:none;z-index:3;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.xtip b{font-family:"Share Tech Mono",monospace;font-weight:400;font-size:14px}
+.xleg{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:12.5px;color:var(--mute);margin-top:8px}
+.xleg span{display:inline-flex;align-items:center;gap:6px}.xleg i{width:10px;height:10px;border-radius:3px;flex:none}
+.xdonut{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center}
+.xdonut .xch{width:150px;height:150px}
+.xdl{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.xdl li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13.5px}
+.xdl li i{width:10px;height:10px;border-radius:3px}
+.xdl li span{line-height:1.25}
+.xdl li b{font-family:"Share Tech Mono",monospace;font-weight:400;text-align:right;line-height:1.2}
+.xdl li small{display:block;color:var(--mute);font-family:"Share Tech Mono",monospace;font-size:11.5px}
+.xdl li.tt{border-top:1px solid var(--line);padding-top:6px}
+.xhb{display:grid;gap:9px}
+.xhb .r{display:grid;grid-template-columns:62px minmax(0,1fr) 78px;gap:10px;align-items:center;font-size:13px}
+.xhb .r b{font-family:"Share Tech Mono",monospace;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xhb .t{position:relative;height:10px;background:var(--card2);border-radius:5px}
+.xhb .t::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:rgba(255,255,255,.25)}
+.xhb .t i{position:absolute;top:0;bottom:0;border-radius:5px}
+.xhb .v{text-align:right;font-family:"Share Tech Mono",monospace}
+.xacc{display:grid;grid-template-columns:4px minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit;align-items:center}
+.xacc:first-of-type{border-top:0;padding-top:2px}
+.xacc>i{align-self:stretch;border-radius:2px}
+.xacc b{font-size:15.5px}.xacc small{color:var(--mute);font-size:12.5px;display:block}
+.xacc .n{font-size:18px;text-align:right}.xacc:hover b{color:var(--or)}
+.spark{width:90px;height:28px;display:block;margin-left:auto}
+.xup{list-style:none;margin:0;padding:0}
+.xup li{display:grid;grid-template-columns:50px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.xup li:first-child{border-top:0;padding-top:0}
+.xdd{font-family:"Share Tech Mono",monospace;text-align:center;line-height:1.1;border-radius:9px;padding:5px 0;background:var(--card2);border-left:3px solid var(--c,#444)}
+.xdd b{display:block;font-size:17px;font-weight:400}.xdd small{font-size:10px;color:var(--mute);text-transform:uppercase;white-space:nowrap}.xmv .xdd small{font-size:9.5px;letter-spacing:-.02em}
+.xup small,.xmv small{display:block;color:var(--mute);font-size:12px}
+.xup .n{font-size:14.5px;white-space:nowrap}
+.xetf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;padding:11px 0;border-top:1px solid var(--line)}
+.xetf:first-of-type{border-top:0;padding-top:2px}
+.xetf .nm{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.xetf .nm b{font-family:"Share Tech Mono",monospace;font-weight:400;font-size:15.5px}
+.xetf .nm small{color:var(--mute);font-size:12.5px}
+.xetf .vv{text-align:right;font-family:"Share Tech Mono",monospace;font-size:15px;white-space:nowrap}
+.xetf .vv small{display:block;font-size:12px}
+.wb{grid-column:1/-1;position:relative;height:7px;border-radius:4px;background:var(--card2);margin-top:3px}
+.wb i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;max-width:100%}
+.wb u{position:absolute;top:-4px;bottom:-4px;width:2px;background:#fff;border-radius:1px}
+.wl{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;font-size:11.5px;color:var(--mute)}.wl span{white-space:nowrap}
+.wl .ok{color:var(--te)}.wl .ko{color:var(--ye)}
+.xbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.xbtn{background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 13px;font-size:13.5px;min-height:38px}
+.xbtn.p{background:var(--or);border-color:var(--or);color:#140600;font-weight:700}
+.xbtn:hover{border-color:rgba(255,107,26,.6)}
+.split2{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:8px 0 6px;gap:2px}
+.split2 i{display:block;border-radius:2px}
+.xtr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:4px}
+.xtr div{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:7px 8px;font-size:12px;color:var(--mute);border-top:3px solid var(--c)}
+.xtr b{display:block;font-family:"Share Tech Mono",monospace;font-weight:400;font-size:14px;color:var(--ink)}
+.xmv{list-style:none;margin:0;padding:0}
+.xmv li{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.xmv li:first-child{border-top:0;padding-top:0}
+.xmv .n{text-align:right;white-space:nowrap}
+.xmv .acts{margin-top:6px;justify-content:flex-start}
+.xchip{font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mute);margin-left:6px;white-space:nowrap}
+.xchip.ls{color:var(--ye);border-color:rgba(245,200,66,.5)}.xchip.cl{color:var(--or);border-color:rgba(255,107,26,.5)}.xchip.tr{color:var(--vi);border-color:rgba(167,139,250,.5)}.xchip.pr{color:#fff;background:rgba(167,139,250,.25);border-color:rgba(167,139,250,.6)}
+.pj{height:270px;margin-top:6px}
+.xsc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.xscc{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;border-top:3px solid var(--c)}
+.xscc h4{margin:0;font-size:13px;color:var(--mute);font-weight:500;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.xscc .fin{font-family:"Share Tech Mono",monospace;font-size:25px;margin:2px 0 6px;color:#fff;white-space:nowrap}
+.xscc dl{display:grid;grid-template-columns:auto auto;gap:2px 8px;margin:0;font-size:12.5px}
+.xscc dt{color:var(--mute)}.xscc dd{margin:0;text-align:right;font-family:"Share Tech Mono",monospace;font-size:13.5px}
+.hyp{font-size:12px;color:var(--mute);margin-top:10px}
+.gh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase;margin:14px 0 2px;padding-top:10px;border-top:1px solid var(--line)}
+.gh:first-child{margin-top:0;padding-top:0;border-top:0}
+.band{margin-top:12px;border-radius:10px;padding:9px 12px;font-size:13px}
+.band.ko{background:rgba(245,200,66,.08);border:1px solid rgba(245,200,66,.35)}.band.ok{background:rgba(42,191,176,.08);border:1px solid rgba(42,191,176,.35)}
+.band b{font-family:"Share Tech Mono",monospace;font-weight:400}
+.wt{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}
+.wt th{font-weight:500;color:var(--mute);font-size:11.5px;text-align:right;padding:0 0 5px;border:0;white-space:nowrap}
+.wt td{padding:6px 0 6px 8px;border-top:1px solid var(--line);border-bottom:0;text-align:right;font-family:"Share Tech Mono",monospace;font-size:14px}
+.wt td:first-child,.wt th:first-child{text-align:left;font-family:"DM Sans",sans-serif;font-size:13px;padding-left:0}
+.wt td i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px}
+.wt td:last-child{color:var(--mute)}
+.qd{font-size:12px;color:var(--mute);margin-top:12px;display:flex;gap:7px;align-items:baseline}
+.qd i{width:8px;height:8px;border-radius:50%;background:var(--te);flex:none;transform:translateY(-1px)}.qd.ko i{background:var(--ye)}
+.src{font-size:11px;color:var(--ye);font-family:"DM Sans";margin-left:4px}
+.grp td .xchip{margin-left:8px}
+@media(max-width:900px){.xg3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.xg3>:first-child{grid-column:1/-1}}
+@media(max-width:820px){.xhero,.xg64{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.selg,.selg .xseg{width:100%}.selg .xseg button{flex:1}}
+@media(max-width:600px){.xg3{grid-template-columns:minmax(0,1fr)}.xsc{grid-template-columns:minmax(0,1fr)}.xtr{grid-template-columns:repeat(3,minmax(0,1fr))}.pj{height:230px}
+ .xdonut{grid-template-columns:120px minmax(0,1fr)}.xdonut .xch{width:120px;height:120px}.xhero{padding:16px}}
+</style>
 <main class="wrap">
 <p class="msg" id="boot">Carico il diario…</p>
+<div id="avvisi"></div>
+<div class="stabs" id="stabs" role="tablist" aria-label="Schede DeGiro"><a href="#panoramica">Panoramica</a><a href="#ordini">Ordini</a><a href="#posizioni">Posizioni</a><a href="#calendario">Calendario</a><a href="#registro">Registro</a></div>
+
+<!-- ===================== HOME ===================== -->
+<section class="view" id="v-home">
+  <div class="xc xhero">
+    <div class="left">
+      <div class="selw" id="hSel">
+        <div class="selg"><span class="sell">Patrimonio</span><span class="xseg"><button type="button" data-m="tot">Tutto</button><button type="button" data-m="mia">La mia parte</button></span></div>
+        <div class="selg"><span class="sell">Dettaglio</span><span class="xseg"><button type="button" data-m="dg">DeGiro</button><button type="button" data-m="tr">Trade Republic</button><button type="button" data-m="pc">PAC di coppia</button></span></div>
+      </div>
+      <div class="xlab" id="hLab" style="margin-top:18px"></div>
+      <div class="xbig" id="hTot"></div>
+      <div class="xpills" id="hPL"></div>
+      <div class="comp" id="hComp"></div>
+    </div>
+    <div>
+      <div class="xph" style="margin-bottom:4px"><span class="xlab">Andamento</span><span class="xseg" id="hPer"></span></div>
+      <div class="xch" id="hArea" style="height:210px"><svg aria-hidden="true"></svg><div class="xtip"></div></div>
+      <div class="xleg" id="hLegA"></div>
+    </div>
+  </div>
+
+  <div class="xg xg3">
+    <div class="xc">
+      <div class="xph"><h2>Come sono investiti</h2><span class="xseg" id="dSel"><button type="button" data-d="tipo" class="on">Per tipo</button><button type="button" data-d="conto">Per conto</button></span></div>
+      <div class="xdonut"><div class="xch" id="hDonut"><svg aria-hidden="true"></svg></div><ul class="xdl" id="hDl"></ul></div>
+    </div>
+    <div class="xc">
+      <div class="xph"><h2>Rendimento</h2><span class="mute">P/L % per strumento</span></div>
+      <div class="xhb" id="hBars"></div>
+    </div>
+    <div class="xc">
+      <div class="xph"><h2>Prossime scadenze</h2></div>
+      <ul class="xup" id="hUp"></ul>
+    </div>
+  </div>
+
+  <div class="xc">
+    <div class="xph"><h2>Conti</h2><span class="mute">tocca per aprire</span></div>
+    <div id="hAcc"></div>
+  </div>
+</section>
+
+<!-- ===================== TRADE REPUBLIC ===================== -->
+<section class="view" id="v-tr">
+  <div class="xc xhero tr">
+    <div class="left">
+      <div class="xlab" id="tLab">Trade Republic</div>
+      <div class="xbig" id="tTot"></div>
+      <div class="xsub" id="tSub"></div>
+      <div class="xpills" id="tPL"></div>
+      <div style="margin-top:14px"><span class="xseg" id="qSel"><button type="button" data-q="tot" class="on">Tutto</button><button type="button" data-q="mia">Solo la mia parte</button></span></div>
+      <div class="qd" id="tQd"></div>
+    </div>
+    <div>
+      <div class="xlab">Composizione dei titoli</div>
+      <div class="split2" id="tSplit"></div>
+      <div class="xleg" id="tLeg"></div>
+      <div class="xlab" style="margin-top:16px">Rate mensili</div>
+      <div class="xsub" style="margin-top:4px" id="tRate"></div>
+    </div>
+  </div>
+  <div class="tape" id="tTape"></div>
+
+  <div class="xg xg64">
+    <div class="xc">
+      <div class="xph"><h2>Portafoglio Definitivo</h2><span class="mute" id="pdSub"></span></div>
+      <div id="pdEtf"></div>
+      <div class="xbtns"><button class="xbtn p" type="button" data-act="trLump" data-id="pd">+ Lump sum</button><button class="xbtn" type="button" data-act="trRata" data-id="pd">Cambia rata</button></div>
+    </div>
+    <div style="display:grid;gap:12px;align-content:start">
+      <div class="xc">
+        <div class="xph"><h2>Pesi 80 / 15 / 5</h2><span class="mute">Definitivo + tua metà VWCE</span></div>
+        <div class="xdonut"><div class="xch" id="tDonut"><svg aria-hidden="true"></svg></div><ul class="xdl" id="tDl"></ul></div>
+        <table class="wt" id="tWt"></table>
+        <div id="tBand"></div>
+      </div>
+      <div class="xc">
+        <div class="xph"><h2>PAC Coppia</h2><span class="mute" id="pcSub"></span></div>
+        <div id="pcEtf"></div>
+        <div class="split2"><i style="width:50%;background:var(--or)"></i><i style="width:50%;background:rgba(255,107,26,.35)"></i></div>
+        <div class="xleg" id="pcLeg"></div>
+        <div class="xbtns"><button class="xbtn p" type="button" data-act="trLump" data-id="pc">+ Lump sum</button><button class="xbtn" type="button" data-act="trRata" data-id="pc">Cambia rata</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tProg"></div>
+
+  <div class="xc" style="margin-bottom:12px">
+    <div class="xph"><h2>Proiezione</h2><span class="xseg" id="anni"><button type="button" data-y="10" class="on">10 anni</button><button type="button" data-y="15">15 anni</button></span></div>
+    <div class="xch pj" id="pj"><svg aria-hidden="true"></svg><div class="xtip"></div></div>
+    <div class="xleg"><span><i style="background:var(--re)"></i>Pessimistico</span><span><i style="background:var(--te)"></i>Base</span><span><i style="background:var(--ye)"></i>Ottimistico</span><span><i style="background:#777"></i>Versato</span></div>
+    <div class="xsc" id="sc"></div>
+    <div class="hyp" id="hyp"></div>
+  </div>
+
+  <div class="xc">
+    <div class="xph"><h2>Movimenti</h2><span class="mute">scritti da: Auto (rate), progetto, Vincenzo</span></div>
+    <ul class="xmv" id="mv"></ul>
+    <div class="xbtns" id="mvMore"></div>
+  </div>
+</section>
 
 
 <section class="view" id="v-panoramica">
@@ -139,6 +379,7 @@ a.sm{display:inline-flex;align-items:center;text-decoration:none}
       <div class="leg"><span><i class="dot done"></i>Eseguita</span><span><i class="dot open"></i>Ordine attivo</span><span><i class="dot later"></i>Dopo i conti</span></div></div>
     <div class="panel"><div class="ph"><h2>Prossime scadenze</h2><a href="#calendario">Calendario →</a></div><ul class="up" id="up"></ul></div>
   </div>
+  <div id="swing"></div>
 </section>
 
 <style>
@@ -313,7 +554,7 @@ tr.off td{opacity:.5}
   <div class="log" id="log"></div>
 </section>
 </main>
-<footer class="foot"><div class="s">BLOOM SMARTER · TRADE BETTER</div>© 2026 BLOOMBENZ · DIARIO DEGIRO</footer>
+<footer class="foot"><div class="s">BLOOM SMARTER · TRADE BETTER</div>© 2026 BLOOMBENZ · DIARIO</footer>
 
 <style>
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:flex-end;justify-content:center;z-index:20;padding:12px}
@@ -347,21 +588,22 @@ const today=new Date();today.setHours(0,0,0,0);
 const days=s=>Math.round((pd(s)-today)/864e5);
 const uid=()=>(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2)).replace(/-/g,'').slice(0,16);
 let visti=null,nuoviEseguiti=new Set();
-const S={conto:{},titoli:[],ordini:[],posizioni:[],eventi:[],registro:[],chiuse:[],storico:[],movimenti:[],px:{},fx:null,pxAt:null};
+const S={conto:{},titoli:[],ordini:[],posizioni:[],eventi:[],registro:[],chiuse:[],storico:[],movimenti:[],px:{},fx:null,pxAt:null,
+  tr:{etf:[],piani:[],movimenti:[],conto:[],storico:[]},pxTr:{},pxTrAt:null,avvisi:[]};
 let db=null;
 
 /* ---------- prezzi live dal connettore ---------- */
 const symOf=t=>(S.titoli.find(x=>x.id===t)||{}).sym;
 const priceOf=t=>{const s=symOf(t);return s&&S.px[s]?S.px[s].close:null};
 const toEur=(v,cur)=>cur==='USD'?(S.fx?v/S.fx:null):v;
-function liveState(){if(!S.pxAt)return;const min=(Date.now()-S.pxAt)/6e4;$('livebox').className='livebox '+(min<3?'on':'old');
+function liveState(){if(!S.pxAt)return;const min=(Date.now()-S.pxAt)/6e4,trOk=Object.values(S.pxTr||{}).every(q=>q.src==='tradegate');$('livebox').className='livebox '+(min<3&&trOk?'on':'old');
   $('livetxt').innerHTML='<span class="wide">Prezzi · </span>'+S.pxAt.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})+(S.fx?'<span class="wide"> · EUR/USD '+num(S.fx,4)+'</span>':'');}
 setInterval(liveState,30000);
 
 /* ---------- calcoli ---------- */
 function posCalc(p){const now=priceOf(p.t);const val=now==null?null:toEur(now*p.q,p.cur);return {now,val,pl:val==null?null:val-p.costoEur,plp:val==null?null:(val-p.costoEur)/p.costoEur*100}}
 function totals(){let val=0,pl=0,ok=true;for(const p of S.posizioni){const c=posCalc(p);if(c.val==null){ok=false;continue}val+=c.val;pl+=c.pl}
-  const liq=+S.conto.liquidita||0;return {val,pl,ok,tot:liq+val,pltot:(+S.conto.plChiuso||0)+pl}}
+  const liq=+S.conto.liquidita||0,rv=x=>Math.round(x*100)/100;return {val,pl,ok,tot:rv(rv(liq)+rv(val)),pltot:(+S.conto.plChiuso||0)+pl}}
 /* variazione dell'ultima seduta: prezzo e cambio rispetto alla chiusura precedente */
 function dayCalc(){let d=0,ok=true;const fq=S.px['FX:EURUSD'];
   const oggi=ymd(new Date());
@@ -442,7 +684,7 @@ $('acTabs').onclick=e=>{const k=e.target.closest('[data-ac]');if(k){acPer=k.data
 $('acMode').onclick=e=>{const k=e.target.closest('[data-am]');if(k){acMode=k.dataset.am;try{localStorage.setItem('acMode',acMode)}catch(err){}drawAcct(totals())}};
 
 /* ---------- scheda del titolo ---------- */
-let TL=null,curView='panoramica',lastView='posizioni';
+let TL=null,curView='',lastView='panoramica';
 const P_T=[['1G',0],['1S',5],['1M',22],['3M',63],['6M',126],['YTD','ytd'],['1A',252],['5A',1e9]];
 async function fetchTitolo(){const t=S.titoli.find(x=>x.id===TL.id);if(!t||TL.busy||Date.now()-TL.at<120000)return;TL.busy=true;
   try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},credentials:'same-origin',
@@ -549,7 +791,7 @@ function drawTitolo(t,now){
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tp]');if(!b||!TL)return;TL.per=b.dataset.tp;
   document.querySelectorAll('#tlTabs button').forEach(x=>x.classList.toggle('on',x===b));const t=S.titoli.find(x=>x.id===TL.id);t&&drawTitolo(t,priceOf(t.id)??((TL.data['1d']||{}).meta||{}).px)});
-let rz=null;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!S.titoli.length)return;if(curView==='panoramica')drawAcct(totals());if(curView==='titolo'&&TL){const t=S.titoli.find(x=>x.id===TL.id);t&&drawTitolo(t,priceOf(t.id))}},150)});
+let rz=null;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!S.titoli.length)return;if(curView==='panoramica')drawAcct(totals());if(curView==='home')renderHome();if(curView==='tr')renderTR();if(curView==='titolo'&&TL){const t=S.titoli.find(x=>x.id===TL.id);t&&drawTitolo(t,priceOf(t.id))}},150)});
 const tkLink=id=>`<a class="tk-l" href="#titolo/${encodeURIComponent(id)}"><b>${esc(id)}</b> <span class="mute">›</span></a>`;
 
 /* ---------- render ---------- */
@@ -585,17 +827,25 @@ function render(){
     const tot=o.reduce((a,x)=>a+x.q,0)+(+t.r3q||0),done=o.filter(x=>x.stato==='eseguito').reduce((a,x)=>a+x.q,0);
     const seg=x=>`<div class="seg ${x.stato}">${x.stato==='eseguito'?'✓ ':''}Rata ${x.rata}<b>${x.q} @ ${esc(fm(x.stato==='eseguito'?x.ep:x.p,x.cur))}</b></div>`;
     return `<div class="prow"><div class="tk"><a class="tk-l" href="#titolo/${encodeURIComponent(t.id)}">${esc(t.id)} ›</a><small>${esc(t.nome)} · tetto € ${num(+t.tetto,0)}</small></div><span class="cnt">${done}/${tot} az.</span><div class="rr">${o.map(seg).join('')}<div class="seg">Rata 3<b>${esc(t.r3q||'—')} ${+t.r3q===1?'azione':'azioni'}</b></div></div></div>`}).join('')||'<p class="msg">Nessun titolo nel piano.</p>';
+  const sw=S.titoli.filter(t=>t.tipo==='swing');
+  $('swing').innerHTML=sw.length?`<div class="panel" style="margin-top:12px"><div class="ph"><h2>Swing</h2><span class="mute">operazioni di giorni o settimane · obiettivi e uscita dalla scheda</span></div>${sw.map(t=>{const p=S.posizioni.find(x=>x.t===t.id),c=p?posCalc(p):null,oa=S.ordini.filter(o=>o.t===t.id&&o.stato==='attivo');
+    return `<div class="prow"><div class="tk"><a class="tk-l" href="#titolo/${encodeURIComponent(t.id)}">${esc(t.id)} ›</a><small>${esc(t.nome)}${p?' · '+esc(p.q)+' @ '+esc(fm(p.pmc,p.cur)):''}${oa.length?' · '+oa.length+' ordini attivi':''}</small></div><span class="cnt ${c&&c.pl<0?'neg':'pos'}">${c&&c.pl!=null?esc(eur(c.pl)):'—'}</span>
+     <div class="mute" style="grid-column:1/-1;font-size:13px">Obiettivo 1 <b style="color:var(--ink);font-weight:500">${esc(t.ob1||'—')}</b> · Obiettivo 2 <b style="color:var(--ink);font-weight:500">${esc(t.ob2||'—')}</b> · Esci se: ${esc(t.uscita||'—')}</div></div>`}).join('')}</div>`:'';
   const evs=allEvents();
   $('up').innerHTML=evs.filter(e=>days(e.d)>=0).slice(0,6).map(evItem).join('')||'<li style="display:block" class="mute">Nessuna scadenza.</li>';
   // ordini
   $('ord').innerHTML=S.titoli.map(t=>{const o=S.ordini.filter(x=>x.t===t.id).sort((a,b)=>(a.stato==='attivo'?0:1)-(b.stato==='attivo'?0:1)||a.rata-b.rata);if(!o.length)return '';
-    return `<tr class="grp"><td colspan="9"><a class="tk-l" href="#titolo/${encodeURIComponent(t.id)}">${esc(t.id)} · ${esc(t.nome)} · ${esc(t.borsa)} <span style="color:var(--or)">scheda ›</span></a></td></tr>`+o.map(x=>{const now=priceOf(x.t);const dist=now==null?null:(now-x.p)/now*100;
+    return `<tr class="grp"><td colspan="9"><a class="tk-l" href="#titolo/${encodeURIComponent(t.id)}">${esc(t.id)} · ${esc(t.nome)} · ${esc(t.borsa)} <span style="color:var(--or)">scheda ›</span></a><span class="xchip${t.tipo==='swing'?' cl':''}">${esc(t.tipo||'cassettista')}</span></td></tr>`+o.map(x=>{const now=priceOf(x.t);const dist=now==null?null:(now-x.p)/now*100;
      return `<tr class="${x.stato==='cancellato'?'off':''}"><td data-l="Titolo"><b>${esc(x.t)}</b></td><td data-l="Rata">${esc(x.rata)}</td><td class="n" data-l="Qtà">${esc(x.q)}</td><td class="n" data-l="Limite">${esc(fm(x.p,x.cur))}</td><td class="n" data-l="Prezzo ora">${now==null?'…':esc(fm(now,x.cur))}</td>
       <td class="n ${x.stato==='attivo'&&dist!=null&&dist<=1.5?'warn':''}" data-l="Distanza">${x.stato!=='attivo'||dist==null?'—':dist<=0?'raggiunto':'−'+num(dist,1)+'%'}</td><td data-l="Cancella il">${esc(it(x.cancella))}</td>
       <td data-l="Stato"><span class="st ${esc(x.stato)}">${x.stato==='eseguito'?'Eseguito '+esc(it(x.ed)):x.stato==='cancellato'?'Cancellato':'Attivo'}</span></td>
       <td class="full"><div class="acts">${x.stato==='attivo'?`<button class="sm go" data-act="fill" data-id="${esc(x.id)}">Eseguito</button><button class="sm" data-act="editord" data-id="${esc(x.id)}">Modifica</button><button class="sm" data-act="cancord" data-id="${esc(x.id)}">Cancella</button>`:`<button class="x" data-act="delord" data-id="${esc(x.id)}" aria-label="Elimina">✕</button>`}</div></td></tr>`}).join('')}).join('')||'<tr><td>Nessun ordine.</td></tr>';
   // posizioni
-  $('pos').innerHTML=S.posizioni.map(p=>{const c=posCalc(p);return `<tr><td data-l="Titolo">${tkLink(p.t)}</td><td data-l="Tipo">${esc(p.tipo)}</td><td class="n" data-l="Qtà">${esc(p.q)}</td><td class="n" data-l="Prezzo medio">${esc(fm(p.pmc,p.cur))}</td><td class="n" data-l="Prezzo ora">${c.now==null?'…':esc(fm(c.now,p.cur))}</td><td class="n" data-l="Valore €">${c.val==null?'…':'€ '+num(c.val)}</td><td class="n ${c.pl<0?'neg':'pos'}" data-l="P/L €">${c.pl==null?'…':esc(eur(c.pl))+' <small>('+num(c.plp,1)+'%)</small>'}</td><td class="full"><div class="acts"><button class="sm" data-act="sell" data-id="${esc(p.id)}">Vendi</button><button class="sm" data-act="editpos" data-id="${esc(p.id)}">Modifica</button></div></td></tr>`}).join('')||'<tr><td>Nessuna posizione aperta.</td></tr>';
+  const MOD=[['cassettista','Cassettista · lungo periodo, rate sui supporti'],['swing','Swing · operazioni di giorni o settimane'],['speculativa','Speculativa · piccola quota, orizzonte lungo']];
+  const modOf=p=>(S.titoli.find(t=>t.id===p.t)||{}).tipo||p.tipo||'cassettista';
+  const grpPos=[...MOD.map(m=>m[0]),...new Set(S.posizioni.map(modOf).filter(k=>!MOD.some(m=>m[0]===k)))].map(k=>({k,l:(MOD.find(m=>m[0]===k)||[k,k])[1],ps:S.posizioni.filter(p=>modOf(p)===k)})).filter(g=>g.ps.length);
+  $('pos').innerHTML=grpPos.map(g=>{let gv=0,gp=0,ok=true;g.ps.forEach(p=>{const c=posCalc(p);if(c.val==null)ok=false;else{gv+=c.val;gp+=c.pl}});
+   return `<tr class="grp"><td colspan="8">${esc(g.l)}${ok?` · <span class="mono">€ ${num(gv)}</span> · <span class="${gp<0?'neg':'pos'}">${esc(eur(gp))}</span>`:''}</td></tr>`+g.ps.map(p=>{const c=posCalc(p);return `<tr><td data-l="Titolo">${tkLink(p.t)}</td><td data-l="Tipo">${esc(p.tipo)}</td><td class="n" data-l="Qtà">${esc(p.q)}</td><td class="n" data-l="Prezzo medio">${esc(fm(p.pmc,p.cur))}</td><td class="n" data-l="Prezzo ora">${c.now==null?'…':esc(fm(c.now,p.cur))}</td><td class="n" data-l="Valore €">${c.val==null?'…':'€ '+num(c.val)}</td><td class="n ${c.pl<0?'neg':'pos'}" data-l="P/L €">${c.pl==null?'…':esc(eur(c.pl))+' <small>('+num(c.plp,1)+'%)</small>'}</td><td class="full"><div class="acts"><button class="sm" data-act="sell" data-id="${esc(p.id)}">Vendi</button><button class="sm" data-act="editpos" data-id="${esc(p.id)}">Modifica</button></div></td></tr>`}).join('')}).join('')||'<tr><td>Nessuna posizione aperta.</td></tr>';
   $('pltot').textContent=T.ok?'P/L aperto '+eur(T.pl):'';
   $('cards').innerHTML=S.titoli.map(t=>`<div class="card"><h3><span>${esc(t.id)} <small class="mute">${esc(t.nome)}</small></span><span class="acts"><a class="sm" href="#titolo/${encodeURIComponent(t.id)}">Apri scheda</a><button class="sm" data-act="editcard" data-id="${esc(t.id)}">Modifica</button></span></h3><dl>
     <dt>Tipo</dt><dd>${esc(t.tipo)}${t.tetto?' · tetto € '+num(+t.tetto,0):''}</dd><dt>Tesi</dt><dd>${esc(t.tesi||'—')}</dd><dt>Esci se</dt><dd>${esc(t.uscita||'—')}</dd>
@@ -606,6 +856,7 @@ function render(){
   drawCal();
   $('log').innerHTML=[...S.registro].sort((a,b)=>String(b.ts).localeCompare(a.ts)).map(l=>`<div class="en ${l.autore==='Claude'?'Claude':l.autore==='DeGiro'?'DeGiro':''}"><div class="m"><b>${esc(l.autore)}</b><span class="mono">${esc(new Date(l.ts).toLocaleString('it-IT',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}))}</span>${l.tipo?`<span>· ${esc(l.tipo)}</span>`:''}<button class="x" data-act="dellog" data-id="${esc(l.id)}" aria-label="Elimina">✕</button></div><p>${esc(l.testo)}</p></div>`).join('')||'<p class="msg">Nessuna nota.</p>';
   if(curView==='titolo')renderTitolo();
+  renderAvvisi();if(curView==='home')renderHome();if(curView==='tr')renderTR();
 }
 function allEvents(){const ev=S.eventi.map(e=>({...e}));
   const seen=new Set();for(const o of S.ordini.filter(o=>o.stato==='attivo'&&o.cancella)){const k=o.t+o.cancella;if(seen.has(k))continue;seen.add(k);ev.push({d:o.cancella,k:'cx',w:'Cancella ordini '+o.t+' non eseguiti',s:'Blocco 14 giorni prima dei conti',auto:1})}
@@ -623,6 +874,301 @@ function drawCal(){const y=cm.getFullYear(),m=cm.getMonth();$('mon').textContent
   $('mlist').innerHTML=ml.map(evItem).join('')||'<li style="display:block" class="mute">Nessuna scadenza in questo mese.</li>'}
 $('pm').onclick=()=>{cm=new Date(cm.getFullYear(),cm.getMonth()-1,1);drawCal()};
 $('nm').onclick=()=>{cm=new Date(cm.getFullYear(),cm.getMonth()+1,1);drawCal()};
+
+/* ====================== HOME e TRADE REPUBLIC ====================== */
+const r2=x=>Math.round((+x||0)*100)/100;
+const E=(v,d=2)=>(v<0?'−':'')+'€ '+num(Math.abs(v),d);
+const cl=v=>v<0?'neg':'pos';
+const PIANO={pd:'Portafoglio Definitivo',pc:'PAC Coppia'};
+const COLTR={CW8:'#2ABFB0',EXCN:'#5B8DEF',WSML:'#7FD8CF',VAGF:'#A78BFA',ICOM:'#F5C842',VWCE:'#FF6B1A'};
+const PAL=['#2ABFB0','#5B8DEF','#7FD8CF','#A78BFA','#F5C842','#FF6B1A','#8BD17C','#E8A0BF'];
+const colTR=(t,i)=>COLTR[t]||PAL[i%PAL.length];
+const isCp=e=>e.blocco==='obbligazioni'||e.blocco==='materie';
+// stesse colonne delle schede T_: alla scheda mando solo queste, mai campi calcolati
+const KT={etf:['nome','piano','blocco','peso','q','pmc','cur','pRif','dRif','nota'],piani:['piano','t','importo','giorno','dal','al','nota'],
+  movimenti:['d','piano','tipo','t','importo','q','p','stato','autore','nota','ts'],conto:['liquidita','data','quadTR','quadDiario','scarto','quadData','nota']};
+const pickT=(c,o)=>{const r={};KT[c].forEach(k=>r[k]=o[k]??'');return r};
+const putT=(c,id,o)=>db.doc('tr/'+c+'/'+id).set(pickT(c,o));
+const delT=(c,id)=>db.doc('tr/'+c+'/'+id).delete();
+const contoTR=()=>S.tr.conto.find(x=>x.id==='main')||{};
+const dmy=d=>pd(d).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
+const addDays=(d,n)=>{const x=pd(d);x.setDate(x.getDate()+n);return ymd(x)};
+
+/* calendario della borsa tedesca: Trade Republic esegue i piani solo nei giorni di borsa */
+function pasqua(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mese=Math.floor((h+l-7*m+114)/31),gg=((h+l-7*m+114)%31)+1;return new Date(y,mese-1,gg)}
+const festivi=y=>{const p=pasqua(y),s=n=>{const x=new Date(p);x.setDate(x.getDate()+n);return ymd(x)};return [y+'-01-01',s(-2),s(1),y+'-05-01',y+'-12-24',y+'-12-25',y+'-12-26',y+'-12-31']};
+const borsa=d=>{const x=pd(d),w=x.getDay();return w!==0&&w!==6&&!festivi(x.getFullYear()).includes(d)};
+function dataRata(y,m,g){const ult=new Date(y,m,0).getDate();let d=ymd(new Date(y,m-1,Math.min(g,ult)));for(let i=0;i<10&&!borsa(d);i++)d=addDays(d,1);return d}
+function nextRata(pn){const o=ymd(today),[y,m]=o.split('-').map(Number);
+  for(let k=0;k<30;k++){const yy=y+Math.floor((m-1+k)/12),mm=(m-1+k)%12+1,d=dataRata(yy,mm,+pn.giorno);
+    if(d<o)continue;if(pn.dal&&d<pn.dal)continue;if(pn.al&&d>pn.al)return null;
+    if(S.tr.movimenti.some(x=>x.d===d&&x.t===pn.t&&x.tipo==='rata'))continue;return d}return null}
+// rata mensile di un piano (o di un solo ETF) valida in una data
+const pianiAt=(d,piano,t)=>S.tr.piani.filter(p=>(!piano||p.piano===piano)&&(!t||p.t===t)&&+p.importo>0&&(!p.dal||p.dal<=d)&&(!p.al||p.al>=d));
+const rataAt=(d,piano,t)=>pianiAt(d,piano,t).reduce((a,p)=>a+(+p.importo||0),0);
+const giornoPiano=piano=>{const p=S.tr.piani.find(x=>x.piano===piano&&+x.giorno>0);return p?+p.giorno:(piano==='pc'?2:16)};
+// data "a regime": quando sono partiti tutti i piani già decisi
+const regime=()=>S.tr.piani.filter(p=>!p.al).reduce((a,p)=>p.dal&&p.dal>a?p.dal:a,ymd(today));
+
+/* prezzi e valori */
+function trPrice(t){const q=S.pxTr[t];if(q&&q.close>0)return q.close;const e=S.tr.etf.find(x=>x.id===t);return e&&+e.pRif>0?+e.pRif:null}
+function trRows(){return S.tr.etf.filter(e=>+e.q>0||e.piano).map((e,i)=>{const p=trPrice(e.id),q=+e.q||0,x=S.pxTr[e.id],ch=x&&isFinite(x.change)?+x.change:0;
+  const v=p==null?0:r2(q*p),cost=r2(q*(+e.pmc||0));return {...e,p,v,cost,pl:r2(v-cost),plp:cost?(v-cost)/cost*100:0,day:p==null?0:q*(p-p/(1+ch/100)),ch,src:x?x.src:'riferimento',col:colTR(e.id,i)}})}
+function H(){ // tutti i numeri della Home, arrotondati al centesimo prima di sommarli: così ogni somma torna
+  const T=totals(),D=dayCalc(),rows=trRows(),okDG=T.ok&&!!S.pxAt;
+  const dgLiq=r2(S.conto.liquidita),dgVal=r2(T.val),dg=r2(dgLiq+dgVal);
+  const pdR=rows.filter(e=>e.piano!=='pc'),pcR=rows.filter(e=>e.piano==='pc');
+  const sum=(a,k)=>r2(a.reduce((s,e)=>s+e[k],0));
+  const pdV=sum(pdR,'v'),pcV=sum(pcR,'v'),liq=r2(contoTR().liquidita),pcMine=r2(pcV/2),pcMarta=r2(pcV-pcMine);
+  const plPd=sum(pdR,'pl'),plPc=sum(pcR,'pl'),costPd=sum(pdR,'cost'),costPc=sum(pcR,'cost');
+  return {T,D,rows,okDG,dgLiq,dgVal,dg,dgPL:r2(T.pltot),dgDay:D.ok?D.d:null,pdV,pcV,liq,pcMine,pcMarta,plPd,plPc,costPd,costPc,
+    dayPd:pdR.reduce((s,e)=>s+e.day,0),dayPc:pcR.reduce((s,e)=>s+e.day,0),trTot:r2(pdV+pcV+liq),tutto:r2(dg+pdV+pcV+liq),mia:r2(dg+pdV+pcMine+liq)}}
+
+/* ---------- grafici ---------- */
+const SVGNS=s=>s;
+function svgOf(box){const s=box.querySelector('svg');const W=Math.max(200,box.clientWidth),Hh=Math.max(100,box.clientHeight);s.setAttribute('viewBox',`0 0 ${W} ${Hh}`);return [s,W,Hh]}
+const kfmt=v=>Math.abs(v)>=10000?num(v/1000,0)+'k':num(v/1000,1)+'k';
+function donut(box,parts,center){const [s,W,Hh]=svgOf(box);const R=Math.min(W,Hh)/2,r=R*.66,cx=W/2,cy=Hh/2,tot=parts.reduce((a,p)=>a+p.v,0);let a0=-Math.PI/2,h='';
+  const gap=parts.length>1?.025:0;
+  parts.forEach(p=>{let a1=a0+p.v/tot*Math.PI*2-gap;if(parts.length===1)a1=a0+Math.PI*2-.0001;const L=a1-a0>Math.PI?1:0;
+    const P=(a,rr)=>[cx+rr*Math.cos(a),cy+rr*Math.sin(a)];const [x0,y0]=P(a0,R),[x1,y1]=P(a1,R),[x2,y2]=P(a1,r),[x3,y3]=P(a0,r);
+    h+=`<path d="M${x0} ${y0}A${R} ${R} 0 ${L} 1 ${x1} ${y1}L${x2} ${y2}A${r} ${r} 0 ${L} 0 ${x3} ${y3}Z" fill="${p.c}"><title>${esc(p.n)}</title></path>`;a0=a1+gap});
+  const fs=Math.min(R>70?16:13,(r*1.8)/(String(center[1]).length*.62));
+  h+=`<text x="${cx}" y="${cy-5}" text-anchor="middle" fill="#8d8d93" font-size="11" font-family="DM Sans,system-ui,sans-serif">${esc(center[0])}</text><text x="${cx}" y="${cy+13}" text-anchor="middle" fill="#fff" font-size="${fs.toFixed(1)}" font-family="Share Tech Mono,ui-monospace,monospace">${esc(center[1])}</text>`;s.innerHTML=h}
+function spark(vals,col){if(vals.length<2)return '';const W=90,Hh=28,mn=Math.min(...vals),mx=Math.max(...vals),n=vals.length-1;
+  const p=vals.map((v,i)=>(i?'L':'M')+(i/n*W).toFixed(1)+' '+(Hh-2-(v-mn)/(mx-mn||1)*(Hh-4)).toFixed(1)).join('');
+  return `<svg class="spark" viewBox="0 0 ${W} ${Hh}" aria-hidden="true"><path d="${p}" fill="none" stroke="${col}" stroke-width="1.8"/></svg>`}
+
+/* ---------- HOME ---------- */
+let HM='tot',HPER='1A',DSEL='tipo';
+const HP=[['1M',31],['3M',92],['6M',183],['1A',366],['Tutto',null]];
+const MODO={tot:'Patrimonio totale',mia:'Patrimonio · la mia parte',dg:'Dettaglio · DeGiro',tr:'Dettaglio · Trade Republic',pc:'Dettaglio · PAC di coppia (VWCE con Marta)'};
+function renderHome(){
+  const h=H(),M=HM,pcM=M==='pc';
+  document.querySelectorAll('#hSel button').forEach(b=>b.classList.toggle('on',b.dataset.m===M));
+  const needDG=M==='tot'||M==='mia'||M==='dg',wait=needDG&&!h.okDG;
+  let tot,pl,day,plp=null;
+  if(M==='tot'){tot=h.tutto;pl=h.dgPL+h.plPd+h.plPc;day=h.dgDay==null?null:h.dgDay+h.dayPd+h.dayPc}
+  else if(M==='mia'){tot=h.mia;pl=h.dgPL+h.plPd+h.plPc/2;day=h.dgDay==null?null:h.dgDay+h.dayPd+h.dayPc/2}
+  else if(M==='dg'){tot=h.dg;pl=h.dgPL;day=h.dgDay;const vs=versato(ymd(today));plp=vs?pl/vs*100:null}
+  else if(M==='tr'){tot=h.trTot;pl=h.plPd+h.plPc;day=h.dayPd+h.dayPc;plp=(h.costPd+h.costPc)?pl/(h.costPd+h.costPc)*100:null}
+  else {tot=h.pcV;pl=h.plPc;day=h.dayPc;plp=h.costPc?pl/h.costPc*100:null}
+  $('hLab').textContent=MODO[M];
+  $('hTot').textContent=wait?'€ …':E(tot);
+  $('hPL').innerHTML=wait?'':`<span class="xpill ${cl(pl)}">${M==='tr'||M==='pc'?'P/L':'P/L totale'} <b>${esc(eur(r2(pl)))}</b>${plp!=null?' · '+PCT(plp):''}</span>`+
+    (day!=null?`<span class="xpill ${cl(day)}">Oggi <b>${esc(eur(r2(day)))}</b> · ${PCT(tot-day?day/(tot-day)*100:0)}</span>`:'');
+  const TOT=h.tutto,quota=v=>num(v/TOT*100,1)+'%';
+  const rowsC=(items,lab,note)=>`<div class="cg">${items.map((x,i)=>`<span>${i?'+ ':''}${esc(x[0])}</span><b>${E(x[1])}</b>`).join('')}<i class="cs"></i><span class="ct">= ${esc(lab)}</span><b class="ct">${E(r2(items.reduce((a,x)=>a+x[1],0)))}</b></div>${note?`<div class="cn">${note}</div>`:''}`;
+  let comp='';
+  if(wait)comp='<div class="cn">Attendo i prezzi DeGiro…</div>';
+  else if(M==='tot')comp=rowsC([['DeGiro',h.dg],['Portafoglio Definitivo',h.pdV],['PAC Coppia',h.pcV],['Liquidità Trade Republic',h.liq]],'Patrimonio totale');
+  else if(M==='mia')comp=rowsC([['DeGiro',h.dg],['Portafoglio Definitivo',h.pdV],['Tua metà PAC Coppia',h.pcMine],['Liquidità Trade Republic',h.liq]],'La mia parte',`È il patrimonio totale (${E(TOT)}) senza la metà di Marta del PAC Coppia (${E(h.pcMarta)}).`);
+  else if(M==='tr')comp=rowsC([['Portafoglio Definitivo',h.pdV],['PAC Coppia',h.pcV],['Liquidità Trade Republic',h.liq]],'Trade Republic',h.okDG?`È il ${quota(tot)} del patrimonio totale (${E(TOT)}), già compreso lì.`:'');
+  else if(pcM)comp=rowsC([['Tua metà',h.pcMine],['Metà di Marta',h.pcMarta]],'PAC di coppia',h.okDG?`È il ${quota(tot)} del patrimonio totale (${E(TOT)}), già compreso lì. La tua metà è anche dentro "La mia parte".`:'');
+  else comp=rowsC([['Azioni',h.dgVal],['Liquidità',h.dgLiq]],'DeGiro',`È il ${quota(tot)} del patrimonio totale (${E(TOT)}), già compreso lì.`);
+  $('hComp').innerHTML=comp;
+  $('hPer').innerHTML=HP.map(([k])=>`<button type="button" data-hp="${k}" class="${k===HPER?'on':''}">${k}</button>`).join('');
+  areaHome(h);
+  // come sono investiti: ogni fetta somma esattamente al numero grande
+  const half=M==='mia',pdR=h.rows.filter(e=>e.piano!=='pc'),sumB=b=>r2(pdR.filter(e=>e.blocco===b).reduce((s,e)=>s+e.v,0));
+  const azETF=r2(sumB('azioni')+(M==='tot'||M==='tr'?h.pcV:h.pcMine)),ob=sumB('obbligazioni'),mp=sumB('materie');
+  let parts;
+  if(pcM)parts=DSEL==='conto'?[{n:'Vincenzo',v:h.pcMine,c:'#FF6B1A'},{n:'Marta',v:h.pcMarta,c:'#8a3a10'}]:[{n:'ETF azionari (VWCE)',v:h.pcV,c:'#2ABFB0'}];
+  else if(M==='tr')parts=DSEL==='conto'?[{n:'Portafoglio Definitivo',v:h.pdV,c:'#2ABFB0'},{n:'PAC Coppia',v:h.pcV,c:'#FF6B1A'},{n:'Liquidità',v:h.liq,c:'#5b5b62'}]:[{n:'ETF azionari',v:azETF,c:'#2ABFB0'},{n:'Obbligazioni',v:ob,c:'#A78BFA'},{n:'Materie prime',v:mp,c:'#F5C842'},{n:'Liquidità',v:h.liq,c:'#5b5b62'}];
+  else if(M==='dg')parts=[{n:'Azioni',v:h.dgVal,c:'#E85454'},{n:'Liquidità',v:h.dgLiq,c:'#5b5b62'}];
+  else if(DSEL==='conto')parts=[{n:'DeGiro',v:h.dg,c:'#E85454'},{n:'Portafoglio Definitivo',v:h.pdV,c:'#2ABFB0'},{n:'PAC Coppia'+(half?' (tua metà)':''),v:half?h.pcMine:h.pcV,c:'#FF6B1A'},{n:'Liquidità Trade Republic',v:h.liq,c:'#5b5b62'}];
+  else parts=[{n:'ETF azionari',v:azETF,c:'#2ABFB0'},{n:'Azioni singole',v:h.dgVal,c:'#E85454'},{n:'Obbligazioni',v:ob,c:'#A78BFA'},{n:'Materie prime',v:mp,c:'#F5C842'},{n:'Liquidità',v:r2(h.dgLiq+h.liq),c:'#5b5b62'}];
+  parts=parts.filter(p=>p.v>0);const pt=r2(parts.reduce((a,p)=>a+p.v,0));
+  $('dSel').style.display=M==='dg'?'none':'';
+  if(wait||!parts.length){$('hDonut').querySelector('svg').innerHTML='';$('hDl').innerHTML='<li class="mute" style="display:block">Attendo i prezzi…</li>'}
+  else{donut($('hDonut'),parts,['totale',E(pt)]);
+    $('hDl').innerHTML=parts.map(p=>`<li><i style="background:${p.c}"></i><span>${esc(p.n)}</span><b>${num(p.v/pt*100,1)}%<small>${E(p.v)}</small></b></li>`).join('')+`<li class="tt"><i></i><span>Totale</span><b>100%<small>${E(pt)}</small></b></li>`}
+  // rendimento
+  let rows=[];
+  if(M==='dg')S.posizioni.forEach(p=>{const c=posCalc(p);if(c.plp!=null)rows.push({t:p.t,p:c.plp})});
+  if(M!=='dg')h.rows.filter(e=>pcM?e.piano==='pc':true).forEach(e=>rows.push({t:e.id,p:e.plp}));
+  if(needDG){const vs=versato(ymd(today));if(vs&&h.okDG)rows.push({t:M==='dg'?'Conto':'DeGiro',p:h.dgPL/vs*100})}
+  rows.sort((a,b)=>b.p-a.p);const mx=Math.max(3,...rows.map(r=>Math.abs(r.p)));
+  $('hBars').innerHTML=rows.map(r=>{const w=Math.abs(r.p)/mx*50;return `<div class="r"><b>${esc(r.t)}</b><div class="t"><i style="${r.p>=0?'left:50%':'right:50%'};width:${w.toFixed(1)}%;background:${r.p>=0?'var(--te)':'var(--re)'}"></i></div><span class="v ${cl(r.p)}">${PCT(r.p)}</span></div>`}).join('')||'<p class="mute" style="margin:0">Nessuno strumento.</p>';
+  // scadenze
+  const up=[];
+  if(needDG)allEvents().filter(e=>days(e.d)>=0).forEach(e=>up.push({d:e.d,w:e.w,s:'DeGiro'+(e.s?' · '+e.s:''),c:'var(--re)'}));
+  if(M!=='dg')trScadenze(pcM).forEach(x=>up.push(x));
+  up.sort((a,b)=>a.d.localeCompare(b.d));
+  $('hUp').innerHTML=up.slice(0,6).map(u=>{const dt=pd(u.d);return `<li><div class="xdd" style="--c:${u.c}"><b>${dt.getDate()}</b><small>${esc(mesi(dt))}</small></div><div>${esc(u.w)}<small>${esc(u.s||'')}</small></div><span class="n">${u.v?E(u.v,0):''}</span></li>`}).join('')||'<li style="display:block" class="mute">Nessuna scadenza.</li>';
+  // conti
+  const dgH=S.storico.filter(x=>+x.tot>0).sort((a,b)=>a.d.localeCompare(b.d)).slice(-60).map(x=>+x.tot),trS=S.tr.storico.filter(x=>+x.tot>0).sort((a,b)=>a.d.localeCompare(b.d));
+  const ACC=[{k:'dg',n:'DeGiro',s:'Azioni · aggiornato dal progetto DeGiro Trading e dalle mail DeGiro',v:h.dg,pl:h.dgPL,c:'var(--re)',h:'#panoramica',sp:spark(h.okDG?[...dgH,h.dg]:dgH,'#E85454')},
+    {k:'tr',n:'Trade Republic',s:'Portafoglio Definitivo + PAC Coppia + liquidità · aggiornato dal progetto Portafoglio Definitivo',v:h.trTot,pl:r2(h.plPd+h.plPc),c:'var(--te)',h:'#tr',sp:spark([...trS.map(x=>+x.tot),h.trTot],'#2ABFB0')},
+    {k:'pc',n:'PAC di coppia',s:'VWCE con Marta 50/50 · dentro Trade Republic',v:h.pcV,pl:h.plPc,c:'var(--or)',h:'#tr',sp:spark([...trS.map(x=>+x.pc||0),h.pcV],'#FF6B1A')}];
+  $('hAcc').innerHTML=ACC.filter(a=>M==='dg'?a.k==='dg':pcM?a.k==='pc':M==='tr'?a.k!=='dg':true)
+    .map(a=>`<a class="xacc" href="${a.h}"><i style="background:${a.c}"></i><div><b>${esc(a.n)}</b><small>${esc(a.s)}</small></div><div><div class="n">${a.k==='dg'&&!h.okDG?'…':E(a.v)}</div><small class="${cl(a.pl)}" style="text-align:right">${esc(eur(a.pl))}</small>${a.sp}</div></a>`).join('');
+}
+function trScadenze(soloPc){
+  const out=[],g={};
+  S.tr.piani.forEach(pn=>{if(!(+pn.importo>0)||!(+pn.giorno>0))return;if(soloPc&&pn.piano!=='pc')return;const d=nextRata(pn);if(!d)return;const k=pn.piano+'|'+d;(g[k]=g[k]||{d,piano:pn.piano,it:[]}).it.push(pn)});
+  Object.values(g).forEach(x=>{const v=x.it.reduce((a,p)=>a+(+p.importo||0),0);
+    out.push({d:x.d,w:'Rata '+PIANO[x.piano],s:x.it.map(p=>p.t+' € '+num(+p.importo,0)).join(' · ')+(x.piano==='pc'?' · metà a testa':''),v,c:x.piano==='pc'?'var(--or)':'var(--te)'})});
+  if(!soloPc){const pr={};S.tr.movimenti.filter(m=>m.stato==='programmato').forEach(m=>{(pr[m.d]=pr[m.d]||[]).push(m)});
+    Object.entries(pr).forEach(([d,ms])=>out.push({d,w:ms.some(m=>m.tipo==='tranche')?'Tranche programmata':'Lump sum programmato',s:ms.map(m=>m.t).join(' · ')+' · '+(/liquidit/i.test(ms[0].nota)?'dalla liquidità TR':'Trade Republic'),v:ms.reduce((a,m)=>a+(+m.importo||0),0),c:'var(--vi)'}))}
+  return out}
+
+function areaHome(h){
+  const box=$('hArea'),M=HM,td=ymd(new Date());
+  const dg=new Map();S.storico.filter(x=>x.d&&+x.tot>0).forEach(x=>dg.set(x.d,+x.tot));if(h.okDG)dg.set(td,h.dg);
+  const tr=new Map();S.tr.storico.filter(x=>x.d&&+x.tot>0).forEach(x=>tr.set(x.d,{tot:+x.tot,pc:+x.pc||0}));tr.set(td,{tot:h.trTot,pc:h.pcV});
+  const dk=[...dg.keys()].sort(),tk=[...tr.keys()].sort(),trStart=tk[0];
+  const at=(keys,map,d)=>{let v=null;for(const k of keys){if(k>d)break;v=map.get(k)}return v};
+  let dates=M==='dg'?dk:(M==='tr'||M==='pc')?tk:[...new Set([...dk,...tk])].sort().filter(d=>d>=trStart);
+  const per=HP.find(p=>p[0]===HPER)[1];if(per){const st=ymd(new Date(Date.now()-per*864e5));dates=dates.filter(d=>d>=st)}
+  const single=M==='dg'||M==='tr'||M==='pc',C1=M==='pc'?'#FF6B1A':M==='tr'?'#2ABFB0':'#E85454';
+  const pts=dates.map(d=>{const a=at(dk,dg,d),b=d>=trStart?at(tk,tr,d):null;
+    const trv=b==null?null:M==='mia'?r2(b.tot-b.pc/2):M==='pc'?b.pc:b.tot;
+    return {d,dgv:a||0,trv,y:M==='dg'?(a||0):(M==='tr'||M==='pc')?(trv||0):(a||0)+(trv||0)}});
+  const om=box.querySelector('.msg');om&&om.remove();
+  $('hLegA').innerHTML=single?`<span><i style="background:${C1}"></i>${M==='dg'?'DeGiro':M==='tr'?'Trade Republic · titoli + liquidità':'PAC di coppia'}</span>`
+    :`<span><i style="background:var(--re)"></i>DeGiro</span><span><i style="background:var(--te)"></i>Trade Republic${M==='mia'?' · tua parte':''}</span>`;
+  if(pts.length<2){box.querySelector('svg').innerHTML='';box.onpointermove=null;
+    box.insertAdjacentHTML('beforeend',`<div class="msg"><div><b style="color:var(--ink);font-weight:500">${M==='dg'?'Pochi dati per questo periodo.':'Il grafico parte dal '+esc(it(trStart))+', il primo giorno con Trade Republic nel Diario.'}</b>${M==='dg'?'':`<br>Ogni sera alle 22:30 si aggiunge un punto e il grafico si riempie da solo.${M!=='pc'&&M!=='tr'?'<br><button type="button" class="xbtn" data-m="dg" style="margin-top:10px">Vedi lo storico DeGiro dal '+esc(it(dk[0]))+'</button>':''}`}</div></div>`);return}
+  const [s,W,Hh]=svgOf(box),pl=46,pr=10,pt=10,pb=22,n=pts.length-1;
+  let lo,hi;if(single){lo=Math.min(...pts.map(p=>p.y));hi=Math.max(...pts.map(p=>p.y));const pad=((hi-lo)||hi*.02||1)*.15;lo=Math.max(0,lo-pad);hi+=pad}else{lo=0;hi=Math.max(...pts.map(p=>p.y))*1.08}
+  const X=i=>pl+(W-pl-pr)*i/n,Y=v=>pt+(Hh-pt-pb)*(1-(v-lo)/(hi-lo||1));let g='';
+  for(let i=0;i<=3;i++){const v=lo+(hi-lo)*i/3;g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="rgba(255,255,255,.06)"/><text x="${pl-8}" y="${(Y(v)+4).toFixed(1)}" fill="#8d8d93" font-size="11" text-anchor="end" font-family="Share Tech Mono,ui-monospace,monospace">${kfmt(v)}</text>`}
+  const span=(pd(pts[n].d)-pd(pts[0].d))/864e5,lab=d=>pd(d).toLocaleDateString('it-IT',span>200?{month:'short',year:'2-digit'}:{day:'2-digit',month:'short'}).replace('.','');
+  const nl=Math.max(2,Math.min(6,Math.floor((W-pl-pr)/90))),used=[];
+  for(let k=0;k<nl;k++){const i=Math.round(k*n/(nl-1));if(used.includes(i))continue;used.push(i);g+=`<text x="${X(i).toFixed(1)}" y="${Hh-5}" fill="#8d8d93" font-size="11" text-anchor="${i===0?'start':i===n?'end':'middle'}" font-family="Share Tech Mono,ui-monospace,monospace">${i===n?'oggi':esc(lab(pts[i].d))}</text>`}
+  const line=(f,a=0,b=n)=>pts.slice(a,b+1).map((p,j)=>(j?'L':'M')+X(a+j).toFixed(1)+' '+Y(f(p)).toFixed(1)).join('');
+  let body='';
+  const base=Y(lo).toFixed(1);
+  if(single){body=`<path d="${line(p=>p.y)}L${X(n).toFixed(1)} ${base}L${X(0).toFixed(1)} ${base}Z" fill="url(#gA)"/><path d="${line(p=>p.y)}" fill="none" stroke="${C1}" stroke-width="2.3" stroke-linejoin="round"/>`}
+  else{const i0=pts.findIndex(p=>p.trv!=null);
+    body=`<path d="${line(p=>p.dgv)}L${X(n).toFixed(1)} ${base}L${X(0).toFixed(1)} ${base}Z" fill="url(#gA)"/>`;
+    if(i0>=0){body+=`<path d="${line(p=>p.y,i0,n)}${pts.slice(i0).map((p,j,arr)=>'L'+X(n-j).toFixed(1)+' '+Y(arr[arr.length-1-j].dgv).toFixed(1)).join('')}Z" fill="url(#gB)"/>`;
+      if(i0>0)body+=`<line x1="${X(i0).toFixed(1)}" x2="${X(i0).toFixed(1)}" y1="${pt}" y2="${Hh-pb}" stroke="rgba(42,191,176,.55)" stroke-dasharray="3 4"/>`;
+      body+=`<path d="${line(p=>p.y,i0,n)}" fill="none" stroke="#2ABFB0" stroke-width="2.3" stroke-linejoin="round"/>`}
+    body+=`<path d="${line(p=>p.dgv)}" fill="none" stroke="#E85454" stroke-width="1.6" stroke-linejoin="round"/>`}
+  s.innerHTML=`<defs><linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C1}" stop-opacity=".45"/><stop offset="1" stop-color="${C1}" stop-opacity=".06"/></linearGradient>
+    <linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2ABFB0" stop-opacity=".55"/><stop offset="1" stop-color="#2ABFB0" stop-opacity=".12"/></linearGradient></defs>${g}${body}
+    <circle cx="${X(n).toFixed(1)}" cy="${Y(pts[n].y).toFixed(1)}" r="4" fill="${single?C1:'#2ABFB0'}"/><line class="cu" y1="${pt}" y2="${Hh-pb}" stroke="rgba(255,255,255,.3)" style="display:none"/><circle class="cd" r="4.5" fill="#fff" style="display:none"/>`;
+  const tip=box.querySelector('.xtip'),cu=s.querySelector('.cu'),cd=s.querySelector('.cd');
+  box.onpointermove=e=>{const r=box.getBoundingClientRect();const i=Math.max(0,Math.min(n,Math.round((e.clientX-r.left-pl)/(W-pl-pr)*n))),p=pts[i];
+    cu.setAttribute('x1',X(i));cu.setAttribute('x2',X(i));cu.style.display='';cd.setAttribute('cx',X(i));cd.setAttribute('cy',Y(p.y));cd.style.display='';
+    tip.style.display='block';tip.style.left=Math.max(90,Math.min(W-90,X(i)))+'px';const dl=i===n?'oggi':pd(p.d).toLocaleDateString('it-IT',{day:'numeric',month:'short',year:'numeric'});
+    tip.innerHTML=single?`<div class="mute">${esc(dl)}</div><div><span style="color:${C1}">●</span> <b>${E(p.y)}</b></div>`
+      :`<div class="mute">${esc(dl)}</div>${p.trv!=null?`<div>Totale <b>${E(r2(p.y))}</b></div><div><span style="color:var(--te)">●</span> Trade Republic <b>${E(p.trv)}</b></div>`:'<div class="mute">Trade Republic: storico dal '+esc(it(trStart))+'</div>'}<div><span style="color:var(--re)">●</span> DeGiro <b>${E(p.dgv)}</b></div>`};
+  box.onpointerleave=()=>{tip.style.display='none';cu.style.display='none';cd.style.display='none'};
+}
+$('v-home').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;HM=b.dataset.m;if(HM==='mia')Q='mia';else if(HM!=='dg')Q='tot';renderHome()});
+$('hPer').addEventListener('click',e=>{const b=e.target.closest('[data-hp]');if(!b)return;HPER=b.dataset.hp;renderHome()});
+$('dSel').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;DSEL=b.dataset.d;$('dSel').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderHome()});
+
+/* ---------- TRADE REPUBLIC ---------- */
+let Q='tot',YP=10,MV_ALL=false;
+function renderTR(){
+  const h=H(),mia=Q==='mia',f=e=>mia&&e.piano==='pc'?.5:1,rows=h.rows;
+  document.querySelectorAll('#qSel button').forEach(b=>b.classList.toggle('on',b.dataset.q===Q));
+  const tit=r2(h.pdV+(mia?h.pcMine:h.pcV)),tot=r2(tit+h.liq),cost=r2(h.costPd+h.costPc*(mia?.5:1)),pl=r2(h.plPd+h.plPc*(mia?.5:1)),day=h.dayPd+h.dayPc*(mia?.5:1);
+  $('tLab').textContent=mia?'Trade Republic · la mia parte':'Trade Republic · conto';
+  $('tTot').textContent=E(tot);
+  $('tSub').innerHTML=`<span>Titoli <b>${E(tit)}</b></span><span>Liquidità <b>${E(h.liq)}</b></span><span>Versato nei titoli <b>${E(cost)}</b></span>`;
+  $('tPL').innerHTML=`<span class="xpill ${cl(pl)}">P/L <b>${esc(eur(pl))}</b> · ${PCT(cost?pl/cost*100:0)}</span><span class="xpill ${cl(day)}">Oggi <b>${esc(eur(r2(day)))}</b></span>`;
+  const c=contoTR();
+  if(c.quadData){const sc=+c.scarto||0;$('tQd').className='qd'+(Math.abs(sc)>1?' ko':'');$('tQd').innerHTML=`<i></i><span>Quadratura con l'app al ${esc(it(c.quadData))}: titoli ${E(+c.quadTR||0)} · scarto ${E(sc)}</span>`}else $('tQd').innerHTML='';
+  // composizione
+  $('tSplit').innerHTML=rows.filter(e=>e.v>0).map(e=>`<i style="width:${(e.v*f(e)/tit*100).toFixed(2)}%;background:${e.col}" title="${esc(e.id)}"></i>`).join('');
+  $('tLeg').innerHTML=rows.filter(e=>e.v>0).map(e=>`<span><i style="background:${e.col}"></i>${esc(e.id)} <b class="mono" style="color:var(--ink)">${num(e.v*f(e)/tit*100,1)}%</b></span>`).join('');
+  // rate
+  const o=ymd(today),rg=regime();
+  const rl=piano=>{const now=rataAt(o,piano),fut=rataAt(rg,piano),k=piano==='pc'&&mia?.5:1;
+    const nx=S.tr.piani.filter(p=>p.piano===piano&&p.dal>o).map(p=>p.dal).sort()[0];
+    return `<span>${piano==='pd'?'Definitivo':'Coppia'} <b>${E(now*k,0)}</b>${fut!==now&&nx?` → <b>${E(fut*k,0)}</b> dal ${esc(pd(nx).toLocaleDateString('it-IT',{day:'numeric',month:'short',year:'numeric'}))}`:''}${piano==='pc'&&mia?' (tua metà)':''} · giorno ${giornoPiano(piano)}</span>`};
+  $('tRate').innerHTML=rl('pd')+rl('pc');
+  // striscia prezzi
+  $('tTape').innerHTML=rows.map(e=>{const q=S.pxTr[e.id];return `<div class="q"><div class="s1"><span>${esc(e.id)}</span><span class="${e.ch<0?'neg':'pos'}">${q&&q.src!=='riferimento'?(e.ch>0?'+':'')+num(e.ch)+'%':'—'}</span></div><div class="p">${e.p==null?'…':'€ '+num(e.p,e.p<50?3:2)}${e.src!=='tradegate'?'<span class="src">'+(e.src==='ultimo'?'ultimo':'rif.')+'</span>':''}</div></div>`}).join('')+
+    `<div class="q"><div class="s1"><span>Fonte</span><span></span></div><div class="p" style="font-size:14px;font-family:'DM Sans'">Tradegate ${S.pxTrAt?S.pxTrAt.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}):''}</div></div>`;
+  // Portafoglio Definitivo
+  const pdR=rows.filter(e=>e.piano!=='pc'),gT=g=>pdR.filter(e=>g==='az'?!isCp(e):isCp(e)).reduce((s,e)=>s+e.v,0);
+  $('pdSub').textContent=`rata ${E(rataAt(o,'pd'),0)}${rataAt(rg,'pd')!==rataAt(o,'pd')?' → '+E(rataAt(rg,'pd'),0):''} · giorno ${giornoPiano('pd')}`;
+  const riga=e=>{const G=isCp(e)?'cp':'az',w=gT(G)?e.v/gT(G):0,dv=(w-(+e.peso||0))*100,ok=Math.abs(dv)<2.5,rn=rataAt(o,'pd',e.id),rf=rataAt(rg,'pd',e.id);
+    const nx=S.tr.piani.filter(p=>p.t===e.id&&p.dal>o).map(p=>p.dal).sort()[0];
+    return `<div class="xetf"><div class="nm"><b style="color:${e.col}">${esc(e.id)}</b><small>${esc(e.nome)}</small></div><div class="vv">${E(e.v)}<small class="${cl(e.pl)}">${esc(eur(e.pl))} · ${PCT(e.plp)}</small></div>
+     <div class="wb"><i style="width:${Math.min(100,w*100).toFixed(1)}%;background:${e.col}"></i><u style="left:calc(${((+e.peso||0)*100).toFixed(1)}% - 1px)"></u></div>
+     <div class="wl"><span>${num(w*100,1)}% del gruppo · obiettivo ${num((+e.peso||0)*100,0)}% <span class="${ok?'ok':'ko'}">${ok?'in linea':PCT(dv).replace('%',' pt')}</span></span><span>${rn?'rata '+E(rn,0):rf&&nx?'rata '+E(rf,0)+' dal '+esc(pd(nx).toLocaleDateString('it-IT',{day:'numeric',month:'short'})):'nessuna rata'} · ${num(+e.q,4)} quote</span></div></div>`};
+  const pesi=a=>a.map(e=>num((+e.peso||0)*100,0)).join(' / ');
+  const az=pdR.filter(e=>!isCp(e)),cp=pdR.filter(isCp);
+  $('pdEtf').innerHTML=`<div class="gh"><span>Azioni</span><span>${E(gT('az'),0)} · ${pesi(az)}</span></div>`+az.map(riga).join('')+(cp.length?`<div class="gh"><span>Contrappesi</span><span>${E(gT('cp'),0)} · ${pesi(cp)}</span></div>`+cp.map(riga).join(''):'');
+  // pesi 80/15/5: Definitivo + metà VWCE (regola del progetto)
+  const prog=S.tr.movimenti.filter(m=>m.stato==='programmato'),pB=b=>prog.filter(m=>{const e=S.tr.etf.find(x=>x.id===m.t);return e&&(b==='az'?!isCp(e):e.blocco===b)}).reduce((a,m)=>a+(+m.importo||0)*(m.piano==='pc'?.5:1),0);
+  const sb=b=>pdR.filter(e=>b==='az'?!isCp(e):e.blocco===b).reduce((s,e)=>s+e.v,0);
+  const A=sb('az')+h.pcMine,O=sb('obbligazioni'),Mt=sb('materie'),B=A+O+Mt;
+  const A2=A+pB('az'),O2=O+pB('obbligazioni'),M2=Mt+pB('materie'),B2=A2+O2+M2,hasP=prog.length>0,dP=hasP?prog.map(m=>m.d).sort()[0]:null;
+  const cp3=[{n:'Azioni',v:A,v2:A2,c:'#2ABFB0',o:80},{n:'Obbligazioni',v:O,v2:O2,c:'#A78BFA',o:15},{n:'Materie prime',v:Mt,v2:M2,c:'#F5C842',o:5}];
+  donut($('tDonut'),cp3,['base',E(B,0)]);
+  const f1=x=>num(x*100,1)+'%';
+  $('tDl').innerHTML=cp3.map(p=>`<li><i style="background:${p.c}"></i><span>${p.n}</span><b>${f1(p.v/B)}</b></li>`).join('');
+  $('tWt').innerHTML=`<tr><th></th><th>Oggi</th>${hasP?`<th>Dopo ${esc(pd(dP).toLocaleDateString('it-IT',{day:'2-digit',month:'2-digit'}))}</th>`:''}<th>Obiettivo</th></tr>`+cp3.map(p=>`<tr><td><i style="background:${p.c}"></i>${p.n}</td><td>${f1(p.v/B)}</td>${hasP?`<td>${f1(p.v2/B2)}</td>`:''}<td>${p.o}%</td></tr>`).join('');
+  const r1=x=>Math.round(x*1000)/1000,cpo=r1(O/B)+r1(Mt/B),cp2=r1(O2/B2)+r1(M2/B2),inb=x=>x>=.15&&x<=.25;
+  $('tBand').innerHTML=`<div class="band ${inb(cpo)?'ok':'ko'}">Contrappesi oggi <b>${f1(cpo)}</b> · ${inb(cpo)?'dentro la fascia 15–25%':cpo<.15?'sotto la fascia 15–25%':'sopra la fascia 15–25%'}.${hasP?` Dopo il programmato del ${esc(it(dP))} <b>${f1(cp2)}</b>${inb(cp2)?' · in fascia':''}.`:''}</div>`;
+  // PAC Coppia
+  const v=rows.find(e=>e.piano==='pc');
+  $('pcSub').textContent=`con Marta 50/50 · rata ${E(rataAt(o,'pc'),0)} · giorno ${giornoPiano('pc')}`;
+  $('pcEtf').innerHTML=v?`<div class="xetf"><div class="nm"><b style="color:${v.col}">${esc(v.id)}</b><small>${esc(v.nome)}</small></div><div class="vv">${E(v.v*f(v))}<small class="${cl(v.pl)}">${esc(eur(r2(v.pl*f(v))))} · ${PCT(v.plp)}</small></div><div class="wl"><span>${num(+v.q,4)} quote · prezzo medio € ${num(+v.pmc,2)}</span><span>${mia?'tua metà':'intero'}</span></div></div>`:'<p class="mute">Nessun ETF nel PAC Coppia.</p>';
+  $('pcLeg').innerHTML=`<span><i style="background:var(--or)"></i>Vincenzo <b class="mono" style="color:var(--ink)">${E(h.pcMine)}</b></span><span><i style="background:rgba(255,107,26,.35)"></i>Marta <b class="mono" style="color:var(--ink)">${E(h.pcMarta)}</b></span>`;
+  // programmati
+  const byD={};prog.forEach(m=>{(byD[m.d]=byD[m.d]||[]).push(m)});
+  $('tProg').innerHTML=Object.keys(byD).sort().map(d=>{const ms=byD[d],tot=ms.reduce((a,m)=>a+(+m.importo||0),0),late=d<o;
+    return `<div class="xc" style="margin-bottom:12px${late?';border-color:rgba(245,200,66,.55)':''}"><div class="xph"><h2>${ms.some(m=>m.tipo==='tranche')?'Tranche programmata':'Lump sum programmato'} · ${esc(dmy(d))}</h2><span class="mute">${esc(PIANO[ms[0].piano])} · ${E(tot,0)} · ${/liquidit/i.test(ms[0].nota)?'dalla liquidità TR':'con bonifico'}${late?' · <span class="warn">da confermare</span>':''}</span></div>
+      <div class="xtr">${ms.map(m=>{const e=rows.find(x=>x.id===m.t);return `<div style="--c:${e?e.col:'#777'}">${esc(m.t)}<b>${E(+m.importo,0)}</b></div>`}).join('')}</div>
+      <div class="xbtns"><button class="xbtn p" type="button" data-act="trDone" data-id="${esc(d)}">Segna eseguito</button><button class="xbtn" type="button" data-act="trDel" data-id="${esc(d)}">Elimina</button></div></div>`}).join('');
+  projection(h);
+  // movimenti
+  const mv=[...S.tr.movimenti].sort((a,b)=>String(b.d).localeCompare(a.d)||String(b.ts).localeCompare(a.ts));
+  const CH={lump:'<span class="xchip ls">lump sum</span>',cambio:'<span class="xchip cl">cambio rata</span>',tranche:'<span class="xchip tr">tranche</span>',rata:'<span class="xchip">rata</span>'};
+  $('mv').innerHTML=(MV_ALL?mv:mv.slice(0,10)).map(m=>{const dt=pd(m.d);
+    const det=[m.t,m.q?num(+m.q,4)+' quote':'',m.p?'@ € '+num(+m.p,m.p<50?3:2):'',m.nota].filter(Boolean).join(' · ');
+    return `<li><div class="xdd" style="--c:${m.piano==='pc'?'var(--or)':'var(--te)'}"><b>${dt.getDate()}</b><small>${esc(mesi(dt))} ${String(dt.getFullYear()).slice(2)}</small></div><div class="w">${esc({pd:'Definitivo',pc:'Coppia'}[m.piano]||m.piano)}${CH[m.tipo]||''}${m.stato==='programmato'?'<span class="xchip pr">programmato</span>':''}<small>${esc(det)} · scritto da ${esc(m.autore||'—')}</small></div><div class="n">${m.tipo==='cambio'?'rata '+E(+m.importo,0):E(+m.importo)}</div></li>`}).join('')||'<li style="display:block" class="mute">Nessun movimento.</li>';
+  $('mvMore').innerHTML=mv.length>10?`<button class="xbtn" type="button" id="mvAll">${MV_ALL?'Mostra solo gli ultimi 10':'Mostra tutti ('+mv.length+')'}</button>`:'';
+}
+const SCEN=[{k:'Pessimistico',a:.04,b:.02,c:'#E85454'},{k:'Base',a:.07,b:.035,c:'#2ABFB0'},{k:'Ottimistico',a:.10,b:.05,c:'#F5C842'}];
+function proj(A0,C0,ve0,ra,rc,sc,anni){const ma=Math.pow(1+sc.a,1/12)-1,mc=Math.pow(1+sc.b,1/12)-1;let a=A0,c=C0,ve=ve0;const o=[{m:0,v:a+c,ve}];
+  for(let m=1;m<=anni*12;m++){a=a*(1+ma)+ra;c=c*(1+mc)+rc;ve+=ra+rc;if(m%12===0){a*=.998;c*=.998}o.push({m,v:a+c,ve})}return o}
+function projection(h){
+  const mia=Q==='mia',f=e=>mia&&e.piano==='pc'?.5:1,rows=h.rows;
+  const prog=S.tr.movimenti.filter(m=>m.stato==='programmato'),pk=m=>(+m.importo||0)*(mia&&m.piano==='pc'?.5:1);
+  const isCpT=t=>{const e=S.tr.etf.find(x=>x.id===t);return e&&isCp(e)};
+  const A0=rows.filter(e=>!isCp(e)).reduce((s,e)=>s+e.v*f(e),0)+prog.filter(m=>!isCpT(m.t)).reduce((s,m)=>s+pk(m),0);
+  const C0=rows.filter(isCp).reduce((s,e)=>s+e.v*f(e),0)+prog.filter(m=>isCpT(m.t)).reduce((s,m)=>s+pk(m),0);
+  const ve0=rows.reduce((s,e)=>s+e.cost*f(e),0)+prog.reduce((s,m)=>s+pk(m),0);
+  const rg=regime();let ra=0,rc=0;pianiAt(rg).forEach(p=>{const k=(mia&&p.piano==='pc'?.5:1)*(+p.importo||0);if(isCpT(p.t))rc+=k;else ra+=k});
+  const Sx=SCEN.map(sc=>({...sc,pts:proj(A0,C0,ve0,ra,rc,sc,YP)}));
+  const box=$('pj');const [svg,W,Hh]=svgOf(box);const pl=50,pr=10,pt=10,pb=24,N=YP*12,max=Math.max(...Sx[2].pts.map(p=>p.v))*1.06;
+  const X=m=>pl+(W-pl-pr)*m/N,Y=v=>pt+(Hh-pt-pb)*(1-v/max);
+  const path=(pts,k)=>pts.map((p,i)=>(i?'L':'M')+X(p.m).toFixed(1)+' '+Y(p[k]).toFixed(1)).join('');
+  let g='';for(let i=0;i<=4;i++){const v=max*i/4;g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="rgba(255,255,255,.06)"/><text x="${pl-8}" y="${(Y(v)+4).toFixed(1)}" fill="#8d8d93" font-size="11" text-anchor="end" font-family="Share Tech Mono,ui-monospace,monospace">${num(v/1000,0)}k</text>`}
+  const y0=today.getFullYear(),m0=today.getMonth(),st=YP>10?3:2;
+  for(let y=0;y<=YP;y+=st){g+=`<text x="${X(y*12).toFixed(1)}" y="${Hh-5}" fill="#8d8d93" font-size="11" text-anchor="${y===0?'start':y+st>YP?'end':'middle'}" font-family="Share Tech Mono,ui-monospace,monospace">${y===0?'oggi':y0+y}</text>`}
+  const band=path(Sx[2].pts,'v')+Sx[0].pts.slice().reverse().map(p=>'L'+X(p.m).toFixed(1)+' '+Y(p.v).toFixed(1)).join('')+'Z';
+  svg.innerHTML=`<defs><linearGradient id="gPB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2ABFB0" stop-opacity=".16"/><stop offset="1" stop-color="#2ABFB0" stop-opacity=".03"/></linearGradient>
+   <linearGradient id="gPV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#777" stop-opacity=".18"/><stop offset="1" stop-color="#777" stop-opacity="0"/></linearGradient></defs>`+g+
+   `<path d="${path(Sx[0].pts,'ve')}L${X(N)} ${Y(0)}L${X(0)} ${Y(0)}Z" fill="url(#gPV)"/><path d="${band}" fill="url(#gPB)"/>`+
+   `<path d="${path(Sx[0].pts,'ve')}" fill="none" stroke="#777" stroke-width="1.5" stroke-dasharray="4 4"/>`+
+   Sx.map(s=>`<path d="${path(s.pts,'v')}" fill="none" stroke="${s.c}" stroke-width="${s.k==='Base'?2.8:1.8}"/>`).join('')+
+   Sx.map(s=>`<circle cx="${X(N)}" cy="${Y(s.pts[N].v).toFixed(1)}" r="3.5" fill="${s.c}"/>`).join('')+
+   `<line class="cu" y1="${pt}" y2="${Hh-pb}" stroke="rgba(255,255,255,.3)" style="display:none"/>`;
+  const tip=box.querySelector('.xtip'),cu=svg.querySelector('.cu');
+  box.onpointermove=e=>{const r=box.getBoundingClientRect();let m=Math.round((e.clientX-r.left-pl)/(W-pl-pr)*N);m=Math.max(0,Math.min(N,m));
+    cu.setAttribute('x1',X(m));cu.setAttribute('x2',X(m));cu.style.display='';tip.style.display='block';tip.style.left=Math.max(90,Math.min(W-90,X(m)))+'px';
+    const dt=new Date(y0,m0+m,1);tip.innerHTML=`<div class="mute">${esc(dt.toLocaleDateString('it-IT',{month:'long',year:'numeric'}))}</div>`+Sx.slice().reverse().map(s=>`<div><span style="color:${s.c}">●</span> ${s.k} <b>${E(s.pts[m].v,0)}</b></div>`).join('')+`<div class="mute">Versato <b>${E(Sx[0].pts[m].ve,0)}</b></div>`};
+  box.onpointerleave=()=>{tip.style.display='none';cu.style.display='none'};
+  const p1=x=>num(x*100,1).replace(',0','');
+  $('sc').innerHTML=Sx.map(s=>{const fi=s.pts[N],gg=fi.v-fi.ve;return `<div class="xscc" style="--c:${s.c}"><h4><span>${s.k}</span><span>azioni ${p1(s.a)}% · contrappesi ${p1(s.b)}%</span></h4><div class="fin">${E(fi.v,0)}</div>
+    <dl><dt>Versato</dt><dd>${E(fi.ve,0)}</dd><dt>Guadagno</dt><dd class="${cl(gg)}">${esc(eur(Math.round(gg))).replace(',00','')}</dd><dt>Moltiplicatore</dt><dd>× ${num(fi.v/fi.ve,2)}</dd></dl></div>`}).join('');
+  $('hyp').innerHTML=`Rendimenti annui degli scenari del documento Portafoglio Definitivo, in linea con le medie storiche: l'azionario globale in euro ha reso circa l'8,5% l'anno dal 1992 e l'8,7% negli ultimi 20 anni, quindi il 7% del base è prudente; le obbligazioni globali oggi rendono circa il 4% a scadenza. Si parte da ${E(A0+C0,0)} (oggi${prog.length?' + programmato':''}), poi ${E(ra+rc,0)} al mese: azioni ${E(ra,0)}, contrappesi ${E(rc,0)}${mia?' (PAC Coppia: tua metà)':''}. Valori lordi con il bollo 0,20% l'anno: le tasse le calcola il broker. Non include il passaggio al 70/30 dal 2037.`;
+}
+$('qSel').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;Q=b.dataset.q;HM=Q==='mia'?'mia':'tot';renderTR()});
+$('anni').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(!b)return;YP=+b.dataset.y;$('anni').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));projection(H())});
+document.addEventListener('click',e=>{if(e.target.closest('#mvAll')){MV_ALL=!MV_ALL;renderTR()}});
+function renderAvvisi(){const a=S.avvisi||[];$('avvisi').innerHTML=a.length?`<div class="avv" role="alert"><span class="ic">!</span><div><b>${a.length===1?'Qualcosa da controllare':a.length+' cose da controllare'}</b><ul>${a.map(x=>`<li>${esc(x.t)}</li>`).join('')}</ul></div></div>`:''}
 
 /* ---------- finestre di modifica ---------- */
 let onSave=null;
@@ -672,8 +1218,9 @@ const A={
    await note('Vendita',`Venduto ${p.t}: ${q} @ ${fm(pu,p.cur)} · P/L lordo ${eur(lordo)} · netto ${eur(netto)}`)})},
  editpos(id){const p=S.posizioni.find(x=>x.id===id);openDlg('Modifica posizione '+p.t,'Per allineare il diario a DeGiro.',[[{k:'q',l:'Quantità',type:'number',v:p.q},{k:'pmc',l:'Prezzo medio',type:'number',v:p.pmc}],[{k:'costoEur',l:'Costo totale in € (con commissioni)',type:'number',v:p.costoEur.toFixed(2)}]],async()=>{
    await put('posizioni/'+id,{...stripId(p),q:nv('q')||p.q,pmc:nv('pmc')||p.pmc,costoEur:nv('costoEur')||p.costoEur})})},
- editcard(id){const t=S.titoli.find(x=>x.id===id);openDlg('Scheda '+t.id,'',[[{k:'tesi',l:'Tesi',type:'area',v:t.tesi}],[{k:'uscita',l:'Esci se',type:'area',v:t.uscita}],[{k:'ob1',l:'Obiettivo 1',v:t.ob1},{k:'ob2',l:'Obiettivo 2',v:t.ob2}],[{k:'orizzonte',l:'Orizzonte',v:t.orizzonte},{k:'conti',l:'Prossimi conti',type:'date',v:t.conti}]],async()=>{
-   await put('titoli/'+id,{...stripId(t),tesi:val('tesi'),uscita:val('uscita'),ob1:val('ob1'),ob2:val('ob2'),orizzonte:val('orizzonte'),conti:val('conti')})})},
+ editcard(id){const t=S.titoli.find(x=>x.id===id);openDlg('Scheda '+t.id,'Cassettista: rate sui supporti e rata 3 dopo i conti. Swing: entrata, obiettivi e uscita in giorni o settimane.',[[{k:'tipo',l:'Modalità',type:'select',v:t.tipo||'cassettista',opts:[['cassettista','Cassettista'],['swing','Swing'],['speculativa','Speculativa']]},{k:'tetto',l:'Tetto €',type:'number',v:t.tetto}],[{k:'r3q',l:'Rata 3 (azioni, solo cassettista)',type:'number',v:t.r3q}],[{k:'tesi',l:'Tesi',type:'area',v:t.tesi}],[{k:'uscita',l:'Esci se',type:'area',v:t.uscita}],[{k:'ob1',l:'Obiettivo 1',v:t.ob1},{k:'ob2',l:'Obiettivo 2',v:t.ob2}],[{k:'orizzonte',l:'Orizzonte',v:t.orizzonte},{k:'conti',l:'Prossimi conti',type:'date',v:t.conti}]],async()=>{
+   const tipo=val('tipo')||t.tipo;if(tipo!==t.tipo){const p=S.posizioni.find(x=>x.t===id);if(p)await put('posizioni/'+p.id,{...stripId(p),tipo})}
+   await put('titoli/'+id,{...stripId(t),tipo,tetto:nv('tetto')??t.tetto,r3q:nv('r3q')??t.r3q,tesi:val('tesi'),uscita:val('uscita'),ob1:val('ob1'),ob2:val('ob2'),orizzonte:val('orizzonte'),conti:val('conti')})})},
  newev(){openDlg('Nuovo evento','',[[{k:'d',l:'Data',type:'date',v:ymd(today)},{k:'k',l:'Tipo',type:'select',v:'al',opts:[['al','Altro'],['ea','Conti'],['cx','Cancellare ordini']]}],[{k:'w',l:'Titolo'}],[{k:'s',l:'Dettaglio'}]],async()=>{if(!val('w')||!val('d'))return 'Servono data e titolo.';await put('eventi/'+uid(),{d:val('d'),k:val('k'),w:val('w'),s:val('s')})})},
  delev(id){const e=S.eventi.find(x=>x.id===id);db.doc('eventi/'+id).delete();toast('Evento eliminato',()=>put('eventi/'+id,stripId(e)))},
  movimento(){openDlg('Movimento sul conto','Depositi, prelievi e dividendi non arrivano per mail da DeGiro: registrali qui e il diario si aggiorna. Con «Allinea» scrivi la liquidità che vedi su DeGiro.',
@@ -692,15 +1239,85 @@ const A={
    await put('conto/main',{...c,liquidita:nv('liquidita')??c.liquidita,plChiuso:nv('plChiuso')??c.plChiuso,riserva:nv('riserva')??c.riserva,data:val('data')})})}
 };
 const stripId=o=>{const{id,...r}=o;return r};
+/* ---------- azioni Trade Republic (le stesse che fa il progetto Portafoglio Definitivo) ---------- */
+const etfOf=t=>S.tr.etf.find(x=>x.id===t);
+const nowIso=()=>new Date().toISOString();
+function compra(e,imp,comm,p){ // aggiorna quote e prezzo medio dell'ETF dopo un acquisto
+  const q=Math.round((imp-comm)/p*1e6)/1e6,nq=Math.round(((+e.q||0)+q)*1e6)/1e6,npmc=Math.round((((+e.pmc||0)*(+e.q||0))+imp)/nq*1e4)/1e4;
+  e.q=nq;e.pmc=npmc;return q}
+Object.assign(A,{
+ trLump(piano){
+  const etf=S.tr.etf.filter(e=>e.piano===piano),liq=r2(contoTR().liquidita);
+  const w=e=>piano==='pc'?1/etf.length:(isCp(e)?.2:.8)*(+e.peso||0);
+  const rows=[];for(let i=0;i<etf.length;i+=2)rows.push(etf.slice(i,i+2).map(e=>({k:'a_'+e.id,l:e.id+' €',type:'number',v:''})));
+  openDlg('Lump sum · '+PIANO[piano],piano==='pd'?'Scrivi il totale: lo divido per arrivare all\'80/15/5 (azioni 65/20/15, contrappesi 75/25). Puoi cambiare ogni importo.':'Va tutto su VWCE, metà a testa con Marta.',
+   [[{k:'tot',l:'Totale €',type:'number'},{k:'d',l:'Data',type:'date',v:ymd(today)}],
+    [{k:'stato',l:'Stato',type:'select',v:'eseguito',opts:[['eseguito','Già eseguito'],['programmato','Programmato']]},{k:'fonte',l:'Pagato con',type:'select',v:'liq',opts:[['liq','Liquidità Trade Republic (€ '+num(liq)+')'],['bon','Bonifico nuovo']]}],
+    ...(piano==='pd'?rows:[]),[{k:'comm',l:'Commissione per ordine €',type:'number',v:1}]],async()=>{
+   const d=val('d')||ymd(today),stato=val('stato'),fonte=val('fonte'),comm=nv('comm')??1;
+   const imp=piano==='pd'?etf.map(e=>({e,v:r2(nv('a_'+e.id)||0)})).filter(x=>x.v>0):[{e:etf[0],v:r2(nv('tot')||0)}];
+   const tot=r2(imp.reduce((a,x)=>a+x.v,0));if(!(tot>0))return 'Scrivi gli importi.';
+   if(fonte==='liq'&&stato==='eseguito'&&tot>liq+0.005)return 'La liquidità Trade Republic è € '+num(liq)+': non basta.';
+   if(stato==='eseguito'&&imp.some(x=>!trPrice(x.e.id)))return 'Manca il prezzo di un ETF: riprova tra un minuto.';
+   const nota=(fonte==='liq'?'dalla liquidità Trade Republic':'con bonifico')+(piano==='pc'?' · € '+num(tot/2)+' + € '+num(tot/2):'');
+   for(const x of imp){const id='m'+d.replace(/-/g,'')+'-'+x.e.id.toLowerCase()+'-'+uid().slice(0,4);let q='',p='';
+     if(stato==='eseguito'){p=trPrice(x.e.id);q=compra(x.e,x.v,comm,p);await putT('etf',x.e.id,x.e)}
+     await putT('movimenti',id,{d,piano,tipo:'lump',t:x.e.id,importo:x.v,q,p,stato,autore:'Vincenzo',nota:nota+(stato==='eseguito'?' · prezzo Tradegate alla registrazione · commissione € '+num(comm):''),ts:nowIso()})}
+   if(stato==='eseguito'&&fonte==='liq')await putT('conto','main',{...contoTR(),liquidita:r2(liq-tot),data:ymd(today)});
+   toast(stato==='eseguito'?'Lump sum registrato: '+E(tot):'Lump sum programmato per il '+it(d),null,'ok')});
+  if(piano==='pd'){const t=$('f_tot');t&&t.addEventListener('input',()=>{const v=parseFloat(t.value.replace(',','.'))||0;let left=r2(v);
+    etf.forEach((e,i)=>{const el=$('f_a_'+e.id);if(!el)return;const a=i===etf.length-1?left:r2(Math.round(v*w(e)));left=r2(left-a);el.value=a?String(a):''})})}},
+ trDone(d){
+  const ms=S.tr.movimenti.filter(m=>m.stato==='programmato'&&m.d===d),liq=r2(contoTR().liquidita);if(!ms.length)return;
+  const daLiq=/liquidit/i.test(ms[0].nota);
+  const rows=[];for(let i=0;i<ms.length;i+=2)rows.push(ms.slice(i,i+2).map(m=>({k:'p_'+m.id,l:'Prezzo '+m.t+' (€ '+num(+m.importo,0)+')',type:'number',v:trPrice(m.t)?String(trPrice(m.t)):''})));
+  openDlg('Eseguito · '+dmy(d),'Controlla i prezzi con Trade Republic: le quote si calcolano da importo, commissione e prezzo.',
+   [[{k:'ed',l:'Eseguito il',type:'date',v:d<=ymd(today)?d:ymd(today)},{k:'comm',l:'Commissione per ordine €',type:'number',v:1}],
+    [{k:'fonte',l:'Pagato con',type:'select',v:daLiq?'liq':'bon',opts:[['liq','Liquidità Trade Republic (€ '+num(liq)+')'],['bon','Bonifico nuovo']]}],...rows],async()=>{
+   const comm=nv('comm')??1,ed=val('ed')||d,fonte=val('fonte'),tot=r2(ms.reduce((a,m)=>a+(+m.importo||0),0));
+   if(ms.some(m=>!(nv('p_'+m.id)>0)))return 'Scrivi tutti i prezzi.';
+   if(fonte==='liq'&&tot>liq+0.005)return 'La liquidità Trade Republic è € '+num(liq)+': non basta.';
+   for(const m of ms){const e=etfOf(m.t),p=nv('p_'+m.id);let q='';if(e){q=compra(e,+m.importo,comm,p);await putT('etf',e.id,e)}
+     await putT('movimenti',m.id,{...m,d:ed,q,p,stato:'eseguito',nota:(m.nota||'')+' · confermato da Vincenzo · commissione € '+num(comm),ts:nowIso()})}
+   if(fonte==='liq')await putT('conto','main',{...contoTR(),liquidita:r2(liq-tot),data:ymd(today)});
+   toast('Segnato come eseguito: '+E(tot),null,'ok')})},
+ trDel(d){const ms=S.tr.movimenti.filter(m=>m.stato==='programmato'&&m.d===d);ms.forEach(m=>delT('movimenti',m.id));
+  toast('Programmato del '+it(d)+' eliminato',()=>{ms.forEach(m=>putT('movimenti',m.id,m))})},
+ trRata(piano){
+  const o=ymd(today),ts=[...new Set(S.tr.piani.filter(p=>p.piano===piano&&(!p.al||p.al>=o)).map(p=>p.t))];
+  const g=giornoPiano(piano),nx=(()=>{const [y,m]=o.split('-').map(Number);for(let k=0;k<3;k++){const yy=y+Math.floor((m-1+k)/12),mm=(m-1+k)%12+1,d=dataRata(yy,mm,g);if(d>o)return ymd(new Date(yy,mm-1,g))}return o})();
+  const cur=t=>{const a=pianiAt(nx,piano,t)[0]||S.tr.piani.filter(p=>p.piano===piano&&p.t===t&&p.dal>nx).sort((a,b)=>a.dal.localeCompare(b.dal))[0];return a?+a.importo:0};
+  const rows=[];for(let i=0;i<ts.length;i+=2)rows.push(ts.slice(i,i+2).map(t=>({k:'r_'+t,l:t+' € al mese',type:'number',v:cur(t)})));
+  openDlg('Cambia rata · '+PIANO[piano],(piano==='pc'?'Importo totale del PAC Coppia (metà a testa con Marta). ':'')+'Vale dalla rata scelta in poi: le rate passate restano com\'erano. Con 0 il piano si ferma.',
+   [[{k:'dal',l:'Valida dalla rata del',type:'date',v:nx}],...rows],async()=>{
+   const dal=val('dal');if(!dal)return 'Scegli la data.';const prima=pianiAt(dal,piano).reduce((a,p)=>a+(+p.importo||0),0);let cambi=0;
+   for(const t of ts){const nuovo=nv('r_'+t);if(nuovo==null||nuovo<0)return 'Controlla gli importi.';
+     const act=pianiAt(dal,piano,t)[0],fut=S.tr.piani.filter(p=>p.piano===piano&&p.t===t&&p.dal>dal).sort((a,b)=>a.dal.localeCompare(b.dal))[0];
+     if(act){if(+act.importo===nuovo)continue;cambi++;
+       if(act.dal===dal){if(nuovo>0)await putT('piani',act.id,{...act,importo:nuovo});else await delT('piani',act.id)}
+       else{await putT('piani',act.id,{...act,al:addDays(dal,-1)});if(nuovo>0)await putT('piani',act.id.replace(/-\d{8}$/,'')+'-'+dal.replace(/-/g,''),{piano,t,importo:nuovo,giorno:+act.giorno||g,dal,al:'',nota:'cambio rata del '+it(o)})}}
+     else if(fut){if(+fut.importo===nuovo)continue;cambi++;if(nuovo>0)await putT('piani',fut.id,{...fut,importo:nuovo});else await delT('piani',fut.id)}
+     else if(nuovo>0){cambi++;await putT('piani',piano+'-'+t.toLowerCase()+'-'+dal.replace(/-/g,''),{piano,t,importo:nuovo,giorno:g,dal,al:'',nota:'nuovo piano del '+it(o)})}}
+   if(!cambi)return 'Nessun importo cambiato.';
+   const dopo=ts.reduce((a,t)=>a+(nv('r_'+t)||0),0);
+   await putT('movimenti','c'+dal.replace(/-/g,'')+'-'+piano+'-'+uid().slice(0,4),{d:dal,piano,tipo:'cambio',t:'',importo:dopo,q:'',p:'',stato:'eseguito',autore:'Vincenzo',nota:'rata da € '+num(prima,0)+' a € '+num(dopo,0)+' dalla rata del '+it(dal),ts:nowIso()});
+   toast('Rata aggiornata: da € '+num(prima,0)+' a € '+num(dopo,0),null,'ok')})}
+});
+
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;if(!db){toast('Archivio non disponibile: apri il diario dal tuo account Claude.');return}const f=A[b.dataset.act];f&&f(b.dataset.id)});
 
 /* ---------- schede ---------- */
-const views=['panoramica','ordini','posizioni','calendario','registro','titolo'];
-const route=()=>{const h=decodeURIComponent(location.hash.slice(1));let v=views.includes(h)?h:'panoramica';
+const views=['home','tr','panoramica','ordini','posizioni','calendario','registro','titolo'];
+const DGV=['panoramica','ordini','posizioni','calendario','registro','titolo'];
+const route=()=>{const h=decodeURIComponent(location.hash.slice(1));let v=h==='degiro'?'panoramica':views.includes(h)?h:'home';
   if(h.startsWith('titolo/')){v='titolo';const id=h.slice(7);if(!TL||TL.id!==id)TL={id,data:{},info:null,at:0,per:'1A',busy:false,err:false}}
   else if(v==='titolo')v='panoramica';
-  if(v!=='titolo')lastView=v;curView=v;
-  views.forEach(n=>$('v-'+n).classList.toggle('on',n===v));document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
+  if(DGV.includes(v)&&v!=='titolo')lastView=v;const cambio=curView!==v;curView=v;
+  views.forEach(n=>{const el=$('v-'+n);el.classList.toggle('on',n===v);if(cambio&&n===v){el.classList.remove('xin');void el.offsetWidth;el.classList.add('xin')}});
+  const sez=v==='home'?'home':v==='tr'?'tr':'degiro';
+  document.querySelectorAll('#tabs a').forEach(a=>{a.classList.toggle('on',a.dataset.sez===sez);if(a.dataset.sez==='degiro')a.setAttribute('href','#'+lastView)});
+  $('stabs').style.display=sez==='degiro'?'':'none';
+  document.querySelectorAll('#stabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(v==='titolo'?lastView:v)));
   if(S.titoli.length)render()};
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();
 
@@ -722,6 +1339,8 @@ function apply(j){const d=j.data||{};COLS.forEach(c=>S[c]=d[c]||[]);
     toast(o?`✓ Ordine eseguito: ${o.t} rata ${o.rata}, ${o.q} @ ${fm(o.ep,o.cur)}`:`✓ Vendita eseguita: ${c.t}, ${c.q} @ ${fm(c.pu,c.cur)}`,null,'ok');
     try{navigator.vibrate&&navigator.vibrate([120,80,120])}catch(e){}}S.conto=(d.conto||[]).find(x=>x.id==='main')||{};
   S.px=j.px||{};S.fx=S.px['FX:EURUSD']?S.px['FX:EURUSD'].close:null;S.pxAt=j.pxTs?new Date(j.pxTs):null;
+  const t=j.tr||{};S.tr={etf:t.etf||[],piani:t.piani||[],movimenti:t.movimenti||[],conto:t.conto||[],storico:t.storico||[]};
+  S.pxTr=j.pxTr||{};S.pxTrAt=j.pxTrTs?new Date(j.pxTrTs):null;S.avvisi=j.avvisi||[];
   liveState();render()}
 async function leggi(r){const t=r.headers.get('content-type')||'';if(r.redirected||!t.includes('json')){sessione();throw new Error('sessione scaduta')}return r.json()}
 function sessione(){$('boot').style.display='';$('boot').innerHTML='Sessione scaduta: <a href="/login" style="color:var(--or)">rientra con Google</a> e riapri il diario.'}

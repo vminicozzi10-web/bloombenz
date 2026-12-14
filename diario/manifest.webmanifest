@@ -1,7 +1,7 @@
 {
-  "name": "Diario DeGiro",
+  "name": "Diario",
   "short_name": "Diario",
-  "description": "Trading journal del portafoglio DeGiro: saldo, ordini, posizioni e scadenze.",
+  "description": "Diario BloomBenz: patrimonio, DeGiro e Trade Republic con prezzi in tempo reale.",
   "lang": "it",
   "start_url": "/diario/",
   "scope": "/diario/",
