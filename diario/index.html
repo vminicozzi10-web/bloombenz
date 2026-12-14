@@ -201,6 +201,8 @@ main.wrap{padding-top:16px;padding-bottom:60px}
 .xup .n{font-size:14.5px;white-space:nowrap}
 .xetf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;padding:11px 0;border-top:1px solid var(--line)}
 .xetf:first-of-type{border-top:0;padding-top:2px}
+#v-etf .tl-kv dd{white-space:normal;overflow:visible}#v-etf .tl-kv dd small{white-space:nowrap}
+a.xetf{color:inherit;text-decoration:none;border-radius:10px;transition:background .15s}a.xetf:hover{background:rgba(255,255,255,.03)}a.xetf:hover .nm b{text-decoration:underline}
 .xetf .nm{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .xetf .nm b{font-family:"Share Tech Mono",monospace;font-weight:400;font-size:15.5px}
 .xetf .nm small{color:var(--mute);font-size:12.5px}
@@ -303,6 +305,7 @@ main.wrap{padding-top:16px;padding-bottom:60px}
 </section>
 
 <!-- ===================== TRADE REPUBLIC ===================== -->
+<section class="view" id="v-etf"><div id="et"></div></section>
 <section class="view" id="v-tr">
   <div class="xc xhero tr">
     <div class="left">
@@ -692,7 +695,8 @@ async function fetchTitolo(){const t=S.titoli.find(x=>x.id===TL.id);if(!t||TL.bu
     const j=await leggi(r);if(!j.ok)throw new Error(j.err);if(TL.id!==t.id)return;
     Object.assign(TL.data,j.serie||{});if(j.info)TL.info=j.info;TL.err=!TL.data['5y'];}
   catch(e){TL.err=true}finally{TL.at=Date.now();TL.busy=false;if(curView==='titolo')renderTitolo()}}
-function serieT(k,live){const D=TL.data['5y'],I=TL.data['1d'];
+function serieT(k,live){return serieX(TL.data,k,live)}
+function serieX(data,k,live){const D=data['5y'],I=data['1d'];
   if(k==='1G'){if(!I||I.t.length<2)return null;const s=I.t.map((x,i)=>({y:I.c[i],lab:new Date(x*1000).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}));
     if(live!=null)s[s.length-1].y=live;return {s,base:I.meta.prev||s[0].y}}
   if(!D||D.t.length<2)return null;
@@ -791,7 +795,7 @@ function drawTitolo(t,now){
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tp]');if(!b||!TL)return;TL.per=b.dataset.tp;
   document.querySelectorAll('#tlTabs button').forEach(x=>x.classList.toggle('on',x===b));const t=S.titoli.find(x=>x.id===TL.id);t&&drawTitolo(t,priceOf(t.id)??((TL.data['1d']||{}).meta||{}).px)});
-let rz=null;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!S.titoli.length)return;if(curView==='panoramica')drawAcct(totals());if(curView==='home')renderHome();if(curView==='tr')renderTR();if(curView==='titolo'&&TL){const t=S.titoli.find(x=>x.id===TL.id);t&&drawTitolo(t,priceOf(t.id))}},150)});
+let rz=null;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!S.titoli.length)return;if(curView==='panoramica')drawAcct(totals());if(curView==='home')renderHome();if(curView==='tr')renderTR();if(curView==='etf'&&ET){const e=trRows().find(x=>x.id===ET.id);e&&drawEtf(e,e.p)}if(curView==='titolo'&&TL){const t=S.titoli.find(x=>x.id===TL.id);t&&drawTitolo(t,priceOf(t.id))}},150)});
 const tkLink=id=>`<a class="tk-l" href="#titolo/${encodeURIComponent(id)}"><b>${esc(id)}</b> <span class="mute">›</span></a>`;
 
 /* ---------- render ---------- */
@@ -856,7 +860,7 @@ function render(){
   drawCal();
   $('log').innerHTML=[...S.registro].sort((a,b)=>String(b.ts).localeCompare(a.ts)).map(l=>`<div class="en ${l.autore==='Claude'?'Claude':l.autore==='DeGiro'?'DeGiro':''}"><div class="m"><b>${esc(l.autore)}</b><span class="mono">${esc(new Date(l.ts).toLocaleString('it-IT',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}))}</span>${l.tipo?`<span>· ${esc(l.tipo)}</span>`:''}<button class="x" data-act="dellog" data-id="${esc(l.id)}" aria-label="Elimina">✕</button></div><p>${esc(l.testo)}</p></div>`).join('')||'<p class="msg">Nessuna nota.</p>';
   if(curView==='titolo')renderTitolo();
-  renderAvvisi();if(curView==='home')renderHome();if(curView==='tr')renderTR();
+  renderAvvisi();if(curView==='home')renderHome();if(curView==='tr')renderTR();if(curView==='etf')renderEtf();
 }
 function allEvents(){const ev=S.eventi.map(e=>({...e}));
   const seen=new Set();for(const o of S.ordini.filter(o=>o.stato==='attivo'&&o.cancella)){const k=o.t+o.cancella;if(seen.has(k))continue;seen.add(k);ev.push({d:o.cancella,k:'cx',w:'Cancella ordini '+o.t+' non eseguiti',s:'Blocco 14 giorni prima dei conti',auto:1})}
@@ -1084,16 +1088,16 @@ function renderTR(){
     return `<span>${piano==='pd'?'Definitivo':'Coppia'} <b>${E(now*k,0)}</b>${fut!==now&&nx?` → <b>${E(fut*k,0)}</b> dal ${esc(pd(nx).toLocaleDateString('it-IT',{day:'numeric',month:'short',year:'numeric'}))}`:''}${piano==='pc'&&mia?' (tua metà)':''} · giorno ${giornoPiano(piano)}</span>`};
   $('tRate').innerHTML=rl('pd')+rl('pc');
   // striscia prezzi
-  $('tTape').innerHTML=rows.map(e=>{const q=S.pxTr[e.id];return `<div class="q"><div class="s1"><span>${esc(e.id)}</span><span class="${e.ch<0?'neg':'pos'}">${q&&q.src!=='riferimento'?(e.ch>0?'+':'')+num(e.ch)+'%':'—'}</span></div><div class="p">${e.p==null?'…':'€ '+num(e.p,e.p<50?3:2)}${e.src!=='tradegate'?'<span class="src">'+(e.src==='ultimo'?'ultimo':'rif.')+'</span>':''}</div></div>`}).join('')+
+  $('tTape').innerHTML=rows.map(e=>{const q=S.pxTr[e.id];return `<a class="q" href="#etf/${encodeURIComponent(e.id)}"><div class="s1"><span>${esc(e.id)}</span><span class="${e.ch<0?'neg':'pos'}">${q&&q.src!=='riferimento'?(e.ch>0?'+':'')+num(e.ch)+'%':'—'}</span></div><div class="p">${e.p==null?'…':'€ '+num(e.p,e.p<50?3:2)}${e.src!=='tradegate'?'<span class="src">'+(e.src==='ultimo'?'ultimo':'rif.')+'</span>':''}</div></a>`}).join('')+
     `<div class="q"><div class="s1"><span>Fonte</span><span></span></div><div class="p" style="font-size:14px;font-family:'DM Sans'">Tradegate ${S.pxTrAt?S.pxTrAt.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}):''}</div></div>`;
   // Portafoglio Definitivo
   const pdR=rows.filter(e=>e.piano!=='pc'),gT=g=>pdR.filter(e=>g==='az'?!isCp(e):isCp(e)).reduce((s,e)=>s+e.v,0);
   $('pdSub').textContent=`rata ${E(rataAt(o,'pd'),0)}${rataAt(rg,'pd')!==rataAt(o,'pd')?' → '+E(rataAt(rg,'pd'),0):''} · giorno ${giornoPiano('pd')}`;
   const riga=e=>{const G=isCp(e)?'cp':'az',w=gT(G)?e.v/gT(G):0,dv=(w-(+e.peso||0))*100,ok=Math.abs(dv)<2.5,rn=rataAt(o,'pd',e.id),rf=rataAt(rg,'pd',e.id);
     const nx=S.tr.piani.filter(p=>p.t===e.id&&p.dal>o).map(p=>p.dal).sort()[0];
-    return `<div class="xetf"><div class="nm"><b style="color:${e.col}">${esc(e.id)}</b><small>${esc(e.nome)}</small></div><div class="vv">${E(e.v)}<small class="${cl(e.pl)}">${esc(eur(e.pl))} · ${PCT(e.plp)}</small></div>
+    return `<a class="xetf" href="#etf/${encodeURIComponent(e.id)}"><div class="nm"><b style="color:${e.col}">${esc(e.id)} ›</b><small>${esc(e.nome)}</small></div><div class="vv">${E(e.v)}<small class="${cl(e.pl)}">${esc(eur(e.pl))} · ${PCT(e.plp)}</small></div>
      <div class="wb"><i style="width:${Math.min(100,w*100).toFixed(1)}%;background:${e.col}"></i><u style="left:calc(${((+e.peso||0)*100).toFixed(1)}% - 1px)"></u></div>
-     <div class="wl"><span>${num(w*100,1)}% del gruppo · obiettivo ${num((+e.peso||0)*100,0)}% <span class="${ok?'ok':'ko'}">${ok?'in linea':PCT(dv).replace('%',' pt')}</span></span><span>${rn?'rata '+E(rn,0):rf&&nx?'rata '+E(rf,0)+' dal '+esc(pd(nx).toLocaleDateString('it-IT',{day:'numeric',month:'short'})):'nessuna rata'} · ${num(+e.q,4)} quote</span></div></div>`};
+     <div class="wl"><span>${num(w*100,1)}% del gruppo · obiettivo ${num((+e.peso||0)*100,0)}% <span class="${ok?'ok':'ko'}">${ok?'in linea':PCT(dv).replace('%',' pt')}</span></span><span>${rn?'rata '+E(rn,0):rf&&nx?'rata '+E(rf,0)+' dal '+esc(pd(nx).toLocaleDateString('it-IT',{day:'numeric',month:'short'})):'nessuna rata'} · ${num(+e.q,4)} quote</span></div></a>`};
   const pesi=a=>a.map(e=>num((+e.peso||0)*100,0)).join(' / ');
   const az=pdR.filter(e=>!isCp(e)),cp=pdR.filter(isCp);
   $('pdEtf').innerHTML=`<div class="gh"><span>Azioni</span><span>${E(gT('az'),0)} · ${pesi(az)}</span></div>`+az.map(riga).join('')+(cp.length?`<div class="gh"><span>Contrappesi</span><span>${E(gT('cp'),0)} · ${pesi(cp)}</span></div>`+cp.map(riga).join(''):'');
@@ -1112,7 +1116,7 @@ function renderTR(){
   // PAC Coppia
   const v=rows.find(e=>e.piano==='pc');
   $('pcSub').textContent=`con Marta 50/50 · rata ${E(rataAt(o,'pc'),0)} · giorno ${giornoPiano('pc')}`;
-  $('pcEtf').innerHTML=v?`<div class="xetf"><div class="nm"><b style="color:${v.col}">${esc(v.id)}</b><small>${esc(v.nome)}</small></div><div class="vv">${E(v.v*f(v))}<small class="${cl(v.pl)}">${esc(eur(r2(v.pl*f(v))))} · ${PCT(v.plp)}</small></div><div class="wl"><span>${num(+v.q,4)} quote · prezzo medio € ${num(+v.pmc,2)}</span><span>${mia?'tua metà':'intero'}</span></div></div>`:'<p class="mute">Nessun ETF nel PAC Coppia.</p>';
+  $('pcEtf').innerHTML=v?`<a class="xetf" href="#etf/${encodeURIComponent(v.id)}"><div class="nm"><b style="color:${v.col}">${esc(v.id)} ›</b><small>${esc(v.nome)}</small></div><div class="vv">${E(v.v*f(v))}<small class="${cl(v.pl)}">${esc(eur(r2(v.pl*f(v))))} · ${PCT(v.plp)}</small></div><div class="wl"><span>${num(+v.q,4)} quote · prezzo medio € ${num(+v.pmc,2)}</span><span>${mia?'tua metà':'intero'}</span></div></a>`:'<p class="mute">Nessun ETF nel PAC Coppia.</p>';
   $('pcLeg').innerHTML=`<span><i style="background:var(--or)"></i>Vincenzo <b class="mono" style="color:var(--ink)">${E(h.pcMine)}</b></span><span><i style="background:rgba(255,107,26,.35)"></i>Marta <b class="mono" style="color:var(--ink)">${E(h.pcMarta)}</b></span>`;
   // programmati
   const byD={};prog.forEach(m=>{(byD[m.d]=byD[m.d]||[]).push(m)});
@@ -1169,6 +1173,103 @@ $('qSel').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!
 $('anni').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(!b)return;YP=+b.dataset.y;$('anni').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));projection(H())});
 document.addEventListener('click',e=>{if(e.target.closest('#mvAll')){MV_ALL=!MV_ALL;renderTR()}});
 function renderAvvisi(){const a=S.avvisi||[];$('avvisi').innerHTML=a.length?`<div class="avv" role="alert"><span class="ic">!</span><div><b>${a.length===1?'Qualcosa da controllare':a.length+' cose da controllare'}</b><ul>${a.map(x=>`<li>${esc(x.t)}</li>`).join('')}</ul></div></div>`:''}
+
+/* ====================== SCHEDA ETF (Trade Republic) ====================== */
+// dati fissi del fondo: storico da Yahoo sulla Borsa Xetra (stessa valuta, euro)
+const ETF_INFO={
+  CW8:{y:'XETR:AMEW',tk:'AMEW',em:'Amundi',idx:'MSCI World',desc:'Circa 1.500 grandi e medie aziende di 23 paesi sviluppati.',rep:'Sintetica (swap)',ter:0.38,ruolo:'Il cuore del portafoglio: le azioni dei paesi sviluppati.'},
+  EXCN:{y:'XETR:EXCN',tk:'EXCN',em:'Franklin Templeton',idx:'FTSE Emerging ex China',desc:'Grandi e medie aziende dei paesi emergenti, Cina esclusa.',rep:'Fisica',ter:0.11,ruolo:'I mercati emergenti senza la Cina.'},
+  WSML:{y:'XETR:IUSN',tk:'IUSN',em:'iShares',idx:'MSCI World Small Cap',desc:'Piccole aziende dei paesi sviluppati.',rep:'Fisica (campionamento)',ter:0.35,ruolo:'Le piccole aziende, che crescono in modo diverso dalle grandi.'},
+  VAGF:{y:'XETR:VAGF',tk:'VAGF',em:'Vanguard',idx:'Bloomberg Global Aggregate, coperto in euro',desc:'Obbligazioni governative e societarie di tutto il mondo, con il cambio coperto in euro.',rep:'Fisica (campionamento)',ter:0.08,ruolo:'Il contrappeso principale: frena le cadute delle azioni.'},
+  ICOM:{y:'XETR:SXRS',tk:'SXRS',em:'iShares',idx:'Bloomberg Commodity',desc:'Materie prime tramite futures: energia, metalli, prodotti agricoli e bestiame.',rep:'Sintetica (swap)',ter:0.19,ruolo:'Il contrappeso contro l’inflazione.'},
+  VWCE:{y:'XETR:VWCE',tk:'VWCE',em:'Vanguard',idx:'FTSE All-World',desc:'Circa 3.800 aziende di paesi sviluppati ed emergenti.',rep:'Fisica (campionamento)',ter:0.14,ruolo:'Il PAC di coppia con Marta, metà a testa. La tua metà conta nei pesi 80/15/5.'}};
+let ET=null;
+async function fetchEtf(){const inf=ETF_INFO[ET.id];if(!inf||ET.busy||Date.now()-ET.at<120000)return;ET.busy=true;
+  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},credentials:'same-origin',
+      body:JSON.stringify({ops:[{op:'serie',sym:inf.y,r:'5y'},{op:'serie',sym:inf.y,r:'1d'}]})});
+    const j=await leggi(r);if(!j.ok)throw new Error(j.err);const id=ET.id;if(!ET||ET.id!==id)return;
+    Object.assign(ET.data,j.serie||{});ET.err=!ET.data['5y'];}
+  catch(e){ET.err=true}finally{ET.at=Date.now();ET.busy=false;if(curView==='etf')renderEtf()}}
+function renderEtf(){
+  const box=$('et'),rows=trRows(),e=ET&&rows.find(x=>x.id===ET.id),inf=ET&&ETF_INFO[ET.id];
+  if(!e||!inf){box.innerHTML=S.tr.etf.length?`<a class="back" href="#tr">← Trade Republic</a><p class="msg">ETF ${esc(ET&&ET.id||'')} non presente nel diario.</p>`:'';return}
+  fetchEtf();
+  const h=H(),q=S.pxTr[e.id]||{},D=ET.data['5y'],I=ET.data['1d'],meta=(I&&I.meta)||(D&&D.meta)||{},now=e.p,pc=e.piano==='pc',o=ymd(today);
+  const prev=q.prev||(now&&e.ch!=null?now/(1+e.ch/100):meta.prev),chE=now!=null&&prev?now-prev:null,chp=prev&&now!=null?(now/prev-1)*100:null;
+  const F=v=>'€ '+num(v,v<50?3:2);
+  // posizione
+  const pdR=rows.filter(x=>x.piano!=='pc'),grpV=pdR.filter(x=>isCp(x)===isCp(e)).reduce((a,x)=>a+x.v,0),w=!pc&&grpV?e.v/grpV:null;
+  let posH=`<dl class="tl-kv"><dt>Quote</dt><dd>${num(+e.q,6)}</dd><dt>Prezzo medio</dt><dd>${F(+e.pmc)}</dd><dt>Prezzo attuale</dt><dd>${now==null?'…':F(now)}</dd>
+    <dt>Valore</dt><dd>${E(e.v)}</dd><dt>Versato (con commissioni)</dt><dd>${E(e.cost)}</dd><dt>P/L</dt><dd class="${cl(e.pl)}">${esc(eur(e.pl))} <small>(${PCT(e.plp)})</small></dd>`;
+  if(pc)posH+=`<dt>Tua metà</dt><dd>${E(h.pcMine)}</dd><dt>Metà di Marta</dt><dd>${E(h.pcMarta)}</dd>`;
+  else posH+=`<dt>Peso nel gruppo ${isCp(e)?'contrappesi':'azioni'}</dt><dd>${num(w*100,1)}% <small class="mute">obiettivo ${num((+e.peso||0)*100,0)}%</small></dd>`;
+  posH+=`<dt>Peso su Trade Republic</dt><dd>${num(e.v/h.trTot*100,1)}%</dd>`+(h.okDG?`<dt>Peso sul patrimonio</dt><dd>${num((pc?h.pcMine:e.v)/h.mia*100,1)}% <small class="mute">tua parte</small></dd>`:'')+`</dl>
+    <p class="tl-src">Le tasse sulla plusvalenza le calcola Trade Republic quando vendi.</p>`;
+  // piano di accumulo
+  const pianiE=S.tr.piani.filter(p=>p.t===e.id).sort((a,b)=>String(a.dal).localeCompare(b.dal)),act=pianiAt(o,e.piano,e.id)[0],fut=pianiE.find(p=>p.dal>o);
+  const mv=S.tr.movimenti.filter(m=>m.t===e.id).sort((a,b)=>String(b.d).localeCompare(a.d)||String(b.ts).localeCompare(a.ts));
+  const rate=mv.filter(m=>m.tipo==='rata'&&m.stato==='eseguito'),altri=mv.filter(m=>m.stato==='eseguito'&&m.tipo!=='rata'&&m.tipo!=='cambio');
+  const nx=act?nextRata(act):fut?nextRata(fut):null,sm=a=>a.reduce((s,m)=>s+(+m.importo||0),0);
+  let pianoH='<dl class="tl-kv">';
+  if(act)pianoH+=`<dt>Rata</dt><dd>${E(+act.importo,0)} al mese${pc?' <small class="mute">metà a testa</small>':''}</dd><dt>Giorno</dt><dd>${esc(act.giorno)} del mese</dd>`;
+  else if(fut)pianoH+=`<dt>Rata</dt><dd>${E(+fut.importo,0)} al mese</dd><dt>Parte il</dt><dd>${esc(it(fut.dal))}</dd>`;
+  else pianoH+=`<dt>Rata</dt><dd>nessun piano attivo</dd>`;
+  if(nx)pianoH+=`<dt>Prossima rata</dt><dd>${esc(dmy(nx))}</dd>`;
+  if(act&&fut&&+fut.importo!==+act.importo)pianoH+=`<dt>Cambio programmato</dt><dd>${E(+fut.importo,0)} dal ${esc(it(fut.dal))}</dd>`;
+  pianoH+=`<dt>Rate eseguite</dt><dd>${rate.length} · ${E(sm(rate),0)}</dd><dt>Acquisti singoli</dt><dd>${altri.length} · ${E(sm(altri),0)}</dd></dl>
+   <div class="xbtns"><button class="xbtn" type="button" data-act="trRata" data-id="${e.piano}">Cambia rata</button><button class="xbtn" type="button" data-act="trLump" data-id="${e.piano}">+ Lump sum</button></div>`;
+  // movimenti
+  const CH={lump:'lump sum',tranche:'tranche',rata:'rata',cambio:'cambio rata'};
+  const mvH=mv.slice(0,ET.all?999:8).map(m=>`<div class="tl-ord"><span>${esc(it(m.d))} · ${esc(CH[m.tipo]||m.tipo)}<br><small>${m.q?num(+m.q,4)+' quote @ '+F(+m.p):esc(m.nota||'')}</small></span><span class="mono" style="text-align:right">${E(+m.importo)}${m.stato==='programmato'?'<br><span class="tl-pill v">programmato</span>':''}</span></div>`).join('')
+    +(mv.length>8?`<div class="xbtns"><button class="xbtn" type="button" id="etAll">${ET.all?'Mostra solo gli ultimi 8':'Mostra tutti ('+mv.length+')'}</button></div>`:'')||'<p class="tl-txt" style="margin:0">Nessun movimento.</p>';
+  // statistiche
+  const closes=D?D.c.slice():[];if(closes.length&&now!=null)closes[closes.length-1]=now;
+  const sma=k=>closes.length>=k?closes.slice(-k).reduce((a,b)=>a+b,0)/k:null,m50=sma(50),m200=sma(200);
+  const y1=closes.slice(-252),h52=y1.length?Math.max(...y1):meta.h52,l52=y1.length?Math.min(...y1):meta.l52;
+  const rel=m=>m==null?'—':`${num(m,m<50?3:2)} <small class="${now<m?'neg':'pos'}">${now<m?'sotto':'sopra'}</small>`;
+  const st=`<dt>Chiusura precedente</dt><dd>${prev?num(prev,prev<50?3:2):'—'}</dd><dt>Denaro · lettera</dt><dd>${q.bid&&q.ask?num(q.bid,q.bid<50?3:2)+' · '+num(q.ask,q.ask<50?3:2):'—'}</dd>
+    <dt>Range del giorno (Xetra)</dt><dd>${meta.lo&&meta.hi?num(meta.lo,meta.lo<50?3:2)+' – '+num(meta.hi,meta.hi<50?3:2):'—'}</dd><dt>Media 50 giorni</dt><dd>${rel(m50)}</dd><dt>Media 200 giorni</dt><dd>${rel(m200)}</dd>`;
+  const r52=h52&&l52&&now!=null&&h52>l52?`<div class="tl-rng"><div class="l"><span>min 52 sett. ${num(l52,l52<50?3:2)}</span><span>max ${num(h52,h52<50?3:2)}</span></div><div class="t"><i style="left:${Math.min(100,Math.max(0,(now-l52)/(h52-l52)*100)).toFixed(1)}%"></i></div></div>`:'';
+  const perf=['1S','1M','3M','YTD','1A','5A'].map(k=>{const r=D?serieX(ET.data,k,now):null,v=r?(r.s[r.s.length-1].y/r.base-1)*100:null;return `<div><small>${k}</small><b class="${v==null?'':v<0?'neg':'pos'}">${v==null?'—':PCT(v)}</b></div>`}).join('');
+  const ruolo=pc?inf.ruolo:`${inf.ruolo} Obiettivo: ${num((+e.peso||0)*100,0)}% del blocco ${isCp(e)?'contrappesi':'azioni'}, cioè circa ${num((+e.peso||0)*(isCp(e)?20:80),0)}% del totale.`;
+  box.innerHTML=`<a class="back" href="#tr">← Trade Republic</a>
+   <section class="tl-head"><div class="tl-id"><div class="tl-av" style="background:${e.col}22;border-color:${e.col}66;color:${e.col}"><span>${esc(e.id)}</span></div>
+     <div><h1>${esc(e.nome)}</h1><small>${esc(e.id)} · ${esc(inf.em)} · Xetra ${esc(inf.tk)} · EUR · accumulazione</small>
+     <span class="tl-chip in">● ${pc?'PAC Coppia · 50/50 con Marta':'Portafoglio Definitivo · '+(isCp(e)?'contrappesi':'azioni')+' · obiettivo '+num((+e.peso||0)*100,0)+'% del gruppo'}</span></div></div>
+     <div class="tl-px"><div class="now">${now==null?'…':esc(F(now))}</div><div class="ch">${chp==null?'':`<span class="${chp<0?'neg':'pos'}">${chE<0?'−':'+'}${num(Math.abs(chE),now<50?3:2)} (${PCT(chp)})</span>`}</div>
+     <small>Tradegate${S.pxTrAt?' · aggiornato alle '+S.pxTrAt.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}):''} · tempo reale${e.src!=='tradegate'?' · <span class="warn">prezzo '+(e.src==='ultimo'?'ultimo noto':'di riferimento')+'</span>':''}</small></div></section>
+   <div class="tl-grid"><div class="tl-col">
+     <section class="tl-c o1"><div class="lc-head"><span>Variazione nel periodo <b id="etVar"></b></span><span>Max <b id="etMx"></b> · Min <b id="etMn"></b></span></div>
+       <div class="lc-tabs" id="etTabs">${P_T.map(([k])=>`<button type="button" data-ep="${k}" class="${k===ET.per?'on':''}">${k}</button>`).join('')}</div>
+       <div class="lc-box" id="etBox"><svg aria-hidden="true"></svg><div class="lc-tip"></div></div><div class="tl-leg" id="etLeg"></div></section>
+     <section class="tl-c o4"><h2>Rendimento</h2><div class="tl-perf">${perf}</div></section>
+     <section class="tl-c o6"><h2>Cos'è e che ruolo ha</h2><p class="tl-txt">${esc(inf.desc)}</p><p class="tl-txt"><b>Nel tuo piano.</b> ${esc(ruolo)}</p>
+       <dl class="tl-kv"><dt>Indice</dt><dd>${esc(inf.idx)}</dd><dt>Emittente</dt><dd>${esc(inf.em)}</dd><dt>Replica</dt><dd>${esc(inf.rep)}</dd><dt>Dividendi</dt><dd>reinvestiti</dd><dt>Costo annuo (TER)</dt><dd>${num(inf.ter,2)}%</dd></dl></section>
+   </div><div class="tl-col">
+     <section class="tl-c o2"><h2>La tua posizione</h2>${posH}</section>
+     <section class="tl-c o3"><h2>Piano di accumulo</h2>${pianoH}</section>
+     <section class="tl-c o5"><h2>Movimenti su ${esc(e.id)}</h2>${mvH}</section>
+     <section class="tl-c o7"><h2>Statistiche</h2><dl class="tl-kv">${st}</dl>${r52}</section>
+   </div></div>
+   <p class="tl-src">Prezzo: Tradegate in tempo reale · grafico e statistiche: Yahoo Finance, Borsa Xetra · dati del fondo: emittente.</p>`;
+  drawEtf(e,now);
+}
+function drawEtf(e,now){
+  const box=$('etBox');if(!box)return;const om=box.querySelector('.msg');om&&om.remove();const r=serieX(ET.data,ET.per,now);
+  if(!r){box.querySelector('svg').innerHTML='';box.insertAdjacentHTML('beforeend',`<p class="msg">${ET.err&&!ET.busy?'Grafico non disponibile in questo momento: riprovo tra poco.':'Carico il grafico…'}</p>`);return}
+  const s=r.s,F=v=>'€ '+num(v,v<50?3:2),lines=[{v:+e.pmc,c:'#2ABFB0',n:'Tuo prezzo medio '+F(+e.pmc)}];
+  const marks=[];if(ET.per!=='1G'){const idx=new Map(s.map((x,i)=>[x.day,i]));
+    S.tr.movimenti.filter(m=>m.t===e.id&&m.stato==='eseguito'&&m.tipo!=='cambio').forEach(m=>{const i=idx.get(dayN(m.d));if(i!=null)marks.push({i,v:+m.p||s[i].y,c:m.tipo==='rata'?'#22C55E':'#F5C842'})})}
+  const ln=lines;
+  const fuori=lineChart(box,s,{id:'et',base:r.base,showBase:ET.per==='1G',lines:ln,marks,fy:v=>num(v,v<50?3:2),ft:F});
+  const last=s[s.length-1].y,v=(last/r.base-1)*100;
+  $('etVar').innerHTML=`<span class="${v<0?'neg':'pos'}">${PCT(v)}</span>`;$('etMx').textContent=num(Math.max(...s.map(x=>x.y)),last<50?3:2);$('etMn').textContent=num(Math.min(...s.map(x=>x.y)),last<50?3:2);
+  $('etLeg').innerHTML=ln.map(l=>`<span><i style="border-color:${l.c}"></i>${esc(l.n)}${fuori.includes(l)?' (fuori scala)':''}</span>`).join('')
+    +(marks.some(m=>m.c==='#22C55E')?'<span><i class="d" style="background:#22C55E"></i>Rata del piano</span>':'')+(marks.some(m=>m.c==='#F5C842')?'<span><i class="d" style="background:#F5C842"></i>Acquisto singolo</span>':'')
+    +(ET.per==='1G'?'<span><i style="border-color:rgba(255,255,255,.4);border-top-style:dotted"></i>Chiusura precedente</span>':'');
+}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-ep]');if(b&&ET){ET.per=b.dataset.ep;document.querySelectorAll('#etTabs button').forEach(x=>x.classList.toggle('on',x===b));const e=trRows().find(x=>x.id===ET.id);e&&drawEtf(e,e.p);return}
+  if(ev.target.closest('#etAll')&&ET){ET.all=!ET.all;renderEtf()}});
 
 /* ---------- finestre di modifica ---------- */
 let onSave=null;
@@ -1307,14 +1408,16 @@ Object.assign(A,{
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;if(!db){toast('Archivio non disponibile: apri il diario dal tuo account Claude.');return}const f=A[b.dataset.act];f&&f(b.dataset.id)});
 
 /* ---------- schede ---------- */
-const views=['home','tr','panoramica','ordini','posizioni','calendario','registro','titolo'];
+const views=['home','tr','etf','panoramica','ordini','posizioni','calendario','registro','titolo'];
 const DGV=['panoramica','ordini','posizioni','calendario','registro','titolo'];
 const route=()=>{const h=decodeURIComponent(location.hash.slice(1));let v=h==='degiro'?'panoramica':views.includes(h)?h:'home';
   if(h.startsWith('titolo/')){v='titolo';const id=h.slice(7);if(!TL||TL.id!==id)TL={id,data:{},info:null,at:0,per:'1A',busy:false,err:false}}
+  else if(h.startsWith('etf/')){v='etf';const id=h.slice(4);if(!ET||ET.id!==id)ET={id,data:{},at:0,per:'1A',busy:false,err:false,all:false}}
   else if(v==='titolo')v='panoramica';
+  else if(v==='etf')v='tr';
   if(DGV.includes(v)&&v!=='titolo')lastView=v;const cambio=curView!==v;curView=v;
   views.forEach(n=>{const el=$('v-'+n);el.classList.toggle('on',n===v);if(cambio&&n===v){el.classList.remove('xin');void el.offsetWidth;el.classList.add('xin')}});
-  const sez=v==='home'?'home':v==='tr'?'tr':'degiro';
+  const sez=v==='home'?'home':(v==='tr'||v==='etf')?'tr':'degiro';
   document.querySelectorAll('#tabs a').forEach(a=>{a.classList.toggle('on',a.dataset.sez===sez);if(a.dataset.sez==='degiro')a.setAttribute('href','#'+lastView)});
   $('stabs').style.display=sez==='degiro'?'':'none';
   document.querySelectorAll('#stabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(v==='titolo'?lastView:v)));
