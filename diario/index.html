@@ -688,10 +688,10 @@ $('acMode').onclick=e=>{const k=e.target.closest('[data-am]');if(k){acMode=k.dat
 
 /* ---------- scheda del titolo ---------- */
 let TL=null,curView='',lastView='panoramica';
-const P_T=[['1G',0],['1S',5],['1M',22],['3M',63],['6M',126],['YTD','ytd'],['1A',252],['5A',1e9]];
+const P_T=[['1G',0],['1S',5],['1M',22],['3M',63],['6M',126],['YTD','ytd'],['1A',252],['5A',1260],['Max','max']];
 async function fetchTitolo(){const t=S.titoli.find(x=>x.id===TL.id);if(!t||TL.busy||Date.now()-TL.at<120000)return;TL.busy=true;
   try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},credentials:'same-origin',
-      body:JSON.stringify({ops:[{op:'serie',sym:t.sym,r:'5y'},{op:'serie',sym:t.sym,r:'1d'},{op:'info',sym:t.sym}]})});
+      body:JSON.stringify({ops:[{op:'serie',sym:t.sym,r:'5y'},{op:'serie',sym:t.sym,r:'1d'},{op:'serie',sym:t.sym,r:'max'},{op:'info',sym:t.sym}]})});
     const j=await leggi(r);if(!j.ok)throw new Error(j.err);if(TL.id!==t.id)return;
     Object.assign(TL.data,j.serie||{});if(j.info)TL.info=j.info;TL.err=!TL.data['5y'];}
   catch(e){TL.err=true}finally{TL.at=Date.now();TL.busy=false;if(curView==='titolo')renderTitolo()}}
@@ -699,14 +699,18 @@ function serieT(k,live){return serieX(TL.data,k,live)}
 function serieX(data,k,live){const D=data['5y'],I=data['1d'];
   if(k==='1G'){if(!I||I.t.length<2)return null;const s=I.t.map((x,i)=>({y:I.c[i],lab:new Date(x*1000).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}));
     if(live!=null)s[s.length-1].y=live;return {s,base:I.meta.prev||s[0].y}}
-  if(!D||D.t.length<2)return null;
-  const all=D.t.map((x,i)=>{const day=Math.floor((x+D.off)/86400);return {y:D.c[i],day,lab:new Date(day*864e5).toLocaleDateString('it-IT',{day:'2-digit',month:'short',year:'2-digit',timeZone:'UTC'})}});
+  // Max: tutto lo storico del titolo, a punti settimanali (5 anni restano giornalieri)
+  const MX=data['max'],src=k==='Max'&&MX&&MX.t.length>1?MX:D;
+  if(!src||src.t.length<2)return null;
+  const all=src.t.map((x,i)=>{const day=Math.floor((x+src.off)/86400);return {y:src.c[i],day,lab:new Date(day*864e5).toLocaleDateString('it-IT',{day:'2-digit',month:'short',year:'2-digit',timeZone:'UTC'})}});
   if(live!=null)all[all.length-1].y=live;
   const L=P_T.find(p=>p[0]===k)[1];let s;
   if(L==='ytd'){const y0=Date.UTC(new Date().getFullYear(),0,1)/864e5,i=all.findIndex(p=>p.day>=y0);s=all.slice(Math.max(0,(i<0?all.length:i)-1))}
+  else if(L==='max')s=all;
   else s=all.slice(Math.max(0,all.length-L-1));
   return {s,base:s[0].y,all}}
 const dayN=d=>Math.round(Date.UTC(...String(d).split('-').map((v,i)=>i===1?v-1:+v))/864e5);
+const nearIdx=(s,d)=>{let k=-1;for(let i=0;i<s.length;i++){if(s[i].day<=d)k=i;else break}return k>=0&&d-s[k].day<=7?k:null};
 function renderTitolo(){
   const box=$('tl'),t=TL&&S.titoli.find(x=>x.id===TL.id);
   if(!t){box.innerHTML=S.titoli.length?`<a class="back" href="#${lastView}">← Indietro</a><p class="msg">Titolo ${esc(TL&&TL.id||'')} non presente nel diario.</p>`:'';return}
@@ -783,7 +787,7 @@ function drawTitolo(t,now){
   const s=r.s,p=S.posizioni.find(x=>x.t===t.id),F=v=>fm(v,t.cur);
   const lines=[];if(p)lines.push({v:+p.pmc,c:'#2ABFB0',n:'Tuo prezzo medio '+F(+p.pmc)});
   S.ordini.filter(o=>o.t===t.id&&o.stato==='attivo').forEach(o=>lines.push({v:+o.p,c:'#FF6B1A',n:'Ordine rata '+o.rata+' · '+F(+o.p)}));
-  const marks=[];if(TL.per!=='1G'){const idx=new Map(s.map((x,i)=>[x.day,i]));
+  const marks=[];if(TL.per!=='1G'){const idx={get:d=>nearIdx(s,d)};
     S.ordini.filter(o=>o.t===t.id&&o.stato==='eseguito'&&o.ed).forEach(o=>{const i=idx.get(dayN(o.ed));if(i!=null)marks.push({i,v:+(o.ep||o.p),c:'#22C55E'})});
     S.chiuse.filter(x=>x.t===t.id&&x.d).forEach(x=>{const i=idx.get(dayN(x.d));if(i!=null)marks.push({i,v:+x.pu,c:'#E85454'})})}
   const fuori=lineChart(box,s,{id:'tl',base:r.base,showBase:TL.per==='1G',lines,marks,fy:v=>num(v),ft:F});
@@ -1186,7 +1190,7 @@ const ETF_INFO={
 let ET=null;
 async function fetchEtf(){const inf=ETF_INFO[ET.id];if(!inf||ET.busy||Date.now()-ET.at<120000)return;ET.busy=true;
   try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},credentials:'same-origin',
-      body:JSON.stringify({ops:[{op:'serie',sym:inf.y,r:'5y'},{op:'serie',sym:inf.y,r:'1d'}]})});
+      body:JSON.stringify({ops:[{op:'serie',sym:inf.y,r:'5y'},{op:'serie',sym:inf.y,r:'1d'},{op:'serie',sym:inf.y,r:'max'}]})});
     const j=await leggi(r);if(!j.ok)throw new Error(j.err);const id=ET.id;if(!ET||ET.id!==id)return;
     Object.assign(ET.data,j.serie||{});ET.err=!ET.data['5y'];}
   catch(e){ET.err=true}finally{ET.at=Date.now();ET.busy=false;if(curView==='etf')renderEtf()}}
@@ -1258,14 +1262,14 @@ function drawEtf(e,now){
   const box=$('etBox');if(!box)return;const om=box.querySelector('.msg');om&&om.remove();const r=serieX(ET.data,ET.per,now);
   if(!r){box.querySelector('svg').innerHTML='';box.insertAdjacentHTML('beforeend',`<p class="msg">${ET.err&&!ET.busy?'Grafico non disponibile in questo momento: riprovo tra poco.':'Carico il grafico…'}</p>`);return}
   const s=r.s,F=v=>'€ '+num(v,v<50?3:2),lines=[{v:+e.pmc,c:'#2ABFB0',n:'Tuo prezzo medio '+F(+e.pmc)}];
-  const marks=[];if(ET.per!=='1G'){const idx=new Map(s.map((x,i)=>[x.day,i]));
-    S.tr.movimenti.filter(m=>m.t===e.id&&m.stato==='eseguito'&&m.tipo!=='cambio').forEach(m=>{const i=idx.get(dayN(m.d));if(i!=null)marks.push({i,v:+m.p||s[i].y,c:m.tipo==='rata'?'#22C55E':'#F5C842'})})}
+  const marks=[];if(ET.per!=='1G'){const idx={get:d=>nearIdx(s,d)};
+    S.tr.movimenti.filter(m=>m.t===e.id&&m.stato==='eseguito'&&m.tipo!=='cambio').forEach(m=>{const i=idx.get(dayN(m.d));if(i!=null)marks.push({i,v:+m.p||s[i].y,c:m.tipo==='rata'?'#F15BB5':'#F5C842'})})}
   const ln=lines;
   const fuori=lineChart(box,s,{id:'et',base:r.base,showBase:ET.per==='1G',lines:ln,marks,fy:v=>num(v,v<50?3:2),ft:F});
   const last=s[s.length-1].y,v=(last/r.base-1)*100;
   $('etVar').innerHTML=`<span class="${v<0?'neg':'pos'}">${PCT(v)}</span>`;$('etMx').textContent=num(Math.max(...s.map(x=>x.y)),last<50?3:2);$('etMn').textContent=num(Math.min(...s.map(x=>x.y)),last<50?3:2);
   $('etLeg').innerHTML=ln.map(l=>`<span><i style="border-color:${l.c}"></i>${esc(l.n)}${fuori.includes(l)?' (fuori scala)':''}</span>`).join('')
-    +(marks.some(m=>m.c==='#22C55E')?'<span><i class="d" style="background:#22C55E"></i>Rata del piano</span>':'')+(marks.some(m=>m.c==='#F5C842')?'<span><i class="d" style="background:#F5C842"></i>Acquisto singolo</span>':'')
+    +(marks.some(m=>m.c==='#F15BB5')?'<span><i class="d" style="background:#F15BB5"></i>Rata del piano</span>':'')+(marks.some(m=>m.c==='#F5C842')?'<span><i class="d" style="background:#F5C842"></i>Acquisto singolo</span>':'')
     +(ET.per==='1G'?'<span><i style="border-color:rgba(255,255,255,.4);border-top-style:dotted"></i>Chiusura precedente</span>':'');
 }
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-ep]');if(b&&ET){ET.per=b.dataset.ep;document.querySelectorAll('#etTabs button').forEach(x=>x.classList.toggle('on',x===b));const e=trRows().find(x=>x.id===ET.id);e&&drawEtf(e,e.p);return}
