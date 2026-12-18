@@ -819,8 +819,8 @@ function render(){
   drawAcct(T);
   const oggi=ymd(new Date()),ieri=ymd(new Date(Date.now()-864e5));
   const quando=d=>d===oggi?'oggi':d===ieri?'ieri':'il '+esc(it(d));
-  const recenti=[...S.ordini.filter(o=>o.stato==='eseguito'&&o.ed&&(Date.now()-pd(o.ed))<3*864e5).map(o=>({d:o.ed,h:`<b>${esc(o.t)}</b> rata ${esc(o.rata)} · acquistate ${esc(o.q)} @ <span class="mono">${esc(fm(o.ep,o.cur))}</span>`})),
-    ...S.chiuse.filter(c=>c.d&&(Date.now()-pd(c.d))<3*864e5).map(c=>({d:c.d,h:`<b>${esc(c.t)}</b> · vendute ${esc(c.q)} @ <span class="mono">${esc(fm(c.pu,c.cur))}</span> · P/L <span class="mono">${esc(eur(c.lordo))}</span>`}))].sort((a,b)=>b.d.localeCompare(a.d));
+  const recenti=[...S.ordini.filter(o=>o.stato==='eseguito'&&o.ed===oggi).map(o=>({d:o.ed,h:`<b>${esc(o.t)}</b> rata ${esc(o.rata)} · acquistate ${esc(o.q)} @ <span class="mono">${esc(fm(o.ep,o.cur))}</span>`})),
+    ...S.chiuse.filter(c=>c.d===oggi).map(c=>({d:c.d,h:`<b>${esc(c.t)}</b> · vendute ${esc(c.q)} @ <span class="mono">${esc(fm(c.pu,c.cur))}</span> · P/L <span class="mono">${esc(eur(c.lordo))}</span>`}))].sort((a,b)=>b.d.localeCompare(a.d));
   $('exe').innerHTML=recenti.length?`<div class="exe${nuoviEseguiti.size?' nuovo':''}"><span class="ic">✓</span><div><b>Ordini eseguiti</b><ul>${recenti.map(r=>`<li>${quando(r.d)}: ${r.h}</li>`).join('')}</ul></div></div>`:'';
   const hits=act.filter(o=>{const n=priceOf(o.t);return n!=null&&n<=o.p});
   $('hit').innerHTML=hits.length?`<div class="hit"><span>⚠</span><span>Limite raggiunto: ${hits.map(o=>`<b>${esc(o.t)}</b> rata ${esc(o.rata)} (${esc(o.q)} @ ${esc(fm(o.p,o.cur))}, ora ${esc(fm(priceOf(o.t),o.cur))})`).join(' · ')}. Se su DeGiro risulta eseguito premi <b>Eseguito</b>, così il saldo resta giusto. <a href="#ordini">Vai agli ordini →</a></span></div>`:'';
