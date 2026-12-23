@@ -66,6 +66,30 @@ header{position:sticky;top:0;z-index:10}
 .mn a.on{background:#2a2a2e;color:#fff}
 .dove{margin:0 0 14px;font-size:22px;font-weight:600;line-height:1.2}
 </style>
+<style>
+/* ---------- blocco: impronta, viso o codice del telefono ---------- */
+.mn .sep{height:1px;background:var(--line);margin:10px 12px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer}
+.sw b{display:block;font-size:16.5px;font-weight:500}.sw small{display:block;margin-top:3px;font-size:14px;line-height:1.45;color:var(--mute)}
+.sw input{appearance:none;-webkit-appearance:none;flex:none;margin:0;width:54px;height:32px;border-radius:99px;background:#3a3a3f;position:relative;cursor:pointer;transition:background .18s}
+.sw input::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .18s}
+.sw input:checked{background:var(--or)}.sw input:checked::after{transform:translateX(22px)}.sw input:disabled{opacity:.45;cursor:default}
+.blk{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+.blk[hidden]{display:none}
+.blk img{width:76px;height:76px;border-radius:19px;margin-bottom:20px}
+.blk h2{font-size:22px;font-weight:500}
+.blk p{min-height:44px;max-width:340px;margin:8px 0 14px;font-size:15px;line-height:1.45;color:var(--mute)}
+.blk button{min-width:220px;min-height:52px;border-radius:12px;border:0;background:var(--or);color:#140600;font-size:16.5px;font-weight:700;padding:10px 26px}
+.blk button:disabled{opacity:.5}
+.blk a{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;color:var(--mute);font-size:14.5px;text-underline-offset:3px}
+</style>
+<div class="blk" id="blk" role="dialog" aria-modal="true" aria-labelledby="blkT" hidden>
+  <img id="blkLogo" alt="">
+  <h2 id="blkT">Diario bloccato</h2>
+  <p id="blkM" role="status"></p>
+  <button type="button" id="blkB">Sblocca</button>
+  <a href="/diario/blocco/recupero">Rientra con Google</a>
+</div>
 <header>
   <div class="wrap bar">
     <button type="button" class="hb" id="hb" aria-label="Apri il menù" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
@@ -85,6 +109,8 @@ header{position:sticky;top:0;z-index:10}
     <a class="sub" href="#registro" data-v="registro">Registro</a>
     <a href="#tr" data-v="tr"><i style="background:var(--te)"></i>Trade Republic</a>
     <a href="#mamma" data-v="mamma"><i style="background:var(--vi)"></i>Mamma</a>
+    <div class="sep"></div>
+    <a href="#impostazioni" data-v="impostazioni"><i style="background:var(--mute)"></i>Impostazioni</a>
   </nav>
 </aside>
 
@@ -619,6 +645,9 @@ header{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-
 <section class="view" id="v-registro">
   <div class="top"><button class="btn" data-act="newnote">+ Nuova nota</button><button class="btn g" data-act="movimento">± Movimento</button><button class="btn g" data-act="conto">Aggiorna saldo conto</button></div>
   <div class="log" id="log"></div>
+</section>
+<section class="view" id="v-impostazioni">
+  <div class="xc" style="max-width:600px"><label class="sw"><span><b>Blocco del Diario</b><small id="swTxt">Controllo…</small></span><input type="checkbox" role="switch" id="swBl" disabled></label></div>
 </section>
 </main>
 <footer class="foot"><div class="s">BLOOM SMARTER · TRADE BETTER</div>© 2026 BLOOMBENZ · DIARIO</footer>
@@ -1622,7 +1651,7 @@ Object.assign(A,{
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;if(!db){toast('Archivio non disponibile: apri il diario dal tuo account Claude.');return}const f=A[b.dataset.act];f&&f(b.dataset.id)});
 
 /* ---------- schede ---------- */
-const views=['home','tr','mamma','etf','panoramica','ordini','posizioni','calendario','registro','titolo'];
+const views=['home','tr','mamma','etf','panoramica','ordini','posizioni','calendario','registro','titolo','impostazioni'];
 const DGV=['panoramica','ordini','posizioni','calendario','registro','titolo'];
 const menu=ap=>{const r=document.documentElement,era=r.classList.contains('men');if(ap===era)return;r.classList.toggle('men',ap);$('menu').inert=!ap;$('hb').setAttribute('aria-expanded',ap);if(ap)$('mnx').focus({preventScroll:true});else $('hb').focus({preventScroll:true})};
 $('hb').onclick=()=>menu(true);$('mnx').onclick=$('mnb').onclick=()=>menu(false);
@@ -1635,10 +1664,10 @@ const route=()=>{const h=decodeURIComponent(location.hash.slice(1));let v=h==='d
   else if(v==='etf')v='tr';
   if(DGV.includes(v)&&v!=='titolo')lastView=v;const cambio=curView!==v;curView=v;
   views.forEach(n=>{const el=$('v-'+n);el.classList.toggle('on',n===v);if(cambio&&n===v){el.classList.remove('xin');void el.offsetWidth;el.classList.add('xin')}});
-  const sez=v==='home'?'home':v==='mamma'?'mamma':(v==='tr'||v==='etf')?'tr':'degiro';
+  const sez=v==='home'?'home':v==='mamma'?'mamma':v==='impostazioni'?'impostazioni':(v==='tr'||v==='etf')?'tr':'degiro';
   const att=v==='titolo'?'panoramica':v==='etf'?'tr':v;
   document.querySelectorAll('#menu a').forEach(a=>{const on=a.dataset.v===att;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
-  $('dove').textContent={home:'Home',tr:'Trade Republic',mamma:'Mamma',panoramica:'DeGiro',ordini:'DeGiro · Ordini',posizioni:'DeGiro · Posizioni',calendario:'DeGiro · Calendario',registro:'DeGiro · Registro'}[v]||'';
+  $('dove').textContent={home:'Home',tr:'Trade Republic',mamma:'Mamma',panoramica:'DeGiro',ordini:'DeGiro · Ordini',posizioni:'DeGiro · Posizioni',calendario:'DeGiro · Calendario',registro:'DeGiro · Registro',impostazioni:'Impostazioni'}[v]||'';
   $('dove').style.display=$('dove').textContent?'':'none';menu(false);
   if(S.titoli.length)render()};
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();
@@ -1649,10 +1678,10 @@ const COLS=['titoli','ordini','posizioni','eventi','registro','chiuse','storico'
 let queue=[],qt=null,busy=false;
 db={doc:p=>({set:d=>enqueue({op:'set',path:p,data:d}),delete:()=>enqueue({op:'delete',path:p})})};
 function enqueue(op){queue.push(op);clearTimeout(qt);qt=setTimeout(flush,250);return Promise.resolve()}
-async function flush(){if(busy||!queue.length)return;busy=true;const ops=queue;queue=[];
+async function flush(){if(busy||!queue.length||BL.chiuso)return;busy=true;const ops=queue;queue=[];
   try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},credentials:'same-origin',body:JSON.stringify({ops})});const j=await leggi(r);
     if(!j.ok)throw new Error(j.err==='token'?'codice non valido':j.err);apply(j)}
-  catch(e){queue=ops.concat(queue);toast('Non salvato ('+(e.message||e)+'): riprovo tra poco');setTimeout(flush,8000)}
+  catch(e){queue=ops.concat(queue);if(BL.chiuso)return;toast('Non salvato ('+(e.message||e)+'): riprovo tra poco');setTimeout(flush,8000)}
   finally{busy=false;if(queue.length)flush()}}
 function apply(j){const d=j.data||{};COLS.forEach(c=>S[c]=d[c]||[]);
   const ids=new Set([...S.ordini.filter(o=>o.stato==='eseguito').map(o=>'o'+o.id),...S.chiuse.map(c=>'c'+c.id)]);
@@ -1665,15 +1694,64 @@ function apply(j){const d=j.data||{};COLS.forEach(c=>S[c]=d[c]||[]);
   const mm=j.mamma||{};S.mm={etf:mm.etf||[],piani:mm.piani||[],movimenti:mm.movimenti||[],storico:mm.storico||[],px:mm.px||{}};
   S.pxTr=j.pxTr||{};S.pxTrAt=j.pxTrTs?new Date(j.pxTrTs):null;S.avvisi=j.avvisi||[];
   liveState();render()}
-async function leggi(r){const t=r.headers.get('content-type')||'';if(r.redirected||!t.includes('json')){sessione();throw new Error('sessione scaduta')}return r.json()}
+async function leggi(r){if(r.status===423){chiudiDiario();throw new Error('diario bloccato')}const t=r.headers.get('content-type')||'';if(r.redirected||!t.includes('json')){sessione();throw new Error('sessione scaduta')}return r.json()}
 function sessione(){$('boot').style.display='';$('boot').innerHTML='Sessione scaduta: <a href="/login" style="color:var(--or)">rientra con Google</a> e riapri il diario.'}
-async function load(){if(queue.length||busy)return;
+async function load(){if(queue.length||busy||BL.chiuso)return;
   try{const r=await fetch(API,{cache:'no-store',credentials:'same-origin'});const j=await leggi(r);
     if(!j.ok){$('boot').style.display='';$('boot').textContent='Il foglio non risponde ('+j.err+').';return}
     apply(j)}
-  catch(e){if(String(e.message).includes('sessione'))return;$('livebox').className='livebox err';$('livetxt').textContent='Senza connessione: riprovo tra un minuto';if(!S.titoli.length){$('boot').style.display='';$('boot').textContent='Non riesco a collegarmi al diario. Controlla la connessione.'}}}
-load();setInterval(()=>{if(document.visibilityState==="visible")load()},30000);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load()});
+  catch(e){if(BL.chiuso||String(e.message).includes('sessione'))return;$('livebox').className='livebox err';$('livetxt').textContent='Senza connessione: riprovo tra un minuto';if(!S.titoli.length){$('boot').style.display='';$('boot').textContent='Non riesco a collegarmi al diario. Controlla la connessione.'}}}
+
+/* ---------- blocco del Diario ----------
+   Lo sblocco lo fa il telefono (impronta, viso o codice). Qui passa solo la sua firma: la controlla il Worker,
+   che finché il Diario è bloccato non manda nessun dato. Vale per il singolo dispositivo e parte spento. */
+const BL_MIN=5;                       // minuti fuori dal Diario dopo i quali si richiude (uguale a BLOCCO_MINUTI nel Worker)
+const memo=v=>{try{if(v===undefined)return localStorage.getItem('diarioBlocco')==='1';v?localStorage.setItem('diarioBlocco','1'):localStorage.removeItem('diarioBlocco')}catch(e){return false}}; // solo per mostrare subito la schermata giusta
+var BL={attivo:false,chiuso:true,prova:false,via:0,viaProva:false}; // chiuso finché il Worker non risponde
+$('blkLogo').src=document.querySelector('.brand .logo').src;
+const b64=x=>{let t='';new Uint8Array(x).forEach(c=>t+=String.fromCharCode(c));return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const da64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+async function blk(azione,dati){const r=await fetch('/diario/blocco/'+azione,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',cache:'no-store',body:JSON.stringify(dati||{})});
+  const j=await leggi(r);if(!j.ok)throw new Error(j.err||'errore');return j}
+async function firmaTelefono(azione){const o=(await blk(azione+'-inizio')).opzioni;o.challenge=da64(o.challenge);o.allowCredentials.forEach(c=>c.id=da64(c.id));
+  const c=await navigator.credentials.get({publicKey:o});
+  return blk(azione+'-fine',{id:c.id,client:b64(c.response.clientDataJSON),auth:b64(c.response.authenticatorData),firma:b64(c.response.signature)})}
+const blErr=e=>e&&e.name==='NotAllowedError'?'Sblocco annullato.':e instanceof TypeError?'Controlla la connessione e riprova.':'Non riuscito: '+(e&&e.message||'riprova')+'.';
+function dietro(x){[...document.body.children].forEach(e=>{if(e.id!=='blk'&&e.id!=='menu'&&e.tagName!=='SCRIPT'&&e.tagName!=='STYLE')e.inert=x})}
+function schermo(){BL.chiuso=true;menu(false);$('blkM').textContent='';$('blk').hidden=false;dietro(true);$('blkB').focus({preventScroll:true})}
+function chiudiDiario(){BL.attivo=true;memo(true);if(BL.chiuso&&!$('blk').hidden)return;schermo();sbloccaDiario(true)}
+function apriDiario(){BL.chiuso=false;$('blk').hidden=true;dietro(false);if(queue.length)flush();else load()}
+async function sbloccaDiario(auto){if(BL.prova||document.visibilityState!=='visible')return;BL.prova=true;$('blkB').disabled=true;$('blkM').textContent='';
+  try{await firmaTelefono('sblocca');apriDiario()}
+  catch(e){if(!(auto&&e&&e.name==='NotAllowedError'))$('blkM').textContent=blErr(e)}
+  finally{BL.prova=false;$('blkB').disabled=false}}
+$('blkB').onclick=()=>sbloccaDiario(false);
+/* Impostazioni: interruttore di questo dispositivo */
+const swTesto=t=>{$('swBl').checked=BL.attivo;$('swTxt').textContent=t||(BL.attivo?"Attivo su questo dispositivo: per aprire serve l'impronta, il viso o il codice del telefono.":'Spento su questo dispositivo: il Diario si apre subito.')};
+async function swPronto(){let c=false;try{c=!!window.PublicKeyCredential&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()}catch(e){}
+  $('swBl').disabled=!(c||BL.attivo);swTesto(c||BL.attivo?'':'Non disponibile: su questo dispositivo non trovo impronta, viso o codice di blocco dello schermo.')}
+$('swBl').onchange=async()=>{const vuole=$('swBl').checked;$('swBl').disabled=true;swTesto('Conferma con il telefono…');let m='';
+  try{if(vuole){const o=(await blk('accendi-inizio')).opzioni;o.challenge=da64(o.challenge);o.user.id=da64(o.user.id);
+      const c=await navigator.credentials.create({publicKey:o});
+      await blk('accendi-fine',{id:c.id,client:b64(c.response.clientDataJSON),att:b64(c.response.attestationObject)});BL.attivo=true;memo(true);toast('Blocco attivato su questo dispositivo',null,'ok')}
+    else{await firmaTelefono('spegni');BL.attivo=false;memo(false);toast('Blocco spento su questo dispositivo',null,'ok')}}
+  catch(e){m=e&&e.name==='NotAllowedError'?'Operazione annullata: non è cambiato niente.':blErr(e)}
+  finally{$('swBl').disabled=false;swTesto(m)}};
+/* apertura: si chiede sempre al Worker se questo dispositivo è bloccato, poi si caricano i dati */
+async function avvia(){const era=memo();if(era)schermo();
+  try{BL.attivo=(await blk('blocca')).attivo}
+  catch(e){if(String(e.message).includes('sessione')){$('blk').hidden=true;dietro(false);return}
+    if(era){BL.attivo=true;$('blkM').textContent=blErr(e);swPronto();return}
+    BL.attivo=false}
+  memo(BL.attivo);
+  if(BL.attivo){if($('blk').hidden)schermo();sbloccaDiario(true)}else apriDiario()
+  swPronto()}
+avvia();setInterval(()=>{if(document.visibilityState==="visible")load()},30000);
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState!=='visible'){BL.via=Date.now();BL.viaProva=BL.prova;return}
+  if(BL.attivo&&!BL.chiuso&&BL.via&&Date.now()-BL.via>=BL_MIN*60e3)chiudiDiario();
+  else if(BL.attivo&&BL.chiuso&&!BL.viaProva&&Date.now()-BL.via>2000)sbloccaDiario(true);
+  else load()});
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>
