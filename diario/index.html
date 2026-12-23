@@ -165,7 +165,7 @@ main.wrap{padding-top:16px;padding-bottom:60px}
 .xsub b{font-family:"Share Tech Mono",monospace;font-weight:400;font-size:16px;color:var(--ink)}
 .xhero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:20px;align-items:stretch;background:radial-gradient(120% 140% at 0% 0%,rgba(255,107,26,.10),transparent 55%),var(--card);margin-bottom:12px}
 .xhero.tr{background:radial-gradient(120% 140% at 0% 0%,rgba(42,191,176,.11),transparent 55%),var(--card)}
-.xhero.mm{background:radial-gradient(120% 140% at 0% 0%,rgba(167,139,250,.12),transparent 55%),var(--card)}
+.xhero.mm .lc-box{height:250px}.xhero.mm{background:radial-gradient(120% 140% at 0% 0%,rgba(167,139,250,.12),transparent 55%),var(--card)}
 .xhero .left{display:flex;flex-direction:column;justify-content:center}
 .xpills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .xpill{display:inline-flex;gap:6px;align-items:center;border-radius:99px;padding:3px 10px;font-size:12.5px;width:max-content;background:var(--card2);color:var(--mute)}
@@ -339,9 +339,10 @@ a.xetf{color:inherit;text-decoration:none;border-radius:10px;transition:backgrou
       <div class="xsub" style="margin-top:12px">Soldi suoi: non entrano nei tuoi totali.</div>
     </div>
     <div>
-      <div class="xlab" style="margin-bottom:4px">Andamento</div>
-      <div class="xch" id="mArea" style="height:210px"><svg aria-hidden="true"></svg><div class="xtip"></div></div>
-      <div class="xleg"><span><i style="background:var(--vi)"></i>Valore</span><span><i style="background:#777"></i>Versato</span></div>
+      <div class="lc-head"><span class="lc-mode" id="mMode" role="group" aria-label="Cosa mostrare"></span><span id="mVar"></span></div>
+      <div class="lc-tabs" id="mTabs" role="tablist" aria-label="Periodo"></div>
+      <div class="lc-box" id="mBox"><svg aria-hidden="true"></svg><div class="lc-tip"></div></div>
+      <div class="lc-note" id="mNote"></div>
     </div>
   </div>
   <div class="xg xg64">
@@ -595,7 +596,7 @@ tr.off td{opacity:.5}
 .tl-src{font-size:12px;color:var(--mute);margin:12px 0 0}
 @media(max-width:860px){.tl-grid{display:flex;flex-direction:column}.tl-col{display:contents}.o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}.o5{order:5}.o6{order:6}.o7{order:7}.o8{order:8}.tl-c .lc-box{height:260px}.tl-px{text-align:left}.tl-perf{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* dita e schermi: pulsanti comodi su telefono e tablet, niente testo che esce */
-@media(pointer:coarse){.xseg button,.lc-tabs button,.xbtn,.btn,.sm{min-height:42px}#tlTabs button,#etTabs button,.view button,.acts button,.view .sm{min-height:42px}#acMode button{min-height:42px}.acts button{min-width:42px}input,select,textarea{font-size:16px}}
+@media(pointer:coarse){.xseg button,.lc-tabs button,.xbtn,.btn,.sm{min-height:42px}#tlTabs button,#etTabs button,.view button,.acts button,.view .sm{min-height:42px}#acMode button,#mMode button{min-height:42px}.acts button{min-width:42px}input,select,textarea{font-size:16px}}
 @media(min-width:641px) and (max-width:900px){#ord tr:not(.grp){grid-template-columns:repeat(6,minmax(0,1fr))}#ord td[data-l="Stato"],#ord td.full{grid-column:span 3;align-self:center}#ord .acts{justify-content:flex-end}#pos tr:not(.grp),#chiuse tr{grid-template-columns:repeat(4,minmax(0,1fr))}#pos td.full{grid-column:auto}}
 @media(max-width:360px){.xseg button{padding:6px 4px;font-size:12px}.selg .xseg button{flex:1 1 auto}.wm small{letter-spacing:.06em}.bar{gap:8px}.lc-tabs button{flex:1 1 auto!important;padding:5px 1px!important;font-size:11.5px!important}.tl-kv dd{white-space:normal;overflow:visible}}
 /* il cerchio va sopra la legenda quando lo spazio non basta */
@@ -701,7 +702,7 @@ function lineChart(box,s,o){
   box.onpointermove=e=>{const r=box.getBoundingClientRect(),i=Math.max(0,Math.min(s.length-1,Math.round((e.clientX-r.left-pl)/(W-pl-pr)*(s.length-1))));
     cr.style.display='';cl.setAttribute('x1',X(i));cl.setAttribute('x2',X(i));cc.setAttribute('cx',X(i));cc.setAttribute('cy',Y(s[i].y));
     const v=(s[i].y/base-1)*100;tip.style.display='block';tip.style.left=Math.min(Math.max(X(i),70),W-80)+'px';
-    tip.innerHTML=`<b>${esc(ft(s[i].y))}</b>${esc(s[i].lab)} · <span class="${v<0?'neg':'pos'}">${PCT(v)}</span>`};
+    tip.innerHTML=o.tip?o.tip(i):`<b>${esc(ft(s[i].y))}</b>${esc(s[i].lab)} · <span class="${v<0?'neg':'pos'}">${PCT(v)}</span>`};
   box.onpointerleave=()=>{cr.style.display='none';tip.style.display='none'};
   return (o.lines||[]).filter(l=>!lines.includes(l));
 }
@@ -1152,22 +1153,50 @@ function renderMamma(){
   $('mUp').innerHTML=up.map(u=>{const dt=pd(u.d);return `<li><div class="xdd" style="--c:var(--vi)"><b>${dt.getDate()}</b><small>${esc(mesi(dt))}</small></div><div>${esc(u.w)}<small>${esc(u.s)}</small></div><span class="n">${E(u.v,0)}</span></li>`}).join('')||'<li style="display:block" class="mute">Nessun versamento in programma.</li>';
   $('mMv').innerHTML=[...fatti].sort((a,b)=>String(b.d).localeCompare(a.d)).map(m=>{const dt=pd(m.d),rt=m.tipo==='rata';
     return `<li><div class="xdd" style="--c:var(--vi)"><b>${dt.getDate()}</b><small>${esc(mesi(dt))} ${String(dt.getFullYear()).slice(2)}</small></div><div class="w">${rt?'Rata mensile':'Acquisto singolo'}<small>${esc([+m.q?num(+m.q,4)+' quote':'',+m.p?'a '+E(+m.p):'',m.nota].filter(Boolean).join(' · '))}</small></div><div class="n">${E(+m.importo)}</div></li>`}).join('')||'<li style="display:block" class="mute">Nessun movimento.</li>';
-  // grafico: valore e versato, un punto ogni sera
-  const box=$('mArea'),map=new Map();M.storico.filter(x=>x.d&&+x.tot>0).forEach(x=>map.set(x.d,{d:x.d,y:+x.tot,c:+x.versato||0}));if(ok)map.set(o,{d:o,y:tot,c:cost});
-  const pts=[...map.values()].sort((a,b)=>a.d.localeCompare(b.d)),om=box.querySelector('.msg');om&&om.remove();
-  if(pts.length<2){box.querySelector('svg').innerHTML='';box.onpointermove=null;box.insertAdjacentHTML('beforeend','<div class="msg"><div>Il grafico parte da qui: ogni sera si aggiunge un punto.</div></div>');return}
-  const [s,W,Hh]=svgOf(box),pl0=46,pr=10,pt=10,pb=22,n=pts.length-1,all=pts.flatMap(p=>p.c?[p.y,p.c]:[p.y]);
-  let lo=Math.min(...all),hi=Math.max(...all);const pad=((hi-lo)||hi*.02)*.15;lo=Math.max(0,lo-pad);hi+=pad;
-  const t0=+pd(pts[0].d),t1=+pd(pts[n].d),X=i=>pl0+(W-pl0-pr)*(+pd(pts[i].d)-t0)/((t1-t0)||1),Y=v=>pt+(Hh-pt-pb)*(1-(v-lo)/(hi-lo||1)),T='fill="#8d8d93" font-size="11" font-family="Share Tech Mono,ui-monospace,monospace"';let g='';
-  for(let i=0;i<=3;i++){const v=lo+(hi-lo)*i/3;g+=`<line x1="${pl0}" x2="${W-pr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="rgba(255,255,255,.06)"/><text x="${pl0-8}" y="${(Y(v)+4).toFixed(1)}" text-anchor="end" ${T}>${hi<1e5?num(v,0):kfmt(v)}</text>`}
-  g+=`<text x="${pl0}" y="${Hh-5}" ${T}>${esc(pd(pts[0].d).toLocaleDateString('it-IT',{day:'2-digit',month:'short'}))}</text><text x="${W-pr}" y="${Hh-5}" text-anchor="end" ${T}>${pts[n].d===o?'oggi':esc(it(pts[n].d))}</text>`;
-  const line=pts.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(p.y).toFixed(1)).join(''),ver=pts.map((p,i)=>i?'H'+X(i).toFixed(1)+'V'+Y(p.c).toFixed(1):'M'+X(0).toFixed(1)+' '+Y(p.c).toFixed(1)).join('');
-  s.innerHTML=`<defs><linearGradient id="gM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A78BFA" stop-opacity=".45"/><stop offset="1" stop-color="#A78BFA" stop-opacity=".06"/></linearGradient></defs>${g}<path d="${line}L${X(n).toFixed(1)} ${Hh-pb}L${pl0} ${Hh-pb}Z" fill="url(#gM)"/>${pts.every(p=>p.c)?`<path d="${ver}" fill="none" stroke="#777" stroke-width="1.5" stroke-dasharray="4 4"/>`:''}<path d="${line}" fill="none" stroke="#A78BFA" stroke-width="2.3" stroke-linejoin="round"/><circle cx="${X(n).toFixed(1)}" cy="${Y(pts[n].y).toFixed(1)}" r="4" fill="#A78BFA"/><line class="cu" y1="${pt}" y2="${Hh-pb}" stroke="rgba(255,255,255,.3)" style="display:none"/>`;
-  const tip=box.querySelector('.xtip'),cu=s.querySelector('.cu');
-  box.onpointermove=e=>{const x=e.clientX-box.getBoundingClientRect().left;let i=0;pts.forEach((p,j)=>{if(Math.abs(X(j)-x)<Math.abs(X(i)-x))i=j});const p=pts[i];cu.setAttribute('x1',X(i));cu.setAttribute('x2',X(i));cu.style.display='';
-    tip.style.display='block';tip.style.left=Math.max(90,Math.min(W-90,X(i)))+'px';tip.innerHTML=`<div class="mute">${esc(p.d===o?'oggi':it(p.d))}</div><div>Valore <b>${E(p.y)}</b></div>${p.c?`<div>Versato <b>${E(p.c)}</b></div><div>P/L <b class="${cl(p.y-p.c)}">${esc(eur(r2(p.y-p.c)))}</b></div>`:''}`};
-  box.onpointerleave=()=>{tip.style.display='none';cu.style.display='none'};
+  fetchMamma();drawMamma(M,rows);
 }
+/* Grafico di mamma: per ogni giorno di borsa, quote possedute quel giorno × prezzo di chiusura; l'ultimo punto è il prezzo in diretta. */
+const MM_P=[['1G',0],['1S',7],['1M',31],['3M',92],['1A',366],['Tutto',null]],MM_Y=['MIL:VNGA60','XETR:V60A']; // conta l'ultimo che risponde: Xetra, con Milano di riserva
+let mmPer='Tutto',mmMode='pl';const MG={data:{},at:0,busy:false,err:false};
+async function fetchMamma(){if(MG.busy||Date.now()-MG.at<120000)return;MG.busy=true;
+  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},credentials:'same-origin',
+      body:JSON.stringify({ops:MM_Y.flatMap(sym=>[{op:'serie',sym,r:'5y'},{op:'serie',sym,r:'1d'}])})});
+    const j=await leggi(r);if(!j.ok)throw new Error(j.err);Object.assign(MG.data,j.serie||{});MG.err=!MG.data['5y']}
+  catch(e){MG.err=true}finally{MG.at=Date.now();MG.busy=false;if(curView==='mamma')renderMamma()}}
+function drawMamma(M,rows){
+  const box=$('mBox'),pl=mmMode==='pl',e=rows[0],oggi=ymd(new Date());
+  $('mMode').innerHTML=`<button type="button" data-mm="pl" class="${pl?'on':''}">Guadagno</button><button type="button" data-mm="val" class="${pl?'':'on'}">Valore</button>`;
+  $('mTabs').innerHTML=MM_P.map(([k])=>`<button type="button" role="tab" aria-selected="${k===mmPer}" data-mp="${k}" class="${k===mmPer?'on':''}">${k}</button>`).join('');
+  const vuoto=t=>{box.querySelector('svg').innerHTML='';box.onpointermove=null;box.querySelector('.lc-tip').style.display='none';$('mVar').innerHTML='';$('mNote').textContent='';const m=box.querySelector('.msg');m?m.textContent=t:box.insertAdjacentHTML('beforeend',`<p class="msg">${esc(t)}</p>`)};
+  if(!e||e.v==null)return vuoto('Mancano le quote e il prezzo medio.');
+  const mov=M.movimenti.filter(m=>m.t===e.id&&m.stato==='eseguito'&&m.d&&m.tipo!=='cambio').sort((a,b)=>a.d.localeCompare(b.d)),seg=m=>m.tipo==='vendita'?-1:1;
+  // si parte dalla posizione di oggi e si tolgono gli acquisti fatti dopo: così l'ultimo punto coincide sempre con il totale
+  const qAl=d=>e.q-mov.filter(m=>m.d>d).reduce((a,m)=>a+seg(m)*(+m.q||0),0),cAl=d=>e.cost-mov.filter(m=>m.d>d).reduce((a,m)=>a+seg(m)*(+m.importo||0),0);
+  const P=(d,p,lab)=>{const q=qAl(d),c=cAl(d),v=q*p;return {d,p,q,c,v,g:v-c,lab}};
+  const D=MG.data['5y'],I=MG.data['1d'],dGio=(x,off)=>new Date((x+(off||0))*1000).toISOString().slice(0,10),dal=mov.length?mov[0].d:oggi;
+  let all=[];
+  if(D&&D.t.length>1){D.t.forEach((x,i)=>{const d=dGio(x,D.off);if(d>=dal&&d<oggi)all.push(P(d,D.c[i],dlab(d)))});all.push(P(oggi,e.p,'ora'))}
+  else if(MG.busy||!MG.at)return vuoto('Carico il grafico…');
+  else{M.storico.filter(x=>x.d&&+x.tot>0&&x.d<oggi).sort((a,b)=>a.d.localeCompare(b.d)).forEach(x=>all.push({d:x.d,v:+x.tot,c:+x.versato||e.cost,g:+x.tot-(+x.versato||e.cost),lab:dlab(x.d)}));all.push(P(oggi,e.p,'ora'))}
+  let s,b0,nota='';
+  if(mmPer==='1G'){
+    if(!I||I.t.length<2)return vuoto(MG.busy?'Carico il grafico…':'Nessuno scambio oggi, per ora.');
+    const gd=dGio(I.t[I.t.length-1],I.off);s=I.t.map((x,i)=>P(gd,I.c[i],new Date(x*1000).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})));
+    if(gd===oggi)s.push(P(oggi,e.p,'ora'));else nota='Ultima seduta: '+it(gd)+' · ';
+    const pr=[...all].reverse().find(x=>x.d<gd);b0=gd===oggi?P(oggi,e.p-e.day/e.q,''):pr&&pr.p?P(gd,pr.p,''):s[0]; // stessa base della voce Oggi
+  }else{const gg=MM_P.find(x=>x[0]===mmPer)[1];s=all;
+    if(gg){const st=ymd(new Date(Date.now()-gg*864e5)),i=all.findIndex(x=>x.d>=st);s=all.slice(Math.max(0,i))}
+    if(s.length<2)return vuoto('Pochi dati per questo periodo.');b0=mmPer==='Tutto'?{g:0,v:s[0].v,c:0}:s[0]}
+  const om=box.querySelector('.msg');om&&om.remove();
+  const L=s[s.length-1],dg=L.g-b0.g,pc=L.c?dg/L.c*100:0,sg=x=>x<0?'neg':'pos',y=x=>pl?x.g:x.v,ys=s.map(y),rg=Math.max(...ys)-Math.min(...ys),dec=rg<200?2:0;
+  $('mVar').innerHTML=`<b class="${sg(dg)}">${esc(eur(r2(dg)))}</b> <span class="${sg(dg)}">(${PCT(pc)})</span>`;
+  const marks=mmPer==='1G'?[]:mov.map(m=>{const i=s.findIndex(x=>x.d>=m.d);return i<0||m.d<s[0].d?null:{i,v:y(s[i]),c:m.tipo==='rata'?'#F15BB5':'#F5C842'}}).filter(Boolean);
+  lineChart(box,s.map(x=>({y:y(x),lab:x.lab})),{id:'mm',base:pl?b0.g:b0.v,showBase:pl||mmPer==='1G',gutter:66,marks,fy:v=>num(v,dec),
+    tip:i=>{const x=s[i];return `<b>${esc(pl?eur(r2(x.g)):E(x.v))}</b>${esc(x.lab==='ora'?'ora':x.lab)}${x.p?` · prezzo € ${num(x.p,3)}`:''}<br>${pl?'Valore '+E(x.v):`Guadagno <span class="${sg(x.g)}">${esc(eur(r2(x.g)))}</span>`}<br>Versato ${E(x.c)}`}});
+  $('mNote').textContent=nota+(pl?'Guadagno sui soldi versati':'Valore dell’ETF')+(marks.length?' · punti gialli: acquisti'+(marks.some(m=>m.c==='#F15BB5')?', rosa: rate':''):'')+(D?'':' · prezzi giornalieri non disponibili ora');
+}
+$('mTabs').onclick=e=>{const k=e.target.closest('[data-mp]');if(k){mmPer=k.dataset.mp;renderMamma()}};
+$('mMode').onclick=e=>{const k=e.target.closest('[data-mm]');if(k){mmMode=k.dataset.mm;renderMamma()}};
 
 /* ---------- TRADE REPUBLIC ---------- */
 let Q='tot',YP=10,MV_ALL=false;
