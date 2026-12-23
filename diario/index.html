@@ -277,7 +277,7 @@ a.xetf{color:inherit;text-decoration:none;border-radius:10px;transition:backgrou
 @media(max-width:820px){.xhero,.xg64{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.selg,.selg .xseg{width:100%}.selg .xseg button{flex:1}}
 @media(max-width:600px){.xg3{grid-template-columns:minmax(0,1fr)}.xsc{grid-template-columns:minmax(0,1fr)}.xtr{grid-template-columns:repeat(3,minmax(0,1fr))}.pj{height:230px}
- .xdonut{grid-template-columns:120px minmax(0,1fr)}.xdonut .xch{width:120px;height:120px}.xhero{padding:16px}}
+ .xhero{padding:16px}}
 </style>
 <main class="wrap">
 <p class="msg" id="boot">Carico il diario…</p>
@@ -608,7 +608,10 @@ tr.off td{opacity:.5}
 @media(min-width:641px) and (max-width:900px){#ord tr:not(.grp){grid-template-columns:repeat(6,minmax(0,1fr))}#ord td[data-l="Stato"],#ord td.full{grid-column:span 3;align-self:center}#ord .acts{justify-content:flex-end}#pos tr:not(.grp),#chiuse tr{grid-template-columns:repeat(4,minmax(0,1fr))}#pos td.full{grid-column:auto}}
 @media(max-width:360px){.xseg button{padding:6px 4px;font-size:12px}.selg .xseg button{flex:1 1 auto}.wm small{letter-spacing:.06em}.bar{gap:8px}.lc-tabs button{flex:1 1 auto!important;padding:5px 1px!important;font-size:11.5px!important}.tl-kv dd{white-space:normal;overflow:visible}}
 /* il cerchio va sopra la legenda quando lo spazio non basta */
-.xdonut{display:flex;flex-wrap:wrap;justify-content:center}.xdonut .xch{flex:none}.xdonut .xdl{flex:1 1 200px}
+.xdonut{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 28px;padding-top:6px}.xdonut .xch,.xdonut .xch svg{width:236px;height:236px}.xdonut .xch{flex:none;touch-action:manipulation}.xdonut .xdl{flex:1 1 220px;gap:2px}
+.xdonut path,.xdonut circle{transition:opacity .18s,stroke-width .18s;cursor:pointer}.xdonut .ct text{pointer-events:none}
+@media(min-width:1000px){#v-home .xg3{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto 1fr}#v-home .xg3>:first-child{grid-column:1;grid-row:1}#v-home .xg3>:nth-child(2){grid-column:1;grid-row:2}#v-home .xg3>:nth-child(3){grid-column:2;grid-row:1/span 2}}
+.xdl li{padding:6px 8px;margin:0 -8px;border-radius:9px;font-size:14.5px;cursor:pointer}.xdl li.su{background:#232327}.xdl li b{font-size:15.5px}.xdl li small{font-size:12.5px}.xdl li.tt{cursor:default;border-radius:0;margin-top:4px;padding-top:10px}
 header{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
 </style>
 <section class="view" id="v-titolo"><div id="tl"></div></section>
@@ -1046,13 +1049,33 @@ function H(){ // tutti i numeri della Home, arrotondati al centesimo prima di so
 const SVGNS=s=>s;
 function svgOf(box){const s=box.querySelector('svg');const W=Math.max(200,box.clientWidth),Hh=Math.max(100,box.clientHeight);s.setAttribute('viewBox',`0 0 ${W} ${Hh}`);return [s,W,Hh]}
 const kfmt=v=>Math.abs(v)>=10000?num(v/1000,0)+'k':num(v/1000,1)+'k';
-function donut(box,parts,center){const [s,W,Hh]=svgOf(box);const R=Math.min(W,Hh)/2,r=R*.66,cx=W/2,cy=Hh/2,tot=parts.reduce((a,p)=>a+p.v,0);let a0=-Math.PI/2,h='';
-  const gap=parts.length>1?.025:0;
-  parts.forEach(p=>{let a1=a0+p.v/tot*Math.PI*2-gap;if(parts.length===1)a1=a0+Math.PI*2-.0001;const L=a1-a0>Math.PI?1:0;
-    const P=(a,rr)=>[cx+rr*Math.cos(a),cy+rr*Math.sin(a)];const [x0,y0]=P(a0,R),[x1,y1]=P(a1,R),[x2,y2]=P(a1,r),[x3,y3]=P(a0,r);
-    h+=`<path d="M${x0} ${y0}A${R} ${R} 0 ${L} 1 ${x1} ${y1}L${x2} ${y2}A${r} ${r} 0 ${L} 0 ${x3} ${y3}Z" fill="${p.c}"><title>${esc(p.n)}</title></path>`;a0=a1+gap});
-  const fs=Math.min(R>70?16:13,(r*1.8)/(String(center[1]).length*.62));
-  h+=`<text x="${cx}" y="${cy-5}" text-anchor="middle" fill="#8d8d93" font-size="11" font-family="DM Sans,system-ui,sans-serif">${esc(center[0])}</text><text x="${cx}" y="${cy+13}" text-anchor="middle" fill="#fff" font-size="${fs.toFixed(1)}" font-family="Share Tech Mono,ui-monospace,monospace">${esc(center[1])}</text>`;s.innerHTML=h}
+// Anello: toccando una fetta (o la sua riga nella legenda) al centro compaiono nome, percentuale e importo; un altro tocco torna al totale.
+function donut(box,parts,center){
+  const [s,W,Hh]=svgOf(box),sp=Math.round(Math.min(W,Hh)*.115),R=Math.min(W,Hh)/2-sp/2-4,cx=W/2,cy=Hh/2,tot=parts.reduce((a,p)=>a+p.v,0),gap=parts.length>1?4/R:0;
+  const leg=box.parentElement.querySelector('.xdl'),righe=()=>leg?[...leg.children]:[];let a0=-Math.PI/2,h='';
+  parts.forEach((p,i)=>{const am=p.v/tot*Math.PI*2,x0=a0+gap/2,x1=Math.max(x0+.012,a0+am-gap/2);a0+=am;
+    const P=a=>(cx+R*Math.cos(a)).toFixed(2)+' '+(cy+R*Math.sin(a)).toFixed(2);
+    h+=parts.length===1?`<circle data-i="0" cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${p.c}" stroke-width="${sp}"/>`
+      :`<path data-i="${i}" d="M${P(x0)}A${R} ${R} 0 ${x1-x0>Math.PI?1:0} 1 ${P(x1)}" fill="none" stroke="${p.c}" stroke-width="${sp}"/>`});
+  s.innerHTML=h+'<g class="ct"></g>';
+  const ct=s.querySelector('.ct'),lar=(R-sp/2)*1.56,mono='font-family="Share Tech Mono,ui-monospace,monospace"',sans='font-family="DM Sans,system-ui,sans-serif"';
+  const mostra=i=>{const p=parts[i],k=Math.min(W,Hh)/220;
+    s.querySelectorAll('[data-i]').forEach(e=>{const su=+e.dataset.i===i;e.style.opacity=p&&!su?.28:1;e.setAttribute('stroke-width',su?sp+6:sp)});
+    righe().forEach((l,j)=>{if(j<parts.length)l.classList.toggle('su',j===i)});
+    const gr=p?num(p.v/tot*100,1)+'%':center[1],fs=Math.min(p?34*k:27*k,lar/(gr.length*.56)),nome=p?p.n:center[0],fn=Math.min(14*k,lar/(nome.length*.56));
+    ct.innerHTML=`<text x="${cx}" y="${(cy-(p?24:16)*k).toFixed(1)}" text-anchor="middle" fill="#a5a5ad" font-size="${fn.toFixed(1)}" ${sans}>${esc(nome)}</text><text x="${cx}" y="${(cy+(p?11:15)*k).toFixed(1)}" text-anchor="middle" fill="#fff" font-size="${fs.toFixed(1)}" ${mono}>${esc(gr)}</text>`
+      +(p?`<text x="${cx}" y="${(cy+33*k).toFixed(1)}" text-anchor="middle" fill="#a5a5ad" font-size="${(14.5*k).toFixed(1)}" ${mono}>${esc(E(p.v))}</text>`:'')};
+  // la fetta scelta resta anche quando i prezzi si aggiornano
+  const scelta=()=>parts.findIndex(p=>p.n===box._sc);mostra(scelta());
+  const tocca=i=>{box._sc=parts[i]&&box._sc!==parts[i].n?parts[i].n:null;mostra(scelta())};
+  s.onclick=e=>{const p=e.target.closest('[data-i]');tocca(p?+p.dataset.i:-1)};
+  s.onpointerover=e=>{if(e.pointerType!=='mouse')return;const p=e.target.closest('[data-i]');mostra(p?+p.dataset.i:scelta())};
+  s.onpointerleave=()=>mostra(scelta());
+  if(leg){const riga=e=>righe().indexOf(e.target.closest('li'));
+    leg.onclick=e=>{const i=riga(e);if(i>=0&&i<parts.length)tocca(i)};
+    leg.onpointerover=e=>{if(e.pointerType!=='mouse')return;const i=riga(e);mostra(i>=0&&i<parts.length?i:scelta())};
+    leg.onpointerleave=()=>mostra(scelta())}
+}
 function spark(vals,col){if(vals.length<2)return '';const W=90,Hh=28,mn=Math.min(...vals),mx=Math.max(...vals),n=vals.length-1;
   const p=vals.map((v,i)=>(i?'L':'M')+(i/n*W).toFixed(1)+' '+(Hh-2-(v-mn)/(mx-mn||1)*(Hh-4)).toFixed(1)).join('');
   return `<svg class="spark" viewBox="0 0 ${W} ${Hh}" aria-hidden="true"><path d="${p}" fill="none" stroke="${col}" stroke-width="1.8"/></svg>`}
@@ -1098,8 +1121,8 @@ function renderHome(){
   parts=parts.filter(p=>p.v>0);const pt=r2(parts.reduce((a,p)=>a+p.v,0));
   $('dSel').style.display=M==='dg'?'none':'';
   if(wait||!parts.length){$('hDonut').querySelector('svg').innerHTML='';$('hDl').innerHTML='<li class="mute" style="display:block">Attendo i prezzi…</li>'}
-  else{donut($('hDonut'),parts,['totale',E(pt)]);
-    $('hDl').innerHTML=parts.map(p=>`<li><i style="background:${p.c}"></i><span>${esc(p.n)}</span><b>${num(p.v/pt*100,1)}%<small>${E(p.v)}</small></b></li>`).join('')+`<li class="tt"><i></i><span>Totale</span><b>100%<small>${E(pt)}</small></b></li>`}
+  else{
+    $('hDl').innerHTML=parts.map(p=>`<li><i style="background:${p.c}"></i><span>${esc(p.n)}</span><b>${num(p.v/pt*100,1)}%<small>${E(p.v)}</small></b></li>`).join('')+`<li class="tt"><i></i><span>Totale</span><b>100%<small>${E(pt)}</small></b></li>`;donut($('hDonut'),parts,['Totale',E(pt)])}
   // rendimento
   let rows=[];
   if(M==='dg')S.posizioni.forEach(p=>{const c=posCalc(p);if(c.plp!=null)rows.push({t:p.t,p:c.plp})});
@@ -1112,7 +1135,7 @@ function renderHome(){
   if(needDG)allEvents().filter(e=>days(e.d)>=0).forEach(e=>up.push({d:e.d,w:e.w,s:'DeGiro'+(e.s?' · '+e.s:''),c:'var(--re)'}));
   if(M!=='dg')trScadenze(pcM).forEach(x=>up.push(x));
   up.sort((a,b)=>a.d.localeCompare(b.d));
-  $('hUp').innerHTML=up.slice(0,6).map(u=>{const dt=pd(u.d);return `<li><div class="xdd" style="--c:${u.c}"><b>${dt.getDate()}</b><small>${esc(mesi(dt))}</small></div><div>${esc(u.w)}<small>${esc(u.s||'')}</small></div><span class="n">${u.v?E(u.v,0):''}</span></li>`}).join('')||'<li style="display:block" class="mute">Nessuna scadenza.</li>';
+  $('hUp').innerHTML=up.slice(0,innerWidth>=1000?8:6).map(u=>{const dt=pd(u.d);return `<li><div class="xdd" style="--c:${u.c}"><b>${dt.getDate()}</b><small>${esc(mesi(dt))}</small></div><div>${esc(u.w)}<small>${esc(u.s||'')}</small></div><span class="n">${u.v?E(u.v,0):''}</span></li>`}).join('')||'<li style="display:block" class="mute">Nessuna scadenza.</li>';
   // conti
   const dgH=S.storico.filter(x=>+x.tot>0).sort((a,b)=>a.d.localeCompare(b.d)).slice(-60).map(x=>+x.tot),trS=S.tr.storico.filter(x=>+x.tot>0).sort((a,b)=>a.d.localeCompare(b.d));
   const ACC=[{k:'dg',n:'DeGiro',s:'Azioni · aggiornato dal progetto DeGiro Trading e dalle mail DeGiro',v:h.dg,pl:h.dgPL,c:'var(--re)',h:'#panoramica',sp:spark(h.okDG?[...dgH,h.dg]:dgH,'#E85454')},
@@ -1298,9 +1321,9 @@ function renderTR(){
   const A=sb('az')+h.pcMine,O=sb('obbligazioni'),Mt=sb('materie'),B=A+O+Mt;
   const A2=A+pB('az'),O2=O+pB('obbligazioni'),M2=Mt+pB('materie'),B2=A2+O2+M2,hasP=prog.length>0,dP=hasP?prog.map(m=>m.d).sort()[0]:null;
   const cp3=[{n:'Azioni',v:A,v2:A2,c:'#2ABFB0',o:80},{n:'Obbligazioni',v:O,v2:O2,c:'#A78BFA',o:15},{n:'Materie prime',v:Mt,v2:M2,c:'#F5C842',o:5}];
-  donut($('tDonut'),cp3,['base',E(B,0)]);
   const f1=x=>num(x*100,1)+'%';
   $('tDl').innerHTML=cp3.map(p=>`<li><i style="background:${p.c}"></i><span>${p.n}</span><b>${f1(p.v/B)}</b></li>`).join('');
+  donut($('tDonut'),cp3,['Base dei pesi',E(B,0)]);
   $('tWt').innerHTML=`<tr><th></th><th>Oggi</th>${hasP?`<th>Dopo ${esc(pd(dP).toLocaleDateString('it-IT',{day:'2-digit',month:'2-digit'}))}</th>`:''}<th>Obiettivo</th></tr>`+cp3.map(p=>`<tr><td><i style="background:${p.c}"></i>${p.n}</td><td>${f1(p.v/B)}</td>${hasP?`<td>${f1(p.v2/B2)}</td>`:''}<td>${p.o}%</td></tr>`).join('');
   const r1=x=>Math.round(x*1000)/1000,cpo=r1(O/B)+r1(Mt/B),cp2=r1(O2/B2)+r1(M2/B2),inb=x=>x>=.15&&x<=.25;
   $('tBand').innerHTML=`<div class="band ${inb(cpo)?'ok':'ko'}">Contrappesi oggi <b>${f1(cpo)}</b> · ${inb(cpo)?'dentro la fascia 15–25%':cpo<.15?'sotto la fascia 15–25%':'sopra la fascia 15–25%'}.${hasP?` Dopo il programmato del ${esc(it(dP))} <b>${f1(cp2)}</b>${inb(cp2)?' · in fascia':''}.`:''}</div>`;
