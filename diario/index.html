@@ -286,6 +286,19 @@ a.xetf{color:inherit;text-decoration:none;border-radius:10px;transition:backgrou
 .hyp{font-size:12px;color:var(--mute);margin-top:10px}
 .gh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase;margin:14px 0 2px;padding-top:10px;border-top:1px solid var(--line)}
 .gh:first-child{margin-top:0;padding-top:0;border-top:0}
+.eqh{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}.eqh h2{font-size:18px}
+.eqs{border-radius:99px;padding:5px 13px;font-size:14px;font-weight:700;white-space:nowrap}.eqs.ok{background:rgba(34,197,94,.16);color:#5fe08d}.eqs.ko{background:rgba(245,200,66,.16);color:var(--ye)}
+.eqf{margin:8px 0 12px;font-size:15px;line-height:1.45}
+.eqb{display:flex;gap:3px;height:12px}.eqb i{border-radius:4px;min-width:4px}
+.eqt{width:100%;border-collapse:collapse;margin-top:10px}
+.eqt th{font-weight:500;color:var(--mute);font-size:12px;text-align:right;padding:0 0 4px 9px;border:0;white-space:nowrap}
+.eqt td{padding:7px 0 7px 9px;border-top:1px solid var(--line);border-bottom:0;text-align:right;font-family:"Share Tech Mono",monospace;font-size:14.5px;white-space:nowrap;color:var(--mute);vertical-align:top}
+.eqt td b{font-weight:400;font-size:17px;color:var(--ink)}
+.eqt td:first-child,.eqt th:first-child{text-align:left;padding-left:0}.eqt td:first-child{font:14.5px/1.35 "DM Sans",sans-serif;color:var(--ink)}
+.eqt td small{display:block;padding-left:16px;font:12.5px "Share Tech Mono",monospace;color:var(--mute)}
+.eqt td i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px}
+.eqn,.hdn{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--mute)}.eqn b,.hdn b{font-family:"Share Tech Mono",monospace;font-weight:400;color:var(--ink);white-space:nowrap}
+.lc-box,#hArea,#pj{touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .band{margin-top:12px;border-radius:10px;padding:9px 12px;font-size:13px}
 .band.ko{background:rgba(245,200,66,.08);border:1px solid rgba(245,200,66,.35)}.band.ok{background:rgba(42,191,176,.08);border:1px solid rgba(42,191,176,.35)}
 .band b{font-family:"Share Tech Mono",monospace;font-weight:400}
@@ -331,11 +344,13 @@ a.xetf{color:inherit;text-decoration:none;border-radius:10px;transition:backgrou
       <div class="xleg" id="hLegA"></div>
     </div>
   </div>
+  <div class="xc eq" id="hEq" style="margin-bottom:12px"></div>
 
   <div class="xg xg3">
     <div class="xc">
-      <div class="xph"><h2>Come sono investiti</h2><span class="xseg" id="dSel"><button type="button" data-d="tipo" class="on">Per tipo</button><button type="button" data-d="conto">Per conto</button></span></div>
+      <div class="xph"><h2>Dove sono i soldi</h2><span class="xseg" id="dSel"><button type="button" data-d="tipo">Per tipo</button><button type="button" data-d="conto" class="on">Per conto</button></span></div>
       <div class="xdonut"><div class="xch" id="hDonut"><svg aria-hidden="true"></svg></div><ul class="xdl" id="hDl"></ul></div>
+      <p class="hdn" id="hDn"></p>
     </div>
     <div class="xc">
       <div class="xph"><h2>Rendimento</h2><span class="mute">P/L % per strumento</span></div>
@@ -387,14 +402,12 @@ a.xetf{color:inherit;text-decoration:none;border-radius:10px;transition:backgrou
       <div class="xsub" id="tSub"></div>
       <div class="xpills" id="tPL"></div>
       <div style="margin-top:14px"><span class="xseg" id="qSel"><button type="button" data-q="tot" class="on">Tutto</button><button type="button" data-q="mia">Solo la mia parte</button></span></div>
+      <div class="xlab" style="margin-top:16px">Rate mensili</div>
+      <div class="xsub" style="margin-top:4px" id="tRate"></div>
       <div class="qd" id="tQd"></div>
     </div>
     <div>
-      <div class="xlab">Composizione dei titoli</div>
-      <div class="split2" id="tSplit"></div>
-      <div class="xleg" id="tLeg"></div>
-      <div class="xlab" style="margin-top:16px">Rate mensili</div>
-      <div class="xsub" style="margin-top:4px" id="tRate"></div>
+      <div class="eq" id="tEq"></div>
     </div>
   </div>
   <div class="xc" style="margin-bottom:12px">
@@ -412,12 +425,6 @@ a.xetf{color:inherit;text-decoration:none;border-radius:10px;transition:backgrou
       <div class="xbtns"><button class="xbtn p" type="button" data-act="trLump" data-id="pd">+ Lump sum</button><button class="xbtn" type="button" data-act="trRata" data-id="pd">Cambia rata</button></div>
     </div>
     <div style="display:grid;gap:12px;align-content:start">
-      <div class="xc">
-        <div class="xph"><h2>Pesi 80 / 15 / 5</h2><span class="mute">Definitivo + tua metà VWCE</span></div>
-        <div class="xdonut"><div class="xch" id="tDonut"><svg aria-hidden="true"></svg></div><ul class="xdl" id="tDl"></ul></div>
-        <table class="wt" id="tWt"></table>
-        <div id="tBand"></div>
-      </div>
       <div class="xc">
         <div class="xph"><h2>PAC Coppia</h2><span class="mute" id="pcSub"></span></div>
         <div id="pcEtf"></div>
@@ -697,7 +704,7 @@ function liveState(){if(!S.pxAt)return;const min=(Date.now()-S.pxAt)/6e4,trOk=Ob
 setInterval(liveState,30000);
 
 /* ---------- calcoli ---------- */
-function posCalc(p){const now=priceOf(p.t);const val=now==null?null:toEur(now*p.q,p.cur);return {now,val,pl:val==null?null:val-p.costoEur,plp:val==null?null:(val-p.costoEur)/p.costoEur*100}}
+function posCalc(p){const now=priceOf(p.t);const val=now==null?null:r2(toEur(now*p.q,p.cur));return {now,val,pl:val==null?null:r2(val-p.costoEur),plp:val==null?null:(val-p.costoEur)/p.costoEur*100}}
 function totals(){let val=0,pl=0,ok=true;for(const p of S.posizioni){const c=posCalc(p);if(c.val==null){ok=false;continue}val+=c.val;pl+=c.pl}
   const liq=+S.conto.liquidita||0,rv=x=>Math.round(x*100)/100;return {val,pl,ok,tot:rv(rv(liq)+rv(val)),pltot:(+S.conto.plChiuso||0)+pl}}
 /* variazione dell'ultima seduta: prezzo e cambio rispetto alla chiusura precedente */
@@ -740,12 +747,11 @@ function lineChart(box,s,o){
    <path d="${path} L${X(s.length-1).toFixed(1)} ${H-pb} L${X(0).toFixed(1)} ${H-pb} Z" fill="url(#${gid})"/><path d="${path}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round"/>${mk}${xl}
    <circle cx="${X(s.length-1).toFixed(1)}" cy="${Y(last).toFixed(1)}" r="4" fill="${col}"/><g class="cr" style="display:none"><line y1="${pt}" y2="${H-pb}" stroke="rgba(255,255,255,.35)"/><circle r="4.5" fill="#fff"/></g>`;
   const cr=svg.querySelector('.cr'),cl=cr.querySelector('line'),cc=cr.querySelector('circle');
-  box.onpointermove=e=>{const r=box.getBoundingClientRect(),i=Math.max(0,Math.min(s.length-1,Math.round((e.clientX-r.left-pl)/(W-pl-pr)*(s.length-1))));
+  toccaGrafico(box,e=>{const r=box.getBoundingClientRect(),i=Math.max(0,Math.min(s.length-1,Math.round((e.clientX-r.left-pl)/(W-pl-pr)*(s.length-1))));
     cr.style.display='';cl.setAttribute('x1',X(i));cl.setAttribute('x2',X(i));cc.setAttribute('cx',X(i));cc.setAttribute('cy',Y(s[i].y));
     const v=(s[i].y/base-1)*100;tip.style.display='block';tip.style.left=Math.min(Math.max(X(i),70),W-80)+'px';
     tip.innerHTML=o.tip?o.tip(i):`<b>${esc(ft(s[i].y))}</b>${esc(s[i].lab)} · <span class="${v<0?'neg':'pos'}">${PCT(v)}</span>`;
-    const mz=tip.offsetWidth/2+2;tip.style.left=Math.min(Math.max(X(i),mz),W-mz)+'px'};
-  box.onpointerleave=()=>{cr.style.display='none';tip.style.display='none'};
+    const mz=tip.offsetWidth/2+2;tip.style.left=Math.min(Math.max(X(i),mz),W-mz)+'px'},()=>{cr.style.display='none';tip.style.display='none'});
   return (o.lines||[]).filter(l=>!lines.includes(l));
 }
 const dlab=d=>pd(d).toLocaleDateString('it-IT',{day:'2-digit',month:'short',year:'2-digit'});
@@ -759,7 +765,7 @@ function grafico(id,box,pts,mode,per,el){
   const pl=mode==='pl',st=daQuando(AC_P.find(p=>p[0]===per)[1]);let s=pts;
   if(st){const i=pts.findIndex(p=>p.d>=st);s=i<0?pts.slice(-1):pts.slice(Math.max(0,i-1))}
   const om=box.querySelector('.msg');
-  if(s.length<2){box.querySelector('svg').innerHTML='';box.onpointermove=null;el.vari.innerHTML='';if(!om)box.insertAdjacentHTML('beforeend','<p class="msg">Pochi dati per questo periodo.</p>');return false}
+  if(s.length<2){box.querySelector('svg').innerHTML='';toccaGrafico(box,null);el.vari.innerHTML='';if(!om)box.insertAdjacentHTML('beforeend','<p class="msg">Pochi dati per questo periodo.</p>');return false}
   om&&om.remove();
   const tutto=per==='Tutto',b0=tutto?0:s[0].g,L=s[s.length-1],dg=r2(L.g-b0),y=p=>pl?p.g:p.v,ys=s.map(y),rg=Math.max(...ys,...(pl?[b0]:[]))-Math.min(...ys,...(pl?[b0]:[]));
   el.vari.innerHTML=`<b class="${SG(dg)}">${esc(eur(dg))}</b>${L.c?` <span class="${SG(dg)}">(${PCT(dg/L.c*100)})</span>`:''}`;
@@ -801,7 +807,7 @@ function drawAcct(T){
   const per=AC_P.find(p=>p[0]===acPer)[1];let start=null;
   if(per==='ytd')start=new Date().getFullYear()+'-01-01';else if(per)start=ymd(new Date(Date.now()-per*864e5));
   let s=pts;if(start){const i=pts.findIndex(p=>p.d>=start);s=i<0?pts.slice(-1):pts.slice(Math.max(0,i-1))}
-  if(s.length<2){box.querySelector('svg').innerHTML='';box.onpointermove=null;$('acVar').innerHTML='';
+  if(s.length<2){box.querySelector('svg').innerHTML='';toccaGrafico(box,null);$('acVar').innerHTML='';
     if(!box.querySelector('.msg'))box.insertAdjacentHTML('beforeend','<p class="msg">Pochi dati per questo periodo: il diario salva il saldo ogni sera.</p>');$('acNote').textContent='';return}
   const m=box.querySelector('.msg');m&&m.remove();
   const first=s[0],last=s[s.length-1];
@@ -856,7 +862,7 @@ function renderTitolo(){
     posH=`<dl class="tl-kv"><dt>Quantità</dt><dd>${esc(p.q)}</dd><dt>Prezzo medio</dt><dd>${esc(F(p.pmc))}</dd><dt>Prezzo attuale</dt><dd>${now==null?'…':esc(F(now))}</dd>
      <dt>Valore</dt><dd>${c.val==null?'…':'€ '+num(c.val)}</dd><dt>Costo (con commissioni)</dt><dd>€ ${num(p.costoEur)}</dd>
      <dt>P/L</dt><dd class="${c.pl<0?'neg':'pos'}">${c.pl==null?'…':esc(eur(c.pl))+' <small>('+PCT(c.plp)+')</small>'}</dd>
-     <dt>Peso sul conto</dt><dd>${c.val!=null&&T.tot?num(c.val/T.tot*100,1)+'%':'…'}</dd>
+     <dt>Peso sul conto DeGiro</dt><dd>${c.val!=null&&T.tot?num(c.val/T.tot*100,1)+'%':'…'}</dd>
      <dt>Se vendi ora, netto</dt><dd class="${nett<0?'neg':'pos'}">${nett==null?'…':esc(eur(nett))}</dd></dl>
      <p class="tl-src">Netto dopo commissione di vendita${cur==='USD'?' e cambio':''} e 26% sulla plusvalenza.</p>`}
   else posH=`<p class="tl-txt" style="margin:0">Non hai azioni di ${esc(t.id)}.${act.length?` Ordini attivi: ${act.length}.`:''}</p>`;
@@ -1029,6 +1035,10 @@ $('nm').onclick=()=>{cm=new Date(cm.getFullYear(),cm.getMonth()+1,1);drawCal()};
 const r2=x=>Math.round((+x||0)*100)/100;
 const E=(v,d=2)=>(v<0?'−':'')+'€ '+num(Math.abs(v),d);
 const cl=v=>v<0?'neg':'pos';
+// percentuali con un decimale che sommano sempre a 100,0 (il resto va a chi ha l'arrotondamento più grande)
+function quote(v){const t=v.reduce((a,x)=>a+x,0);if(!(t>0))return v.map(()=>0);const e=v.map(x=>x/t*1000),q=e.map(Math.floor);let m=1000-q.reduce((a,x)=>a+x,0);
+  e.map((x,i)=>[x-q[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,m).forEach(([,i])=>q[i]++);return q.map(x=>x/10)}
+const PQ=x=>num(x,1)+'%';
 const PIANO={pd:'Portafoglio Definitivo',pc:'PAC Coppia'};
 const COLTR={CW8:'#2ABFB0',EXCN:'#5B8DEF',WSML:'#7FD8CF',VAGF:'#A78BFA',ICOM:'#F5C842',VWCE:'#FF6B1A'};
 const PAL=['#2ABFB0','#5B8DEF','#7FD8CF','#A78BFA','#F5C842','#FF6B1A','#8BD17C','#E8A0BF'];
@@ -1074,6 +1084,41 @@ function H(){ // tutti i numeri della Home, arrotondati al centesimo prima di so
   return {T,D,rows,okDG,dgLiq,dgVal,dg,dgPL:r2(T.pltot),dgDay:D.ok?D.d:null,pdV,pcV,liq,pcMine,pcMarta,plPd,plPc,costPd,costPc,
     dayPd:pdR.reduce((s,e)=>s+e.day,0),dayPc:pcR.reduce((s,e)=>s+e.day,0),trTot:r2(pdV+pcV+liq),tutto:r2(dg+pdV+pcV+liq),mia:r2(dg+pdV+pcMine+liq)}}
 
+/* ---------- EQUILIBRIO 80/15/5: unico calcolo, usato in Home, Trade Republic e schede ETF ----------
+   Conta: Portafoglio Definitivo + la metà di Vincenzo del PAC Coppia. Non contano DeGiro, liquidità e metà di Marta.
+   Regola del progetto: azioni tra 75% e 85% = non si fa niente; dentro i contrappesi obbligazioni tra 65% e 85%. */
+const EQ_OB=[80,15,5];
+function equilibrio(h){
+  const pdR=h.rows.filter(e=>e.piano!=='pc'),sb=b=>r2(pdR.filter(e=>b==='az'?!isCp(e):e.blocco===b).reduce((a,e)=>a+e.v,0));
+  const v=[r2(sb('az')+h.pcMine),sb('obbligazioni'),sb('materie')],B=r2(v[0]+v[1]+v[2]),q=quote(v),az=B?v[0]/B:0,ob=v[1]+v[2]?v[1]/(v[1]+v[2]):0;
+  const d1=r2(v[1]-B*.15),d2=r2(v[2]-B*.05),d=[r2(-d1-d2),d1,d2];
+  const prog=S.tr.movimenti.filter(m=>m.stato==='programmato'),pv=[0,0,0];
+  prog.forEach(m=>{const e=S.tr.etf.find(x=>x.id===m.t);if(e)pv[e.blocco==='obbligazioni'?1:e.blocco==='materie'?2:0]+=(+m.importo||0)*(m.piano==='pc'?.5:1)});
+  return {v,B,q,d,okAz:az>=.75&&az<=.85,okCp:ob>=.65&&ob<=.85,ok:az>=.75&&az<=.85&&ob>=.65&&ob<=.85,su:az>.85,ob,
+    dopo:prog.length?{d:prog.map(m=>m.d).sort()[0],q:quote(v.map((x,i)=>x+pv[i]))}:null}}
+function equilibrioHtml(h){
+  const q=equilibrio(h);if(!(q.B>0))return '<p class="mute" style="margin:0">Attendo i prezzi…</p>';
+  const N=['Azioni','Obbligazioni','Materie prime'],C=['#2ABFB0','#A78BFA','#F5C842'];
+  const fr=q.ok?`Le azioni pesano <b>${PQ(q.q[0])}</b>. Tra il 75% e l'85% non devi fare niente.`
+    :!q.okAz?`Le azioni pesano <b>${PQ(q.q[0])}</b>, ${q.su?"sopra l'85%":'sotto il 75%'}. Sposta i prossimi versamenti ${q.su?'sui contrappesi':'sulle azioni'}.`
+    :`Dentro i contrappesi le obbligazioni pesano <b>${num(q.ob*100,1)}%</b>, fuori dalla fascia 65–85%. Sposta lì i prossimi versamenti.`;
+  return `<div class="eqh"><h2>Equilibrio 80 / 15 / 5</h2><span class="eqs ${q.ok?'ok':'ko'}">${q.ok?'✓ In equilibrio':'! Da riequilibrare'}</span></div>
+   <p class="eqf">${fr}</p>
+   <div class="eqb" aria-hidden="true">${q.q.map((x,i)=>`<i style="width:${x}%;background:${C[i]}"></i>`).join('')}</div>
+   <table class="eqt"><tr><th></th><th>Oggi</th><th>Obiettivo</th><th>Differenza</th></tr>${N.map((n,i)=>`<tr><td><i style="background:${C[i]}"></i>${n}<small>${E(q.v[i])}</small></td><td><b>${PQ(q.q[i])}</b></td><td>${EQ_OB[i]}%</td><td>${q.d[i]>=0?'+':'−'}€ ${num(Math.abs(q.d[i]))}</td></tr>`).join('')}</table>
+   <p class="eqn">Calcolato su <b>${E(q.B)}</b>: Portafoglio Definitivo + la tua metà del PAC Coppia. Non contano DeGiro, liquidità e metà di Marta.${q.dopo?` Dopo il programmato del ${esc(it(q.dopo.d))}: ${q.dopo.q.map(PQ).join(' / ')}.`:''}</p>`}
+
+/* ---------- riquadro informazioni dei grafici: mouse e dito ----------
+   Dito: esce al tocco, segue lo scorrimento e resta visibile quando si alza; si chiude toccando fuori o scorrendo la pagina. */
+let GR=null;
+function chiudiGr(){if(!GR)return;const b=$(GR.b);GR=null;b&&b._to&&b._to()}
+function toccaGrafico(box,mostra,togli){box._mo=mostra;box._to=togli;
+  if(!box._tg){box._tg=1;const vai=e=>{if(!box._mo||e.isPrimary===false)return;if(GR&&GR.b!==box.id)chiudiGr();GR={b:box.id,x:e.clientX};box._mo(e)};
+    box.addEventListener('pointerdown',vai);box.addEventListener('pointermove',vai);
+    box.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')chiudiGr()});box.addEventListener('pointercancel',chiudiGr)}
+  if(GR&&GR.b===box.id){if(mostra)mostra({clientX:GR.x});else GR=null}} // i prezzi si aggiornano: il riquadro resta aperto
+document.addEventListener('pointerdown',e=>{if(GR&&!e.target.closest('#'+GR.b))chiudiGr()});
+
 /* ---------- grafici ---------- */
 const SVGNS=s=>s;
 function svgOf(box){const s=box.querySelector('svg');const W=Math.max(200,box.clientWidth),Hh=Math.max(100,box.clientHeight);s.setAttribute('viewBox',`0 0 ${W} ${Hh}`);return [s,W,Hh]}
@@ -1091,7 +1136,7 @@ function donut(box,parts,center){
   const mostra=i=>{const p=parts[i],k=Math.min(W,Hh)/220;
     s.querySelectorAll('[data-i]').forEach(e=>{const su=+e.dataset.i===i;e.style.opacity=p&&!su?.28:1;e.setAttribute('stroke-width',su?sp+6:sp)});
     righe().forEach((l,j)=>{if(j<parts.length)l.classList.toggle('su',j===i)});
-    const gr=p?num(p.v/tot*100,1)+'%':center[1],fs=Math.min(p?34*k:27*k,lar/(gr.length*.56)),nome=p?p.n:center[0],fn=Math.min(14*k,lar/(nome.length*.56));
+    const gr=p?PQ(p.q):center[1],fs=Math.min(p?34*k:27*k,lar/(gr.length*.56)),nome=p?p.n:center[0],fn=Math.min(14*k,lar/(nome.length*.56));
     ct.innerHTML=`<text x="${cx}" y="${(cy-(p?24:16)*k).toFixed(1)}" text-anchor="middle" fill="#a5a5ad" font-size="${fn.toFixed(1)}" ${sans}>${esc(nome)}</text><text x="${cx}" y="${(cy+(p?11:15)*k).toFixed(1)}" text-anchor="middle" fill="#fff" font-size="${fs.toFixed(1)}" ${mono}>${esc(gr)}</text>`
       +(p?`<text x="${cx}" y="${(cy+33*k).toFixed(1)}" text-anchor="middle" fill="#a5a5ad" font-size="${(14.5*k).toFixed(1)}" ${mono}>${esc(E(p.v))}</text>`:'')};
   // la fetta scelta resta anche quando i prezzi si aggiornano
@@ -1110,7 +1155,7 @@ function spark(vals,col){if(vals.length<2)return '';const W=90,Hh=28,mn=Math.min
   return `<svg class="spark" viewBox="0 0 ${W} ${Hh}" aria-hidden="true"><path d="${p}" fill="none" stroke="${col}" stroke-width="1.8"/></svg>`}
 
 /* ---------- HOME ---------- */
-let HM='tot',HPER='Tutto',DSEL='tipo',HMODE='pl';try{HMODE=localStorage.getItem('hMode')||'pl'}catch(e){}
+let HM='tot',HPER='Tutto',DSEL='conto',HMODE='pl';try{HMODE=localStorage.getItem('hMode')||'pl'}catch(e){}
 const MODO={tot:'Patrimonio totale',mia:'Patrimonio · la mia parte',dg:'Dettaglio · DeGiro',tr:'Dettaglio · Trade Republic',pc:'Dettaglio · PAC di coppia (VWCE con Marta)'};
 function renderHome(){
   const h=H(),M=HM,pcM=M==='pc';
@@ -1138,20 +1183,22 @@ function renderHome(){
   $('hComp').innerHTML=comp;
   $('hPer').innerHTML=perHtml(HPER,'hp');$('hMode').innerHTML=modoHtml(HMODE,'hm','Valore');
   areaHome(h);
-  // come sono investiti: ogni fetta somma esattamente al numero grande
+  $('hEq').style.display=M==='dg'||pcM?'none':'';$('hEq').innerHTML=equilibrioHtml(h);
+  // dove sono i soldi: ogni fetta somma esattamente al numero grande
   const half=M==='mia',pdR=h.rows.filter(e=>e.piano!=='pc'),sumB=b=>r2(pdR.filter(e=>e.blocco===b).reduce((s,e)=>s+e.v,0));
   const azETF=r2(sumB('azioni')+(M==='tot'||M==='tr'?h.pcV:h.pcMine)),ob=sumB('obbligazioni'),mp=sumB('materie');
   let parts;
-  if(pcM)parts=DSEL==='conto'?[{n:'Vincenzo',v:h.pcMine,c:'#FF6B1A'},{n:'Marta',v:h.pcMarta,c:'#8a3a10'}]:[{n:'ETF azionari (VWCE)',v:h.pcV,c:'#2ABFB0'}];
-  else if(M==='tr')parts=DSEL==='conto'?[{n:'Portafoglio Definitivo',v:h.pdV,c:'#2ABFB0'},{n:'PAC Coppia',v:h.pcV,c:'#FF6B1A'},{n:'Liquidità',v:h.liq,c:'#5b5b62'}]:[{n:'ETF azionari',v:azETF,c:'#2ABFB0'},{n:'Obbligazioni',v:ob,c:'#A78BFA'},{n:'Materie prime',v:mp,c:'#F5C842'},{n:'Liquidità',v:h.liq,c:'#5b5b62'}];
+  if(pcM)parts=[{n:'Vincenzo',v:h.pcMine,c:'#FF6B1A'},{n:'Marta',v:h.pcMarta,c:'#8a3a10'}];
+  else if(M==='tr')parts=[{n:'Portafoglio Definitivo',v:h.pdV,c:'#2ABFB0'},{n:'PAC Coppia',v:h.pcV,c:'#FF6B1A'},{n:'Liquidità',v:h.liq,c:'#5b5b62'}];
   else if(M==='dg')parts=[{n:'Azioni',v:h.dgVal,c:'#E85454'},{n:'Liquidità',v:h.dgLiq,c:'#5b5b62'}];
   else if(DSEL==='conto')parts=[{n:'DeGiro',v:h.dg,c:'#E85454'},{n:'Portafoglio Definitivo',v:h.pdV,c:'#2ABFB0'},{n:'PAC Coppia'+(half?' (tua metà)':''),v:half?h.pcMine:h.pcV,c:'#FF6B1A'},{n:'Liquidità Trade Republic',v:h.liq,c:'#5b5b62'}];
   else parts=[{n:'ETF azionari',v:azETF,c:'#2ABFB0'},{n:'Azioni singole',v:h.dgVal,c:'#E85454'},{n:'Obbligazioni',v:ob,c:'#A78BFA'},{n:'Materie prime',v:mp,c:'#F5C842'},{n:'Liquidità',v:r2(h.dgLiq+h.liq),c:'#5b5b62'}];
   parts=parts.filter(p=>p.v>0);const pt=r2(parts.reduce((a,p)=>a+p.v,0));
-  $('dSel').style.display=M==='dg'?'none':'';
+  $('dSel').style.display=M==='tot'||M==='mia'?'':'none';const pq=quote(parts.map(p=>p.v));parts.forEach((p,i)=>p.q=pq[i]);
+  $('hDn').innerHTML=wait||!parts.length?'':`Percentuali su <b>${E(pt)}</b>: ${({tot:'tutto il patrimonio',mia:'la tua parte del patrimonio',dg:'il conto DeGiro',tr:'il conto Trade Republic',pc:'il PAC di coppia'})[M]}.${(M==='tot'||M==='mia')&&DSEL==='tipo'?' Qui contano anche DeGiro e liquidità: per il bilanciamento guarda Equilibrio 80 / 15 / 5.':''}`;
   if(wait||!parts.length){$('hDonut').querySelector('svg').innerHTML='';$('hDl').innerHTML='<li class="mute" style="display:block">Attendo i prezzi…</li>'}
   else{
-    $('hDl').innerHTML=parts.map(p=>`<li><i style="background:${p.c}"></i><span>${esc(p.n)}</span><b>${num(p.v/pt*100,1)}%<small>${E(p.v)}</small></b></li>`).join('')+`<li class="tt"><i></i><span>Totale</span><b>100%<small>${E(pt)}</small></b></li>`;donut($('hDonut'),parts,['Totale',E(pt)])}
+    $('hDl').innerHTML=parts.map(p=>`<li><i style="background:${p.c}"></i><span>${esc(p.n)}</span><b>${PQ(p.q)}<small>${E(p.v)}</small></b></li>`).join('')+`<li class="tt"><i></i><span>Totale</span><b>100%<small>${E(pt)}</small></b></li>`;donut($('hDonut'),parts,['Totale',E(pt)])}
   // rendimento
   let rows=[];
   if(M==='dg')S.posizioni.forEach(p=>{const c=posCalc(p);if(c.plp!=null)rows.push({t:p.t,p:c.plp})});
@@ -1200,7 +1247,7 @@ function areaHome(h){
   const om=box.querySelector('.msg');om&&om.remove();
   $('hLegA').innerHTML=single?`<span><i style="background:${C1}"></i>${M==='dg'?'DeGiro':M==='tr'?'Trade Republic · titoli + liquidità':'PAC di coppia'}</span>`
     :`<span><i style="background:var(--re)"></i>DeGiro</span><span><i style="background:var(--te)"></i>Trade Republic${M==='mia'?' · tua parte':''}</span>`;
-  if(pts.length<2){box.querySelector('svg').innerHTML='';box.onpointermove=null;
+  if(pts.length<2){box.querySelector('svg').innerHTML='';toccaGrafico(box,null);
     box.insertAdjacentHTML('beforeend',`<div class="msg"><div><b style="color:var(--ink);font-weight:500">${M==='dg'?'Pochi dati per questo periodo.':'Il grafico parte dal '+esc(it(trStart))+', il primo giorno con Trade Republic nel Diario.'}</b>${M==='dg'?'':`<br>Ogni sera alle 22:30 si aggiunge un punto e il grafico si riempie da solo.${M!=='pc'&&M!=='tr'?'<br><button type="button" class="xbtn" data-m="dg" style="margin-top:10px">Vedi lo storico DeGiro dal '+esc(it(dk[0]))+'</button>':''}`}</div></div>`);return}
   const [s,W,Hh]=svgOf(box),pl=46,pr=10,pt=10,pb=22,n=pts.length-1;
   let lo,hi;if(single){lo=Math.min(...pts.map(p=>p.y));hi=Math.max(...pts.map(p=>p.y));const pad=((hi-lo)||hi*.02||1)*.15;lo=Math.max(0,lo-pad);hi+=pad}else{lo=0;hi=Math.max(...pts.map(p=>p.y))*1.08}
@@ -1223,12 +1270,11 @@ function areaHome(h){
     <linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2ABFB0" stop-opacity=".55"/><stop offset="1" stop-color="#2ABFB0" stop-opacity=".12"/></linearGradient></defs>${g}${body}
     <circle cx="${X(n).toFixed(1)}" cy="${Y(pts[n].y).toFixed(1)}" r="4" fill="${single?C1:'#2ABFB0'}"/><line class="cu" y1="${pt}" y2="${Hh-pb}" stroke="rgba(255,255,255,.3)" style="display:none"/><circle class="cd" r="4.5" fill="#fff" style="display:none"/>`;
   const tip=box.querySelector('.xtip'),cu=s.querySelector('.cu'),cd=s.querySelector('.cd');
-  box.onpointermove=e=>{const r=box.getBoundingClientRect();const i=Math.max(0,Math.min(n,Math.round((e.clientX-r.left-pl)/(W-pl-pr)*n))),p=pts[i];
+  toccaGrafico(box,e=>{const r=box.getBoundingClientRect();const i=Math.max(0,Math.min(n,Math.round((e.clientX-r.left-pl)/(W-pl-pr)*n))),p=pts[i];
     cu.setAttribute('x1',X(i));cu.setAttribute('x2',X(i));cu.style.display='';cd.setAttribute('cx',X(i));cd.setAttribute('cy',Y(p.y));cd.style.display='';
     tip.style.display='block';tip.style.left=Math.max(90,Math.min(W-90,X(i)))+'px';const dl=i===n?'oggi':pd(p.d).toLocaleDateString('it-IT',{day:'numeric',month:'short',year:'numeric'});
     tip.innerHTML=single?`<div class="mute">${esc(dl)}</div><div><span style="color:${C1}">●</span> <b>${E(p.y)}</b></div>`
-      :`<div class="mute">${esc(dl)}</div>${p.trv!=null?`<div>Totale <b>${E(r2(p.y))}</b></div><div><span style="color:var(--te)">●</span> Trade Republic <b>${E(p.trv)}</b></div>`:'<div class="mute">Trade Republic: storico dal '+esc(it(trStart))+'</div>'}<div><span style="color:var(--re)">●</span> DeGiro <b>${E(p.dgv)}</b></div>`};
-  box.onpointerleave=()=>{tip.style.display='none';cu.style.display='none';cd.style.display='none'};
+      :`<div class="mute">${esc(dl)}</div>${p.trv!=null?`<div>Totale <b>${E(r2(p.y))}</b></div><div><span style="color:var(--te)">●</span> Trade Republic <b>${E(p.trv)}</b></div>`:'<div class="mute">Trade Republic: storico dal '+esc(it(trStart))+'</div>'}<div><span style="color:var(--re)">●</span> DeGiro <b>${E(p.dgv)}</b></div>`},()=>{tip.style.display='none';cu.style.display='none';cd.style.display='none'});
 }
 $('v-home').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;HM=b.dataset.m;if(HM==='mia')Q='mia';else if(HM!=='dg')Q='tot';renderHome()});
 $('hMode').addEventListener('click',e=>{const b=e.target.closest('[data-hm]');if(!b)return;HMODE=b.dataset.hm;try{localStorage.setItem('hMode',HMODE)}catch(err){}renderHome()});
@@ -1269,7 +1315,7 @@ function drawMamma(M,rows){
   const box=$('mBox'),pl=mmMode==='pl',e=rows[0],oggi=ymd(new Date());
   $('mMode').innerHTML=`<button type="button" data-mm="pl" class="${pl?'on':''}">Guadagno</button><button type="button" data-mm="val" class="${pl?'':'on'}">Valore</button>`;
   $('mTabs').innerHTML=MM_P.map(([k])=>`<button type="button" role="tab" aria-selected="${k===mmPer}" data-mp="${k}" class="${k===mmPer?'on':''}">${k}</button>`).join('');
-  const vuoto=t=>{box.querySelector('svg').innerHTML='';box.onpointermove=null;box.querySelector('.lc-tip').style.display='none';$('mVar').innerHTML='';$('mNote').textContent='';const m=box.querySelector('.msg');m?m.textContent=t:box.insertAdjacentHTML('beforeend',`<p class="msg">${esc(t)}</p>`)};
+  const vuoto=t=>{box.querySelector('svg').innerHTML='';toccaGrafico(box,null);box.querySelector('.lc-tip').style.display='none';$('mVar').innerHTML='';$('mNote').textContent='';const m=box.querySelector('.msg');m?m.textContent=t:box.insertAdjacentHTML('beforeend',`<p class="msg">${esc(t)}</p>`)};
   if(!e||e.v==null)return vuoto('Mancano le quote e il prezzo medio.');
   const mov=M.movimenti.filter(m=>m.t===e.id&&m.stato==='eseguito'&&m.d&&m.tipo!=='cambio').sort((a,b)=>a.d.localeCompare(b.d)),seg=m=>m.tipo==='vendita'?-1:1;
   // si parte dalla posizione di oggi e si tolgono gli acquisti fatti dopo: così l'ultimo punto coincide sempre con il totale
@@ -1321,9 +1367,7 @@ function renderTR(){
   const c=contoTR();
   if(c.quadData){const sc=+c.scarto||0;$('tQd').className='qd'+(Math.abs(sc)>1?' ko':'');$('tQd').innerHTML=`<i></i><span>Quadratura con l'app al ${esc(it(c.quadData))}: titoli ${E(+c.quadTR||0)} · scarto ${E(sc)}</span>`}else $('tQd').innerHTML='';
   drawTR(h);
-  // composizione
-  $('tSplit').innerHTML=rows.filter(e=>e.v>0).map(e=>`<i style="width:${(e.v*f(e)/tit*100).toFixed(2)}%;background:${e.col}" title="${esc(e.id)}"></i>`).join('');
-  $('tLeg').innerHTML=rows.filter(e=>e.v>0).map(e=>`<span><i style="background:${e.col}"></i>${esc(e.id)} <b class="mono" style="color:var(--ink)">${num(e.v*f(e)/tit*100,1)}%</b></span>`).join('');
+  $('tEq').innerHTML=equilibrioHtml(h);
   // rate
   const o=ymd(today),rg=regime();
   const rl=piano=>{const now=rataAt(o,piano),fut=rataAt(rg,piano),k=piano==='pc'&&mia?.5:1;
@@ -1331,35 +1375,23 @@ function renderTR(){
     return `<span>${piano==='pd'?'Definitivo':'Coppia'} <b>${E(now*k,0)}</b>${fut!==now&&nx?` → <b>${E(fut*k,0)}</b> dal ${esc(pd(nx).toLocaleDateString('it-IT',{day:'numeric',month:'short',year:'numeric'}))}`:''}${piano==='pc'&&mia?' (tua metà)':''} · giorno ${giornoPiano(piano)}</span>`};
   $('tRate').innerHTML=rl('pd')+rl('pc');
   // striscia prezzi
-  $('tTape').innerHTML=rows.map(e=>{const q=S.pxTr[e.id];return `<a class="q" href="#etf/${encodeURIComponent(e.id)}"><div class="s1"><span>${esc(e.id)}</span><span class="${e.ch<0?'neg':'pos'}">${q&&q.src!=='riferimento'?(e.ch>0?'+':'')+num(e.ch)+'%':'—'}</span></div><div class="p">${e.p==null?'…':'€ '+num(e.p,e.p<50?3:2)}${e.src!=='tradegate'?'<span class="src">'+(e.src==='ultimo'?'ultimo':'rif.')+'</span>':''}</div></a>`}).join('')+
-    `<div class="q"><div class="s1"><span>Fonte</span><span></span></div><div class="p" style="font-size:14px;font-family:'DM Sans'">Tradegate ${S.pxTrAt?S.pxTrAt.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}):''}</div></div>`;
+  $('tTape').innerHTML=rows.map(e=>{const q=S.pxTr[e.id];return `<a class="q" href="#etf/${encodeURIComponent(e.id)}"><div class="s1"><span>${esc(e.id)}</span><span class="${e.ch<0?'neg':'pos'}">${q&&q.src!=='riferimento'?(e.ch>0?'+':'')+num(e.ch)+'%':'—'}</span></div><div class="p">${e.p==null?'…':'€ '+num(e.p,e.p<50?3:2)}${e.src!=='tradegate'?'<span class="src">'+(e.src==='ultimo'?'ultimo':'rif.')+'</span>':''}</div></a>`}).join(''); // la fonte dei prezzi (Tradegate) resta nella scheda di ogni ETF
   // Portafoglio Definitivo
   const pdR=rows.filter(e=>e.piano!=='pc'),gT=g=>pdR.filter(e=>g==='az'?!isCp(e):isCp(e)).reduce((s,e)=>s+e.v,0);
   $('pdSub').textContent=`rata ${E(rataAt(o,'pd'),0)}${rataAt(rg,'pd')!==rataAt(o,'pd')?' → '+E(rataAt(rg,'pd'),0):''} · giorno ${giornoPiano('pd')}`;
-  const riga=e=>{const G=isCp(e)?'cp':'az',w=gT(G)?e.v/gT(G):0,dv=(w-(+e.peso||0))*100,ok=Math.abs(dv)<2.5,rn=rataAt(o,'pd',e.id),rf=rataAt(rg,'pd',e.id);
+  const pg={};[false,true].forEach(c=>{const g=pdR.filter(e=>isCp(e)===c),k=quote(g.map(e=>e.v));g.forEach((e,i)=>pg[e.id]=k[i])});
+  const riga=e=>{const w=pg[e.id]/100,dv=(w-(+e.peso||0))*100,ok=Math.abs(dv)<2.5,rn=rataAt(o,'pd',e.id),rf=rataAt(rg,'pd',e.id);
     const nx=S.tr.piani.filter(p=>p.t===e.id&&p.dal>o).map(p=>p.dal).sort()[0];
     return `<a class="xetf" href="#etf/${encodeURIComponent(e.id)}"><div class="nm"><b style="color:${e.col}">${esc(e.id)} ›</b><small>${esc(e.nome)}</small></div><div class="vv">${E(e.v)}<small class="${cl(e.pl)}">${esc(eur(e.pl))} · ${PCT(e.plp)}</small></div>
      <div class="wb"><i style="width:${Math.min(100,w*100).toFixed(1)}%;background:${e.col}"></i><u style="left:calc(${((+e.peso||0)*100).toFixed(1)}% - 1px)"></u></div>
-     <div class="wl"><span>${num(w*100,1)}% del gruppo · obiettivo ${num((+e.peso||0)*100,0)}% <span class="${ok?'ok':'ko'}">${ok?'in linea':PCT(dv).replace('%',' pt')}</span></span><span>${rn?'rata '+E(rn,0):rf&&nx?'rata '+E(rf,0)+' dal '+esc(pd(nx).toLocaleDateString('it-IT',{day:'numeric',month:'short'})):'nessuna rata'} · ${num(+e.q,4)} quote</span></div></a>`};
-  const pesi=a=>a.map(e=>num((+e.peso||0)*100,0)).join(' / ');
+     <div class="wl"><span>${PQ(pg[e.id])} ${isCp(e)?'dei contrappesi':'di queste azioni'} · obiettivo ${num((+e.peso||0)*100,0)}% <span class="${ok?'ok':'ko'}">${ok?'in linea':PCT(dv).replace('%',' pt')}</span></span><span>${rn?'rata '+E(rn,0):rf&&nx?'rata '+E(rf,0)+' dal '+esc(pd(nx).toLocaleDateString('it-IT',{day:'numeric',month:'short'})):'nessuna rata'} · ${num(+e.q,4)} quote</span></div></a>`};
   const az=pdR.filter(e=>!isCp(e)),cp=pdR.filter(isCp);
-  $('pdEtf').innerHTML=`<div class="gh"><span>Azioni</span><span>${E(gT('az'),0)} · ${pesi(az)}</span></div>`+az.map(riga).join('')+(cp.length?`<div class="gh"><span>Contrappesi</span><span>${E(gT('cp'),0)} · ${pesi(cp)}</span></div>`+cp.map(riga).join(''):'');
-  // pesi 80/15/5: Definitivo + metà VWCE (regola del progetto)
-  const prog=S.tr.movimenti.filter(m=>m.stato==='programmato'),pB=b=>prog.filter(m=>{const e=S.tr.etf.find(x=>x.id===m.t);return e&&(b==='az'?!isCp(e):e.blocco===b)}).reduce((a,m)=>a+(+m.importo||0)*(m.piano==='pc'?.5:1),0);
-  const sb=b=>pdR.filter(e=>b==='az'?!isCp(e):e.blocco===b).reduce((s,e)=>s+e.v,0);
-  const A=sb('az')+h.pcMine,O=sb('obbligazioni'),Mt=sb('materie'),B=A+O+Mt;
-  const A2=A+pB('az'),O2=O+pB('obbligazioni'),M2=Mt+pB('materie'),B2=A2+O2+M2,hasP=prog.length>0,dP=hasP?prog.map(m=>m.d).sort()[0]:null;
-  const cp3=[{n:'Azioni',v:A,v2:A2,c:'#2ABFB0',o:80},{n:'Obbligazioni',v:O,v2:O2,c:'#A78BFA',o:15},{n:'Materie prime',v:Mt,v2:M2,c:'#F5C842',o:5}];
-  const f1=x=>num(x*100,1)+'%';
-  $('tDl').innerHTML=cp3.map(p=>`<li><i style="background:${p.c}"></i><span>${p.n}</span><b>${f1(p.v/B)}</b></li>`).join('');
-  donut($('tDonut'),cp3,['Base dei pesi',E(B,0)]);
-  $('tWt').innerHTML=`<tr><th></th><th>Oggi</th>${hasP?`<th>Dopo ${esc(pd(dP).toLocaleDateString('it-IT',{day:'2-digit',month:'2-digit'}))}</th>`:''}<th>Obiettivo</th></tr>`+cp3.map(p=>`<tr><td><i style="background:${p.c}"></i>${p.n}</td><td>${f1(p.v/B)}</td>${hasP?`<td>${f1(p.v2/B2)}</td>`:''}<td>${p.o}%</td></tr>`).join('');
-  const r1=x=>Math.round(x*1000)/1000,cpo=r1(O/B)+r1(Mt/B),cp2=r1(O2/B2)+r1(M2/B2),inb=x=>x>=.15&&x<=.25;
-  $('tBand').innerHTML=`<div class="band ${inb(cpo)?'ok':'ko'}">Contrappesi oggi <b>${f1(cpo)}</b> · ${inb(cpo)?'dentro la fascia 15–25%':cpo<.15?'sotto la fascia 15–25%':'sopra la fascia 15–25%'}.${hasP?` Dopo il programmato del ${esc(it(dP))} <b>${f1(cp2)}</b>${inb(cp2)?' · in fascia':''}.`:''}</div>`;
+  $('pdEtf').innerHTML=`<div class="gh"><span>Azioni del Definitivo</span><span>${E(gT('az'))}</span></div>`+az.map(riga).join('')+(cp.length?`<div class="gh"><span>Contrappesi</span><span>${E(gT('cp'))}</span></div>`+cp.map(riga).join(''):'');
+  const prog=S.tr.movimenti.filter(m=>m.stato==='programmato');
   // PAC Coppia
   const v=rows.find(e=>e.piano==='pc');
   $('pcSub').textContent=`con Marta 50/50 · rata ${E(rataAt(o,'pc'),0)} · giorno ${giornoPiano('pc')}`;
-  $('pcEtf').innerHTML=v?`<a class="xetf" href="#etf/${encodeURIComponent(v.id)}"><div class="nm"><b style="color:${v.col}">${esc(v.id)} ›</b><small>${esc(v.nome)}</small></div><div class="vv">${E(v.v*f(v))}<small class="${cl(v.pl)}">${esc(eur(r2(v.pl*f(v))))} · ${PCT(v.plp)}</small></div><div class="wl"><span>${num(+v.q,4)} quote · prezzo medio € ${num(+v.pmc,2)}</span><span>${mia?'tua metà':'intero'}</span></div></a>`:'<p class="mute">Nessun ETF nel PAC Coppia.</p>';
+  $('pcEtf').innerHTML=v?`<a class="xetf" href="#etf/${encodeURIComponent(v.id)}"><div class="nm"><b style="color:${v.col}">${esc(v.id)} ›</b><small>${esc(v.nome)}</small></div><div class="vv">${E(mia?h.pcMine:v.v)}<small class="${cl(v.pl)}">${esc(eur(r2(v.pl*f(v))))} · ${PCT(v.plp)}</small></div><div class="wl"><span>${num(+v.q,4)} quote · prezzo medio € ${num(+v.pmc,2)}</span><span>${mia?'tua metà':'intero'}</span></div></a>`:'<p class="mute">Nessun ETF nel PAC Coppia.</p>';
   $('pcLeg').innerHTML=`<span><i style="background:var(--or)"></i>Vincenzo <b class="mono" style="color:var(--ink)">${E(h.pcMine)}</b></span><span><i style="background:rgba(255,107,26,.35)"></i>Marta <b class="mono" style="color:var(--ink)">${E(h.pcMarta)}</b></span>`;
   // programmati
   const byD={};prog.forEach(m=>{(byD[m.d]=byD[m.d]||[]).push(m)});
@@ -1403,10 +1435,9 @@ function projection(h){
    Sx.map(s=>`<circle cx="${X(N)}" cy="${Y(s.pts[N].v).toFixed(1)}" r="3.5" fill="${s.c}"/>`).join('')+
    `<line class="cu" y1="${pt}" y2="${Hh-pb}" stroke="rgba(255,255,255,.3)" style="display:none"/>`;
   const tip=box.querySelector('.xtip'),cu=svg.querySelector('.cu');
-  box.onpointermove=e=>{const r=box.getBoundingClientRect();let m=Math.round((e.clientX-r.left-pl)/(W-pl-pr)*N);m=Math.max(0,Math.min(N,m));
+  toccaGrafico(box,e=>{const r=box.getBoundingClientRect();let m=Math.round((e.clientX-r.left-pl)/(W-pl-pr)*N);m=Math.max(0,Math.min(N,m));
     cu.setAttribute('x1',X(m));cu.setAttribute('x2',X(m));cu.style.display='';tip.style.display='block';tip.style.left=Math.max(90,Math.min(W-90,X(m)))+'px';
-    const dt=new Date(y0,m0+m,1);tip.innerHTML=`<div class="mute">${esc(dt.toLocaleDateString('it-IT',{month:'long',year:'numeric'}))}</div>`+Sx.slice().reverse().map(s=>`<div><span style="color:${s.c}">●</span> ${s.k} <b>${E(s.pts[m].v,0)}</b></div>`).join('')+`<div class="mute">Versato <b>${E(Sx[0].pts[m].ve,0)}</b></div>`};
-  box.onpointerleave=()=>{tip.style.display='none';cu.style.display='none'};
+    const dt=new Date(y0,m0+m,1);tip.innerHTML=`<div class="mute">${esc(dt.toLocaleDateString('it-IT',{month:'long',year:'numeric'}))}</div>`+Sx.slice().reverse().map(s=>`<div><span style="color:${s.c}">●</span> ${s.k} <b>${E(s.pts[m].v,0)}</b></div>`).join('')+`<div class="mute">Versato <b>${E(Sx[0].pts[m].ve,0)}</b></div>`},()=>{tip.style.display='none';cu.style.display='none'});
   const p1=x=>num(x*100,1).replace(',0','');
   $('sc').innerHTML=Sx.map(s=>{const fi=s.pts[N],gg=fi.v-fi.ve;return `<div class="xscc" style="--c:${s.c}"><h4><span>${s.k}</span><span>azioni ${p1(s.a)}% · contrappesi ${p1(s.b)}%</span></h4><div class="fin">${E(fi.v,0)}</div>
     <dl><dt>Versato</dt><dd>${E(fi.ve,0)}</dd><dt>Guadagno</dt><dd class="${cl(gg)}">${esc(eur(Math.round(gg))).replace(',00','')}</dd><dt>Moltiplicatore</dt><dd>× ${num(fi.v/fi.ve,2)}</dd></dl></div>`}).join('');
@@ -1445,8 +1476,9 @@ function renderEtf(){
   let posH=`<dl class="tl-kv"><dt>Quote</dt><dd>${num(+e.q,6)}</dd><dt>Prezzo medio</dt><dd>${F(+e.pmc)}</dd><dt>Prezzo attuale</dt><dd>${now==null?'…':F(now)}</dd>
     <dt>Valore</dt><dd>${E(e.v)}</dd><dt>Versato (con commissioni)</dt><dd>${E(e.cost)}</dd><dt>P/L</dt><dd class="${cl(e.pl)}">${esc(eur(e.pl))} <small>(${PCT(e.plp)})</small></dd>`;
   if(pc)posH+=`<dt>Tua metà</dt><dd>${E(h.pcMine)}</dd><dt>Metà di Marta</dt><dd>${E(h.pcMarta)}</dd>`;
-  else posH+=`<dt>Peso nel gruppo ${isCp(e)?'contrappesi':'azioni'}</dt><dd>${num(w*100,1)}% <small class="mute">obiettivo ${num((+e.peso||0)*100,0)}%</small></dd>`;
-  posH+=`<dt>Peso su Trade Republic</dt><dd>${num(e.v/h.trTot*100,1)}%</dd>`+(h.okDG?`<dt>Peso sul patrimonio</dt><dd>${num((pc?h.pcMine:e.v)/h.mia*100,1)}% <small class="mute">tua parte</small></dd>`:'')+`</dl>
+  else posH+=`<dt>Peso ${isCp(e)?'nei contrappesi':'nelle azioni del Definitivo'}</dt><dd>${num(w*100,1)}% <small class="mute">obiettivo ${num((+e.peso||0)*100,0)}%</small></dd>`;
+  const eq=equilibrio(h),ie=e.blocco==='obbligazioni'?1:e.blocco==='materie'?2:0;
+  posH+=(ie?`<dt>Peso nell'80 / 15 / 5</dt><dd>${PQ(eq.q[ie])} <small class="mute">obiettivo ${EQ_OB[ie]}%</small></dd>`:`<dt>Peso nell'80 / 15 / 5</dt><dd>${num((pc?h.pcMine:e.v)/eq.B*100,1)}% <small class="mute">su ${PQ(eq.q[0])} di azioni</small></dd>`)+`</dl>
     <p class="tl-src">Le tasse sulla plusvalenza le calcola Trade Republic quando vendi.</p>`;
   // piano di accumulo
   const pianiE=S.tr.piani.filter(p=>p.t===e.id).sort((a,b)=>String(a.dal).localeCompare(b.dal)),act=pianiAt(o,e.piano,e.id)[0],fut=pianiE.find(p=>p.dal>o);
@@ -1474,11 +1506,11 @@ function renderEtf(){
     <dt>Range del giorno (Xetra)</dt><dd>${meta.lo&&meta.hi?num(meta.lo,meta.lo<50?3:2)+' – '+num(meta.hi,meta.hi<50?3:2):'—'}</dd><dt>Media 50 giorni</dt><dd>${rel(m50)}</dd><dt>Media 200 giorni</dt><dd>${rel(m200)}</dd>`;
   const r52=h52&&l52&&now!=null&&h52>l52?`<div class="tl-rng"><div class="l"><span>min 52 sett. ${num(l52,l52<50?3:2)}</span><span>max ${num(h52,h52<50?3:2)}</span></div><div class="t"><i style="left:${Math.min(100,Math.max(0,(now-l52)/(h52-l52)*100)).toFixed(1)}%"></i></div></div>`:'';
   const perf=['1S','1M','3M','YTD','1A','5A'].map(k=>{const r=D?serieX(ET.data,k,now):null,v=r?(r.s[r.s.length-1].y/r.base-1)*100:null;return `<div><small>${k}</small><b class="${v==null?'':v<0?'neg':'pos'}">${v==null?'—':PCT(v)}</b></div>`}).join('');
-  const ruolo=pc?inf.ruolo:`${inf.ruolo} Obiettivo: ${num((+e.peso||0)*100,0)}% del blocco ${isCp(e)?'contrappesi':'azioni'}, cioè circa ${num((+e.peso||0)*(isCp(e)?20:80),0)}% del totale.`;
+  const ruolo=pc?inf.ruolo:`${inf.ruolo} Obiettivo: ${num((+e.peso||0)*100,0)}% ${isCp(e)?`dei contrappesi, cioè il ${num((+e.peso||0)*20,0)}% nell'80 / 15 / 5.`:'delle azioni del Definitivo.'}`;
   box.innerHTML=`<a class="back" href="#tr">← Trade Republic</a>
    <section class="tl-head"><div class="tl-id"><div class="tl-av" style="background:${e.col}22;border-color:${e.col}66;color:${e.col}"><span>${esc(e.id)}</span></div>
      <div><h1>${esc(e.nome)}</h1><small>${esc(e.id)} · ${esc(inf.em)} · Xetra ${esc(inf.tk)} · EUR · accumulazione</small>
-     <span class="tl-chip in">● ${pc?'PAC Coppia · 50/50 con Marta':'Portafoglio Definitivo · '+(isCp(e)?'contrappesi':'azioni')+' · obiettivo '+num((+e.peso||0)*100,0)+'% del gruppo'}</span></div></div>
+     <span class="tl-chip in">● ${pc?'PAC Coppia · 50/50 con Marta':'Portafoglio Definitivo · obiettivo '+num((+e.peso||0)*100,0)+'% '+(isCp(e)?'dei contrappesi':'delle azioni del Definitivo')}</span></div></div>
      <div class="tl-px"><div class="now">${now==null?'…':esc(F(now))}</div><div class="ch">${chp==null?'':`<span class="${chp<0?'neg':'pos'}">${chE<0?'−':'+'}${num(Math.abs(chE),now<50?3:2)} (${PCT(chp)})</span>`}</div>
      <small>Tradegate${S.pxTrAt?' · aggiornato alle '+S.pxTrAt.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}):''} · tempo reale${e.src!=='tradegate'?' · <span class="warn">prezzo '+(e.src==='ultimo'?'ultimo noto':'di riferimento')+'</span>':''}</small></div></section>
    <div class="tl-grid"><div class="tl-col">
