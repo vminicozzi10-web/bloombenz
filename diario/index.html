@@ -329,7 +329,7 @@ a.xetf{color:inherit;text-decoration:none;border-radius:10px;transition:backgrou
     <div class="left">
       <div class="selw" id="hSel">
         <div class="selg"><span class="sell">Patrimonio</span><span class="xseg"><button type="button" data-m="tot">Tutto</button><button type="button" data-m="mia">La mia parte</button></span></div>
-        <div class="selg"><span class="sell">Dettaglio</span><span class="xseg"><button type="button" data-m="dg">DeGiro</button><button type="button" data-m="tr">Trade Republic</button><button type="button" data-m="pc">PAC di coppia</button></span></div>
+        <div class="selg"><span class="sell">Dettaglio</span><span class="xseg"><button type="button" data-m="dg">DeGiro</button><button type="button" data-m="tr">Trade Republic</button></span></div>
       </div>
       <div class="xlab" id="hLab" style="margin-top:18px"></div>
       <div class="xbig" id="hTot"></div>
@@ -394,61 +394,74 @@ a.xetf{color:inherit;text-decoration:none;border-radius:10px;transition:backgrou
   </div>
   <div class="xc"><div class="xph"><h2>Movimenti</h2></div><ul class="xmv" id="mMv"></ul></div>
 </section>
+<style>
+/* Trade Republic: un solo portafoglio, il PAC di coppia */
+#v-tr .xc{margin-bottom:12px;padding:18px}#v-tr .n{font-family:"Share Tech Mono",ui-monospace,monospace;font-weight:400;white-space:nowrap}
+#v-tr small{font-size:13.5px;color:var(--mute)}
+#v-tr .lc-box,.pj{touch-action:pan-y}
+.t2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:12px}#v-tr .t2 .xc{margin:0}
+.tkv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 16px;margin-top:16px;font-size:15px}.tkv .n{text-align:right;font-size:16.5px}
+.thalf{display:flex;gap:3px;height:12px;margin:18px 0 8px}.thalf i{border-radius:4px;min-width:0}
+.thl{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14.5px}.thl i,.tlq i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px}
+.ttd{list-style:none;margin:0;padding:0}.ttd>li,.tmv summary{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;font-size:15px}
+.ttd>li{border-top:1px solid var(--line)}.ttd>li:first-child{border:0;padding-top:0}
+.ttd small,.tmv small{display:block;line-height:1.4}.ttd .n,.tmv .n{font-size:16.5px;text-align:right}
+.tdd{background:var(--card2);border-radius:10px;text-align:center;padding:5px 0;line-height:1.1;font-family:"Share Tech Mono",monospace}.tdd span{display:block;font-size:19px}#v-tr .tdd small{font-size:12.5px;line-height:1.1}
+.tba{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:8px}.tba .xbtn{min-height:40px}
+.tbar{position:relative;display:block;height:10px;border-radius:5px;background:var(--card2)}.tbar i{position:absolute;inset:0 auto 0 0;border-radius:5px;max-width:100%}.tbar u{position:absolute;top:-4px;bottom:-4px;width:2px;background:#fff}
+.teq{display:grid;gap:14px;margin-top:14px;font-size:15px}.teq>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.teq .tbar{grid-column:1/-1}
+.te{display:grid;grid-template-columns:12px minmax(0,1.6fr) minmax(0,1fr) 190px 12px;gap:6px 14px;align-items:center;padding:13px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}.te:first-child{border:0}.te:hover{background:rgba(255,255,255,.03)}
+.te>i{width:12px;height:42px;border-radius:4px}.te b{font-weight:500;font-size:15.5px}.te small{display:block;line-height:1.4}.te .tbar{height:7px;margin-top:7px}.te .pw small{display:inline}.te .val{text-align:right;font-size:17px}#v-tr .te .val small{font-size:14px}#v-tr .te .val .pos{color:var(--te)}#v-tr .te .val .neg{color:var(--re)}
+.te::after{content:"";width:9px;height:9px;border:solid var(--mute);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.tlb{display:flex;gap:3px;height:16px;margin-bottom:12px}.tlb i{border-radius:4px;min-width:4px}
+.tlq{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;font-size:14.5px;line-height:1.35}.tlq .n{display:block;font-size:19px}
+.tmv details{border-top:1px solid var(--line)}.tmv details:first-child{border:0}.tmv summary{list-style:none;cursor:pointer}.tmv summary::-webkit-details-marker{display:none}
+.tmd{margin:0 0 12px 66px;display:grid;gap:8px;font-size:14px}.tmd>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
+.tar{border-top:1px solid var(--line);margin-top:8px}.tar summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:8px;color:var(--mute);font-size:15px}
+#v-tr .xscc dl{font-size:14px}#v-tr .xscc dd{font-size:15px}#v-tr .hyp{font-size:13.5px;line-height:1.5}
+@media(max-width:820px){.t2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){#v-tr .xc{padding:16px}.te{grid-template-columns:12px minmax(0,1fr) auto 10px;gap:6px 11px}.te .pw{grid-column:2/-1;grid-row:2}.tlq{grid-template-columns:repeat(2,minmax(0,1fr))}.tmd{margin-left:0}.te .ora{display:none}}
+</style>
 <section class="view" id="v-tr">
   <div class="xc xhero tr">
     <div class="left">
-      <div class="xlab" id="tLab">Trade Republic</div>
+      <div class="xlab">PAC di coppia · totale sul conto</div>
       <div class="xbig" id="tTot"></div>
-      <div class="xsub" id="tSub"></div>
       <div class="xpills" id="tPL"></div>
-      <div style="margin-top:14px"><span class="xseg" id="qSel"><button type="button" data-q="tot" class="on">Tutto</button><button type="button" data-q="mia">Solo la mia parte</button></span></div>
-      <div class="xlab" style="margin-top:16px">Rate mensili</div>
-      <div class="xsub" style="margin-top:4px" id="tRate"></div>
+      <div class="tkv" id="tKv"></div>
+      <div class="thalf" id="tHalf" aria-hidden="true"></div>
+      <div class="thl" id="tHl"></div>
       <div class="qd" id="tQd"></div>
     </div>
     <div>
-      <div class="eq" id="tEq"></div>
+      <div class="lc-head"><span class="lc-mode" id="tMode" role="group" aria-label="Cosa mostrare"></span><span id="tVar"></span></div>
+      <div class="lc-tabs" id="tPer" role="tablist" aria-label="Periodo"></div>
+      <div class="lc-box" id="tBox" style="height:250px"><svg aria-hidden="true"></svg><div class="lc-tip"></div></div>
+      <div class="lc-note" id="tNote"></div>
     </div>
   </div>
-  <div class="xc" style="margin-bottom:12px">
-    <div class="lc-head"><span class="lc-mode" id="tMode" role="group" aria-label="Cosa mostrare"></span><span id="tVar"></span></div>
-    <div class="lc-tabs" id="tPer" role="tablist" aria-label="Periodo"></div>
-    <div class="lc-box" id="tBox" style="height:250px"><svg aria-hidden="true"></svg><div class="lc-tip"></div></div>
-    <div class="lc-note" id="tNote"></div>
+  <div class="t2">
+    <div class="xc"><div class="xph"><h2>Da fare</h2></div><ul class="ttd" id="tDo"></ul></div>
+    <div class="xc" id="tEq"></div>
   </div>
-  <div class="tape" id="tTape"></div>
-
-  <div class="xg xg64">
-    <div class="xc">
-      <div class="xph"><h2>Portafoglio Definitivo</h2><span class="mute" id="pdSub"></span></div>
-      <div id="pdEtf"></div>
-      <div class="xbtns"><button class="xbtn p" type="button" data-act="trLump" data-id="pd">+ Lump sum</button><button class="xbtn" type="button" data-act="trRata" data-id="pd">Cambia rata</button></div>
-    </div>
-    <div style="display:grid;gap:12px;align-content:start">
-      <div class="xc">
-        <div class="xph"><h2>PAC Coppia</h2><span class="mute" id="pcSub"></span></div>
-        <div id="pcEtf"></div>
-        <div class="split2"><i style="width:50%;background:var(--or)"></i><i style="width:50%;background:rgba(255,107,26,.35)"></i></div>
-        <div class="xleg" id="pcLeg"></div>
-        <div class="xbtns"><button class="xbtn p" type="button" data-act="trLump" data-id="pc">+ Lump sum</button><button class="xbtn" type="button" data-act="trRata" data-id="pc">Cambia rata</button></div>
-      </div>
-    </div>
+  <div class="xc">
+    <div class="xph"><h2>I nostri ETF</h2><span class="mute" id="tRate" style="font-size:14.5px"></span></div>
+    <div id="pdEtf"></div>
+    <div class="xbtns"><button class="xbtn p" type="button" data-act="trLump" data-id="pd">+ Acquisto</button><button class="xbtn" type="button" data-act="trRata" data-id="pd">Cambia rata</button></div>
   </div>
-
-  <div id="tProg"></div>
-
-  <div class="xc" style="margin-bottom:12px">
-    <div class="xph"><h2>Proiezione</h2><span class="xseg" id="anni"><button type="button" data-y="10" class="on">10 anni</button><button type="button" data-y="15">15 anni</button></span></div>
+  <div class="xc"><div class="xph"><h2>A cosa serve la liquidità</h2><span class="n" id="tLiq" style="font-size:17px"></span></div><div class="tlb" id="tLb" aria-hidden="true"></div><ul class="tlq" id="tLq"></ul></div>
+  <div class="xc">
+    <div class="xph"><h2>Andamento futuro: le tre ipotesi</h2><span class="xseg" id="anni"><button type="button" data-y="10">10 anni</button><button type="button" data-y="15" class="on">15 anni</button></span></div>
     <div class="xch pj" id="pj"><svg aria-hidden="true"></svg><div class="xtip"></div></div>
     <div class="xleg"><span><i style="background:var(--re)"></i>Pessimistico</span><span><i style="background:var(--te)"></i>Base</span><span><i style="background:var(--ye)"></i>Ottimistico</span><span><i style="background:#777"></i>Versato</span></div>
     <div class="xsc" id="sc"></div>
     <div class="hyp" id="hyp"></div>
   </div>
-
   <div class="xc">
-    <div class="xph"><h2>Movimenti</h2><span class="mute">scritti da: Auto (rate), progetto, Vincenzo</span></div>
-    <ul class="xmv" id="mv"></ul>
+    <div class="xph"><h2>Movimenti</h2><span class="mute">tocca per il dettaglio</span></div>
+    <div class="tmv" id="mv"></div>
     <div class="xbtns" id="mvMore"></div>
+    <div id="tArc"></div>
   </div>
 </section>
 
@@ -772,23 +785,22 @@ function grafico(id,box,pts,mode,per,el){
   lineChart(box,s.map(p=>({y:y(p),lab:p.lab})),{id,base:pl?b0:s[0].v,showBase:pl,gutter:58,fy:v=>num(v,decY(rg)),
     tip:i=>`<b>${esc(pl?eur(r2(s[i].g)):E(s[i].v))}</b>${esc(s[i].lab)}${s[i].tip(pl)}`});
   return true}
-// Trade Republic giorno per giorno. Il versato parte da quello di oggi e toglie gli acquisti fatti dopo: l'ultimo punto coincide sempre con il P/L.
+// Trade Republic giorno per giorno. Guadagno = valore degli ETF + incassi delle vendite − soldi spesi in acquisti fino a quel giorno:
+// così anche il guadagno già incassato (VWCE) resta nel conto e l'ultimo punto coincide con il totale di oggi.
 function ptsTR(h,q){
-  const f=q==='mia'?.5:1,solo=q==='pc',oggi=ymd(new Date());
-  const mov=S.tr.movimenti.filter(m=>m.stato==='eseguito'&&m.tipo!=='cambio'&&m.d),cAl=(d,pn,c)=>Math.max(0,c-mov.filter(m=>m.d>d&&(m.piano==='pc')===(pn==='pc')).reduce((a,m)=>a+(m.tipo==='vendita'?-1:1)*(+m.importo||0),0));
-  const g=S.tr.storico.filter(x=>x.d&&x.d<oggi&&+x.tot>0).map(x=>({d:x.d,tot:+x.tot,tit:+x.titoli||0,pc:+x.pc||0}));
-  if(h.trTot>0)g.push({d:oggi,tot:h.trTot,tit:r2(h.pdV+h.pcV),pc:h.pcV});
-  return g.sort((a,b)=>a.d.localeCompare(b.d)).filter(x=>!solo||x.pc>0).map(x=>{
-    const cd=cAl(x.d,'pd',h.costPd),cc=cAl(x.d,'pc',h.costPc),c=solo?cc:cd+cc*f,v=solo?x.pc:x.tot-x.pc*(1-f),gg=solo?x.pc-cc:(x.tit-x.pc-cd)+(x.pc-cc)*f;
-    return {d:x.d,lab:x.d===oggi?'ora':dlab(x.d),v,c,g:gg,tip:pl=>`<br>${pl?'Valore '+E(v):`Guadagno <span class="${SG(gg)}">${esc(eur(r2(gg)))}</span>`}<br>Versato nei titoli ${E(c)}`}})}
+  const mia=q==='mia',oggi=ymd(new Date()),fino=d=>r2(TRM().reduce((a,m)=>m.d>d?a:a+(ACQ(m)?1:m.tipo==='vendita'?-1:0)*(+m.importo||0),0));
+  const g=S.tr.storico.filter(x=>x.d&&x.d<oggi&&+x.tot>0).map(x=>({d:x.d,tot:+x.tot,pc:+x.pc||0,g:r2((+x.titoli||0)-fino(x.d))}));
+  if(h.trTot>0)g.push({d:oggi,tot:h.trTot,pc:h.pcV,g:h.gTR});
+  return g.sort((a,b)=>a.d.localeCompare(b.d)).map(x=>{const v=mia?trMia(x.tot,x.pc,x.d):x.tot,gg=mia?x.g/2:x.g,c=v-gg;
+    return {d:x.d,lab:x.d===oggi?'ora':dlab(x.d),v,c,g:gg,tip:pl=>`<br>${pl?'Valore '+E(v):`Guadagno <span class="${SG(gg)}">${esc(eur(r2(gg)))}</span>`}`}})}
 function ptsDG(h){const oggi=ymd(new Date()),g=S.storico.filter(x=>x.d&&x.d<oggi&&+x.tot>0).map(x=>({d:x.d,v:+x.tot,g:+x.tot-versato(x.d)}));
   if(h.okDG)g.push({d:oggi,v:h.dg,g:h.dgPL});
   return g.sort((a,b)=>a.d.localeCompare(b.d)).map(x=>({...x,c:versato(x.d),lab:x.d===oggi?'ora':dlab(x.d),tip:pl=>`<br>${pl?'Saldo '+E(x.v):`Guadagno <span class="${SG(x.g)}">${esc(eur(r2(x.g)))}</span>`}<br>Versato ${E(versato(x.d))}`}))}
 function ptsHome(h,M){
-  if(M==='dg')return ptsDG(h);if(M==='tr'||M==='pc')return ptsTR(h,M==='pc'?'pc':'tot');
+  if(M==='dg')return ptsDG(h);if(M==='tr')return ptsTR(h,'tot');
   const a=ptsDG(h),b=ptsTR(h,M),ds=[...new Set([...a,...b].map(x=>x.d))].sort();let i=-1,j=-1;const oggi=ymd(new Date());
   if(!h.okDG&&ds[ds.length-1]===oggi)ds.pop(); // senza prezzi DeGiro il punto di oggi sarebbe incompleto
-  return ds.map(d=>{while(a[i+1]&&a[i+1].d<=d)i++;while(b[j+1]&&b[j+1].d<=d)j++;const x=a[i]||{v:0,g:0,c:0},y=b[j]||{v:0,g:0,c:0},v=x.v+y.v,g=d===oggi?h.dgPL+h.plPd+h.plPc*(M==='mia'?.5:1):x.g+y.g; // oggi: stesso conto del P/L in alto
+  return ds.map(d=>{while(a[i+1]&&a[i+1].d<=d)i++;while(b[j+1]&&b[j+1].d<=d)j++;const x=a[i]||{v:0,g:0,c:0},y=b[j]||{v:0,g:0,c:0},v=x.v+y.v,g=d===oggi?h.dgPL+h.gTR*(M==='mia'?.5:1):x.g+y.g; // oggi: stesso conto del P/L in alto
     return {d,lab:d===oggi?'ora':dlab(d),v,g,c:x.c+y.c,tip:pl=>`<br><span style="color:var(--re)">●</span> DeGiro ${pl?esc(eur(r2(x.g))):E(x.v)}<br><span style="color:var(--te)">●</span> Trade Republic ${pl?esc(eur(r2(y.g))):E(y.v)}<br>${pl?'Valore '+E(v):`Guadagno <span class="${SG(g)}">${esc(eur(r2(g)))}</span>`}`}})}
 
 /* ---------- andamento del conto con i periodi ---------- */
@@ -1039,7 +1051,7 @@ const cl=v=>v<0?'neg':'pos';
 function quote(v){const t=v.reduce((a,x)=>a+x,0);if(!(t>0))return v.map(()=>0);const e=v.map(x=>x/t*1000),q=e.map(Math.floor);let m=1000-q.reduce((a,x)=>a+x,0);
   e.map((x,i)=>[x-q[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,m).forEach(([,i])=>q[i]++);return q.map(x=>x/10)}
 const PQ=x=>num(x,1)+'%';
-const PIANO={pd:'Portafoglio Definitivo',pc:'PAC Coppia'};
+const PIANO={pd:'PAC di coppia',pc:'PAC VWCE'};
 const COLTR={CW8:'#2ABFB0',EXCN:'#5B8DEF',WSML:'#7FD8CF',VAGF:'#A78BFA',ICOM:'#F5C842',VWCE:'#FF6B1A'};
 const PAL=['#2ABFB0','#5B8DEF','#7FD8CF','#A78BFA','#F5C842','#FF6B1A','#8BD17C','#E8A0BF'];
 const colTR=(t,i)=>COLTR[t]||PAL[i%PAL.length];
@@ -1072,41 +1084,54 @@ const regime=()=>S.tr.piani.filter(p=>!p.al).reduce((a,p)=>p.dal&&p.dal>a?p.dal:
 
 /* prezzi e valori */
 function trPrice(t){const q=S.pxTr[t];if(q&&q.close>0)return q.close;const e=S.tr.etf.find(x=>x.id===t);return e&&+e.pRif>0?+e.pRif:null}
+// movimenti eseguiti sul conto; ACQ = acquisti. L'importo è quello uscito davvero dal conto, commissione compresa
+const TRM=()=>S.tr.movimenti.filter(m=>m.stato==='eseguito'&&m.d),ACQ=m=>m.tipo==='rata'||m.tipo==='lump'||m.tipo==='tranche';
+const COPPIA='2026-12-28'; // da questo giorno tutto il conto Trade Republic è metà e metà con Marta
+// soldi di Vincenzo ancora da prelevare in un certo giorno: sono solo suoi, il resto si divide a metà
+const prelAl=d=>d<COPPIA?0:r2(S.tr.movimenti.filter(m=>m.tipo==='prelievo'&&(m.stato==='programmato'||(m.stato==='eseguito'&&m.d>d))).reduce((a,m)=>a+(+m.importo||0),0));
+const trMia=(tot,pc,d)=>{if(d<COPPIA)return r2(tot-pc/2);const p=Math.min(prelAl(d),tot);return r2(r2((tot-p)/2)+p)};
+// costo di un ETF: la somma vera degli acquisti, se le quote dei movimenti tornano con quelle possedute; altrimenti quote × prezzo medio
+function costoTR(e){const mv=TRM().filter(m=>m.t===e.id),q=mv.filter(ACQ).reduce((a,m)=>a+(+m.q||0),0);
+  return mv.length&&!mv.some(m=>m.tipo==='vendita')&&Math.abs(q-(+e.q||0))<.001?r2(mv.filter(ACQ).reduce((a,m)=>a+(+m.importo||0),0)):r2((+e.q||0)*(+e.pmc||0))}
 function trRows(){return S.tr.etf.filter(e=>+e.q>0||e.piano).map((e,i)=>{const p=trPrice(e.id),q=+e.q||0,x=S.pxTr[e.id],ch=x&&isFinite(x.change)?+x.change:0;
-  const v=p==null?0:r2(q*p),cost=r2(q*(+e.pmc||0));return {...e,p,v,cost,pl:r2(v-cost),plp:cost?(v-cost)/cost*100:0,day:p==null?0:q*(p-p/(1+ch/100)),ch,src:x?x.src:'riferimento',col:colTR(e.id,i)}})}
+  const v=p==null?0:r2(q*p),cost=costoTR(e);return {...e,p,v,cost,pl:r2(v-cost),plp:cost?(v-cost)/cost*100:0,day:p==null?0:q*(p-p/(1+ch/100)),ch,src:x?x.src:'riferimento',col:colTR(e.id,i)}})}
+const vivi=h=>h.rows.filter(e=>+e.q>0||pianiAt(regime(),null,e.id).length); // gli ETF venduti restano solo nell'archivio
 function H(){ // tutti i numeri della Home, arrotondati al centesimo prima di sommarli: così ogni somma torna
+  // il valore dei titoli si somma e poi si arrotonda, come fa Trade Republic: così il totale è lo stesso al centesimo
   const T=totals(),D=dayCalc(),rows=trRows(),okDG=T.ok&&!!S.pxAt;
   const dgLiq=r2(S.conto.liquidita),dgVal=r2(T.val),dg=r2(dgLiq+dgVal);
-  const pdR=rows.filter(e=>e.piano!=='pc'),pcR=rows.filter(e=>e.piano==='pc');
-  const sum=(a,k)=>r2(a.reduce((s,e)=>s+e[k],0));
-  const pdV=sum(pdR,'v'),pcV=sum(pcR,'v'),liq=r2(contoTR().liquidita),pcMine=r2(pcV/2),pcMarta=r2(pcV-pcMine);
-  const plPd=sum(pdR,'pl'),plPc=sum(pcR,'pl'),costPd=sum(pdR,'cost'),costPc=sum(pcR,'cost');
-  return {T,D,rows,okDG,dgLiq,dgVal,dg,dgPL:r2(T.pltot),dgDay:D.ok?D.d:null,pdV,pcV,liq,pcMine,pcMarta,plPd,plPc,costPd,costPc,
-    dayPd:pdR.reduce((s,e)=>s+e.day,0),dayPc:pcR.reduce((s,e)=>s+e.day,0),trTot:r2(pdV+pcV+liq),tutto:r2(dg+pdV+pcV+liq),mia:r2(dg+pdV+pcMine+liq)}}
+  const pcR=rows.filter(e=>e.piano==='pc'),sum=(a,k)=>r2(a.reduce((s,e)=>s+e[k],0));
+  const tit=r2(rows.reduce((s,e)=>s+(+e.q||0)*(e.p||0),0)),pcV=sum(pcR,'v'),liq=r2(contoTR().liquidita),pcMine=r2(pcV/2),pcMarta=r2(pcV-pcMine);
+  const cost=sum(rows,'cost'),plTR=r2(tit-cost),mv=TRM(),im=f=>r2(mv.filter(f).reduce((a,m)=>a+(+m.importo||0),0));
+  const gTR=r2(tit-im(ACQ)+im(m=>m.tipo==='vendita')),trTot=r2(tit+liq),prel=Math.min(prelAl(ymd(today)),trTot),mine=trMia(trTot,pcV,ymd(today));
+  return {T,D,rows,okDG,dgLiq,dgVal,dg,dgPL:r2(T.pltot),dgDay:D.ok?D.d:null,tit,liq,cost,plTR,gTR,gInc:r2(gTR-plTR),trTot,prel,mine,marta:r2(trTot-mine),pcV,pcMine,pcMarta,
+    dayTR:rows.reduce((s,e)=>s+e.day,0),tutto:r2(dg+trTot),mia:r2(dg+mine)}}
 
 /* ---------- EQUILIBRIO 80/15/5: unico calcolo, usato in Home, Trade Republic e schede ETF ----------
-   Conta: Portafoglio Definitivo + la metà di Vincenzo del PAC Coppia. Non contano DeGiro, liquidità e metà di Marta.
+   Conta tutti gli ETF del PAC di coppia, interi. Non contano DeGiro e liquidità.
    Regola del progetto: azioni tra 75% e 85% = non si fa niente; dentro i contrappesi obbligazioni tra 65% e 85%. */
 const EQ_OB=[80,15,5];
 function equilibrio(h){
-  const pdR=h.rows.filter(e=>e.piano!=='pc'),sb=b=>r2(pdR.filter(e=>b==='az'?!isCp(e):e.blocco===b).reduce((a,e)=>a+e.v,0));
-  const v=[r2(sb('az')+h.pcMine),sb('obbligazioni'),sb('materie')],B=r2(v[0]+v[1]+v[2]),q=quote(v),az=B?v[0]/B:0,ob=v[1]+v[2]?v[1]/(v[1]+v[2]):0;
+  const sb=b=>r2(h.rows.filter(e=>b==='az'?!isCp(e):e.blocco===b).reduce((a,e)=>a+e.v,0));
+  const v=[r2(h.tit-sb('obbligazioni')-sb('materie')),sb('obbligazioni'),sb('materie')],B=r2(v[0]+v[1]+v[2]),q=quote(v),az=B?v[0]/B:0,ob=v[1]+v[2]?v[1]/(v[1]+v[2]):0;
   const d1=r2(v[1]-B*.15),d2=r2(v[2]-B*.05),d=[r2(-d1-d2),d1,d2];
-  const prog=S.tr.movimenti.filter(m=>m.stato==='programmato'),pv=[0,0,0];
-  prog.forEach(m=>{const e=S.tr.etf.find(x=>x.id===m.t);if(e)pv[e.blocco==='obbligazioni'?1:e.blocco==='materie'?2:0]+=(+m.importo||0)*(m.piano==='pc'?.5:1)});
-  return {v,B,q,d,okAz:az>=.75&&az<=.85,okCp:ob>=.65&&ob<=.85,ok:az>=.75&&az<=.85&&ob>=.65&&ob<=.85,su:az>.85,ob,
-    dopo:prog.length?{d:prog.map(m=>m.d).sort()[0],q:quote(v.map((x,i)=>x+pv[i]))}:null}}
+  const prog=S.tr.movimenti.filter(m=>m.stato==='programmato'&&m.tipo!=='prelievo'),pv=[0,0,0];
+  prog.forEach(m=>{const e=S.tr.etf.find(x=>x.id===m.t);if(e)pv[e.blocco==='obbligazioni'?1:e.blocco==='materie'?2:0]+=+m.importo||0});
+  const qd=quote(v.map((x,i)=>x+pv[i])),okD=prog.length>0&&qd[0]>=75&&qd[0]<=85&&pv[1]+v[1]+pv[2]+v[2]>0&&(pv[1]+v[1])/(pv[1]+v[1]+pv[2]+v[2])>=.65&&(pv[1]+v[1])/(pv[1]+v[1]+pv[2]+v[2])<=.85;
+  return {v,B,q,d,okD,okAz:az>=.75&&az<=.85,okCp:ob>=.65&&ob<=.85,ok:az>=.75&&az<=.85&&ob>=.65&&ob<=.85,su:az>.85,ob,
+    dopo:prog.length?{d:prog.map(m=>m.d).sort().pop(),q:qd}:null}}
 function equilibrioHtml(h){
   const q=equilibrio(h);if(!(q.B>0))return '<p class="mute" style="margin:0">Attendo i prezzi…</p>';
   const N=['Azioni','Obbligazioni','Materie prime'],C=['#2ABFB0','#A78BFA','#F5C842'];
   const fr=q.ok?`Le azioni pesano <b>${PQ(q.q[0])}</b>. Tra il 75% e l'85% non devi fare niente.`
+    :q.okD?`Le azioni pesano <b>${PQ(q.q[0])}</b>. Con gli acquisti già programmati arrivano ${q.dopo.q[0]>=80&&q.dopo.q[0]<90?'all’':'al '}<b>${PQ(q.dopo.q[0])}</b>: non devi fare altro.`
     :!q.okAz?`Le azioni pesano <b>${PQ(q.q[0])}</b>, ${q.su?"sopra l'85%":'sotto il 75%'}. Sposta i prossimi versamenti ${q.su?'sui contrappesi':'sulle azioni'}.`
     :`Dentro i contrappesi le obbligazioni pesano <b>${num(q.ob*100,1)}%</b>, fuori dalla fascia 65–85%. Sposta lì i prossimi versamenti.`;
-  return `<div class="eqh"><h2>Equilibrio 80 / 15 / 5</h2><span class="eqs ${q.ok?'ok':'ko'}">${q.ok?'✓ In equilibrio':'! Da riequilibrare'}</span></div>
+  return `<div class="eqh"><h2>Equilibrio 80 / 15 / 5</h2><span class="eqs ${q.ok?'ok':'ko'}">${q.ok?'✓ In equilibrio':q.okD?'In transizione':'! Da riequilibrare'}</span></div>
    <p class="eqf">${fr}</p>
    <div class="eqb" aria-hidden="true">${q.q.map((x,i)=>`<i style="width:${x}%;background:${C[i]}"></i>`).join('')}</div>
    <table class="eqt"><tr><th></th><th>Oggi</th><th>Obiettivo</th><th>Differenza</th></tr>${N.map((n,i)=>`<tr><td><i style="background:${C[i]}"></i>${n}<small>${E(q.v[i])}</small></td><td><b>${PQ(q.q[i])}</b></td><td>${EQ_OB[i]}%</td><td>${q.d[i]>=0?'+':'−'}€ ${num(Math.abs(q.d[i]))}</td></tr>`).join('')}</table>
-   <p class="eqn">Calcolato su <b>${E(q.B)}</b>: Portafoglio Definitivo + la tua metà del PAC Coppia. Non contano DeGiro, liquidità e metà di Marta.${q.dopo?` Dopo il programmato del ${esc(it(q.dopo.d))}: ${q.dopo.q.map(PQ).join(' / ')}.`:''}</p>`}
+   <p class="eqn">Calcolato su <b>${E(q.B)}</b>, il valore di tutti gli ETF del PAC di coppia. Non contano DeGiro e liquidità.${q.dopo?` Dopo gli acquisti programmati fino al ${esc(it(q.dopo.d))}: ${q.dopo.q.map(PQ).join(' / ')}.`:''}</p>`}
 
 /* ---------- riquadro informazioni dei grafici: mouse e dito ----------
    Dito: esce al tocco, segue lo scorrimento e resta visibile quando si alza; si chiude toccando fuori o scorrendo la pagina. */
@@ -1156,99 +1181,99 @@ function spark(vals,col){if(vals.length<2)return '';const W=90,Hh=28,mn=Math.min
 
 /* ---------- HOME ---------- */
 let HM='tot',HPER='Tutto',DSEL='conto',HMODE='pl';try{HMODE=localStorage.getItem('hMode')||'pl'}catch(e){}
-const MODO={tot:'Patrimonio totale',mia:'Patrimonio · la mia parte',dg:'Dettaglio · DeGiro',tr:'Dettaglio · Trade Republic',pc:'Dettaglio · PAC di coppia (VWCE con Marta)'};
+const MODO={tot:'Patrimonio totale',mia:'Patrimonio · la mia parte',dg:'Dettaglio · DeGiro',tr:'Dettaglio · Trade Republic'};
 function renderHome(){
-  const h=H(),M=HM,pcM=M==='pc';
+  const h=H(),M=HM,half=M==='mia';
   document.querySelectorAll('#hSel button').forEach(b=>b.classList.toggle('on',b.dataset.m===M));
   const needDG=M==='tot'||M==='mia'||M==='dg',wait=needDG&&!h.okDG;
   let tot,pl,day,plp=null;
-  if(M==='tot'){tot=h.tutto;pl=h.dgPL+h.plPd+h.plPc;day=h.dgDay==null?null:h.dgDay+h.dayPd+h.dayPc}
-  else if(M==='mia'){tot=h.mia;pl=h.dgPL+h.plPd+h.plPc/2;day=h.dgDay==null?null:h.dgDay+h.dayPd+h.dayPc/2}
+  if(M==='tot'){tot=h.tutto;pl=h.dgPL+h.gTR;day=h.dgDay==null?null:h.dgDay+h.dayTR}
+  else if(M==='mia'){tot=h.mia;pl=h.dgPL+h.gTR/2;day=h.dgDay==null?null:h.dgDay+h.dayTR/2}
   else if(M==='dg'){tot=h.dg;pl=h.dgPL;day=h.dgDay;const vs=versato(ymd(today));plp=vs?pl/vs*100:null}
-  else if(M==='tr'){tot=h.trTot;pl=h.plPd+h.plPc;day=h.dayPd+h.dayPc;plp=(h.costPd+h.costPc)?pl/(h.costPd+h.costPc)*100:null}
-  else {tot=h.pcV;pl=h.plPc;day=h.dayPc;plp=h.costPc?pl/h.costPc*100:null}
+  else {tot=h.trTot;pl=h.gTR;day=h.dayTR;plp=h.trTot-h.gTR>0?pl/(h.trTot-h.gTR)*100:null}
   $('hLab').textContent=MODO[M];
   $('hTot').textContent=wait?'€ …':E(tot);
-  $('hPL').innerHTML=wait?'':`<span class="xpill ${cl(pl)}">${M==='tr'||M==='pc'?'P/L':'P/L totale'} <b>${esc(eur(r2(pl)))}</b>${plp!=null?' · '+PCT(plp):''}</span>`+
+  $('hPL').innerHTML=wait?'':`<span class="xpill ${cl(pl)}">P/L totale <b>${esc(eur(r2(pl)))}</b>${plp!=null?' · '+PCT(plp):''}</span>`+
     (day!=null?`<span class="xpill ${cl(day)}">Oggi <b>${esc(eur(r2(day)))}</b> · ${PCT(tot-day?day/(tot-day)*100:0)}</span>`:'');
   const TOT=h.tutto,quota=v=>num(v/TOT*100,1)+'%';
   const rowsC=(items,lab,note)=>`<div class="cg">${items.map((x,i)=>`<span>${i?'+ ':''}${esc(x[0])}</span><b>${E(x[1])}</b>`).join('')}<i class="cs"></i><span class="ct">= ${esc(lab)}</span><b class="ct">${E(r2(items.reduce((a,x)=>a+x[1],0)))}</b></div>${note?`<div class="cn">${note}</div>`:''}`;
   let comp='';
   if(wait)comp='<div class="cn">Attendo i prezzi DeGiro…</div>';
-  else if(M==='tot')comp=rowsC([['DeGiro',h.dg],['Portafoglio Definitivo',h.pdV],['PAC Coppia',h.pcV],['Liquidità Trade Republic',h.liq]],'Patrimonio totale');
-  else if(M==='mia')comp=rowsC([['DeGiro',h.dg],['Portafoglio Definitivo',h.pdV],['Tua metà PAC Coppia',h.pcMine],['Liquidità Trade Republic',h.liq]],'La mia parte',`È il patrimonio totale (${E(TOT)}) senza la metà di Marta del PAC Coppia (${E(h.pcMarta)}).`);
-  else if(M==='tr')comp=rowsC([['Portafoglio Definitivo',h.pdV],['PAC Coppia',h.pcV],['Liquidità Trade Republic',h.liq]],'Trade Republic',h.okDG?`È il ${quota(tot)} del patrimonio totale (${E(TOT)}), già compreso lì.`:'');
-  else if(pcM)comp=rowsC([['Tua metà',h.pcMine],['Metà di Marta',h.pcMarta]],'PAC di coppia',h.okDG?`È il ${quota(tot)} del patrimonio totale (${E(TOT)}), già compreso lì. La tua metà è anche dentro "La mia parte".`:'');
+  else if(M==='tot')comp=rowsC([['DeGiro',h.dg],['Trade Republic · ETF',h.tit],['Trade Republic · liquidità',h.liq]],'Patrimonio totale');
+  else if(M==='mia')comp=rowsC([['DeGiro',h.dg],['Trade Republic, la mia metà',r2(h.mine-h.prel)],...(h.prel?[['I miei soldi da prelevare',h.prel]]:[])],'La mia parte',`È il patrimonio totale (${E(TOT)}) senza la metà di Marta (${E(h.marta)}).`);
+  else if(M==='tr')comp=rowsC([['ETF',h.tit],['Liquidità',h.liq]],'Trade Republic',`${h.prel?`${E(h.prel)} sono tuoi, da prelevare. Il resto è`:'È'} metà e metà: ${E(r2(h.mine-h.prel))} tu, ${E(h.marta)} Marta.${h.okDG?` Il conto è il ${quota(tot)} del patrimonio totale (${E(TOT)}).`:''}`);
   else comp=rowsC([['Azioni',h.dgVal],['Liquidità',h.dgLiq]],'DeGiro',`È il ${quota(tot)} del patrimonio totale (${E(TOT)}), già compreso lì.`);
   $('hComp').innerHTML=comp;
   $('hPer').innerHTML=perHtml(HPER,'hp');$('hMode').innerHTML=modoHtml(HMODE,'hm','Valore');
   areaHome(h);
-  $('hEq').style.display=M==='dg'||pcM?'none':'';$('hEq').innerHTML=equilibrioHtml(h);
+  $('hEq').style.display=M==='dg'?'none':'';$('hEq').innerHTML=equilibrioHtml(h);
   // dove sono i soldi: ogni fetta somma esattamente al numero grande
-  const half=M==='mia',pdR=h.rows.filter(e=>e.piano!=='pc'),sumB=b=>r2(pdR.filter(e=>e.blocco===b).reduce((s,e)=>s+e.v,0));
-  const azETF=r2(sumB('azioni')+(M==='tot'||M==='tr'?h.pcV:h.pcMine)),ob=sumB('obbligazioni'),mp=sumB('materie');
+  const sumB=b=>r2(h.rows.filter(e=>e.blocco===b).reduce((s,e)=>s+e.v,0)),meta=x=>half?r2(x/2):x,trE=meta(h.tit),trL=half?r2(h.mine-trE):h.liq; // la liquidità chiude il conto al centesimo
+  const ob=meta(sumB('obbligazioni')),mp=meta(sumB('materie')),azETF=r2(trE-ob-mp);
   let parts;
-  if(pcM)parts=[{n:'Vincenzo',v:h.pcMine,c:'#FF6B1A'},{n:'Marta',v:h.pcMarta,c:'#8a3a10'}];
-  else if(M==='tr')parts=[{n:'Portafoglio Definitivo',v:h.pdV,c:'#2ABFB0'},{n:'PAC Coppia',v:h.pcV,c:'#FF6B1A'},{n:'Liquidità',v:h.liq,c:'#5b5b62'}];
+  if(M==='tr')parts=[...h.rows.map(e=>({n:nomeE(e),v:e.v,c:e.col})),{n:'Liquidità',v:h.liq,c:'#5b5b62'}];
   else if(M==='dg')parts=[{n:'Azioni',v:h.dgVal,c:'#E85454'},{n:'Liquidità',v:h.dgLiq,c:'#5b5b62'}];
-  else if(DSEL==='conto')parts=[{n:'DeGiro',v:h.dg,c:'#E85454'},{n:'Portafoglio Definitivo',v:h.pdV,c:'#2ABFB0'},{n:'PAC Coppia'+(half?' (tua metà)':''),v:half?h.pcMine:h.pcV,c:'#FF6B1A'},{n:'Liquidità Trade Republic',v:h.liq,c:'#5b5b62'}];
-  else parts=[{n:'ETF azionari',v:azETF,c:'#2ABFB0'},{n:'Azioni singole',v:h.dgVal,c:'#E85454'},{n:'Obbligazioni',v:ob,c:'#A78BFA'},{n:'Materie prime',v:mp,c:'#F5C842'},{n:'Liquidità',v:r2(h.dgLiq+h.liq),c:'#5b5b62'}];
-  parts=parts.filter(p=>p.v>0);const pt=r2(parts.reduce((a,p)=>a+p.v,0));
+  else if(DSEL==='conto')parts=[{n:'DeGiro',v:h.dg,c:'#E85454'},{n:'Trade Republic · ETF'+(half?', la mia metà':''),v:trE,c:'#2ABFB0'},{n:'Trade Republic · liquidità',v:trL,c:'#5b5b62'}];
+  else parts=[{n:'ETF azionari',v:azETF,c:'#2ABFB0'},{n:'Azioni singole',v:h.dgVal,c:'#E85454'},{n:'Obbligazioni',v:ob,c:'#A78BFA'},{n:'Materie prime',v:mp,c:'#F5C842'},{n:'Liquidità',v:r2(h.dgLiq+trL),c:'#5b5b62'}];
+  parts=parts.filter(p=>p.v>0);const pt=M==='tr'?h.trTot:r2(parts.reduce((a,p)=>a+p.v,0));
   $('dSel').style.display=M==='tot'||M==='mia'?'':'none';const pq=quote(parts.map(p=>p.v));parts.forEach((p,i)=>p.q=pq[i]);
-  $('hDn').innerHTML=wait||!parts.length?'':`Percentuali su <b>${E(pt)}</b>: ${({tot:'tutto il patrimonio',mia:'la tua parte del patrimonio',dg:'il conto DeGiro',tr:'il conto Trade Republic',pc:'il PAC di coppia'})[M]}.${(M==='tot'||M==='mia')&&DSEL==='tipo'?' Qui contano anche DeGiro e liquidità: per il bilanciamento guarda Equilibrio 80 / 15 / 5.':''}`;
+  $('hDn').innerHTML=wait||!parts.length?'':`Percentuali su <b>${E(pt)}</b>: ${({tot:'tutto il patrimonio',mia:'la tua parte del patrimonio',dg:'il conto DeGiro',tr:'il conto Trade Republic'})[M]}.${(M==='tot'||M==='mia')&&DSEL==='tipo'?' Qui contano anche DeGiro e liquidità: per il bilanciamento guarda Equilibrio 80 / 15 / 5.':''}`;
   if(wait||!parts.length){$('hDonut').querySelector('svg').innerHTML='';$('hDl').innerHTML='<li class="mute" style="display:block">Attendo i prezzi…</li>'}
   else{
     $('hDl').innerHTML=parts.map(p=>`<li><i style="background:${p.c}"></i><span>${esc(p.n)}</span><b>${PQ(p.q)}<small>${E(p.v)}</small></b></li>`).join('')+`<li class="tt"><i></i><span>Totale</span><b>100%<small>${E(pt)}</small></b></li>`;donut($('hDonut'),parts,['Totale',E(pt)])}
   // rendimento
   let rows=[];
   if(M==='dg')S.posizioni.forEach(p=>{const c=posCalc(p);if(c.plp!=null)rows.push({t:p.t,p:c.plp})});
-  if(M!=='dg')h.rows.filter(e=>pcM?e.piano==='pc':true).forEach(e=>rows.push({t:e.id,p:e.plp}));
+  if(M!=='dg')h.rows.filter(e=>+e.q>0).forEach(e=>rows.push({t:e.id,p:e.plp}));
   if(needDG){const vs=versato(ymd(today));if(vs&&h.okDG)rows.push({t:M==='dg'?'Conto':'DeGiro',p:h.dgPL/vs*100})}
   rows.sort((a,b)=>b.p-a.p);const mx=Math.max(3,...rows.map(r=>Math.abs(r.p)));
   $('hBars').innerHTML=rows.map(r=>{const w=Math.abs(r.p)/mx*50;return `<div class="r"><b>${esc(r.t)}</b><div class="t"><i style="${r.p>=0?'left:50%':'right:50%'};width:${w.toFixed(1)}%;background:${r.p>=0?'var(--te)':'var(--re)'}"></i></div><span class="v ${cl(r.p)}">${PCT(r.p)}</span></div>`}).join('')||'<p class="mute" style="margin:0">Nessuno strumento.</p>';
   // scadenze
   const up=[];
   if(needDG)allEvents().filter(e=>days(e.d)>=0).forEach(e=>up.push({d:e.d,w:e.w,s:'DeGiro'+(e.s?' · '+e.s:''),c:'var(--re)'}));
-  if(M!=='dg')trScadenze(pcM).forEach(x=>up.push(x));
+  if(M!=='dg')trScadenze().forEach(x=>up.push(x));
   up.sort((a,b)=>a.d.localeCompare(b.d));
   $('hUp').innerHTML=up.slice(0,innerWidth>=1000?8:6).map(u=>{const dt=pd(u.d);return `<li><div class="xdd" style="--c:${u.c}"><b>${dt.getDate()}</b><small>${esc(mesi(dt))}</small></div><div>${esc(u.w)}<small>${esc(u.s||'')}</small></div><span class="n">${u.v?E(u.v,0):''}</span></li>`}).join('')||'<li style="display:block" class="mute">Nessuna scadenza.</li>';
   // conti
   const dgH=S.storico.filter(x=>+x.tot>0).sort((a,b)=>a.d.localeCompare(b.d)).slice(-60).map(x=>+x.tot),trS=S.tr.storico.filter(x=>+x.tot>0).sort((a,b)=>a.d.localeCompare(b.d));
   const ACC=[{k:'dg',n:'DeGiro',s:'Azioni · aggiornato dal progetto DeGiro Trading e dalle mail DeGiro',v:h.dg,pl:h.dgPL,c:'var(--re)',h:'#panoramica',sp:spark(h.okDG?[...dgH,h.dg]:dgH,'#E85454')},
-    {k:'tr',n:'Trade Republic',s:'Portafoglio Definitivo + PAC Coppia + liquidità · aggiornato dal progetto Portafoglio Definitivo',v:h.trTot,pl:r2(h.plPd+h.plPc),c:'var(--te)',h:'#tr',sp:spark([...trS.map(x=>+x.tot),h.trTot],'#2ABFB0')},
-    {k:'pc',n:'PAC di coppia',s:'VWCE con Marta 50/50 · dentro Trade Republic',v:h.pcV,pl:h.plPc,c:'var(--or)',h:'#tr',sp:spark([...trS.map(x=>+x.pc||0),h.pcV],'#FF6B1A')}];
-  $('hAcc').innerHTML=ACC.filter(a=>M==='dg'?a.k==='dg':pcM?a.k==='pc':M==='tr'?a.k!=='dg':true)
+    {k:'tr',n:'Trade Republic',s:'PAC di coppia con Marta · ETF e liquidità · aggiornato dal progetto Portafoglio Definitivo',v:h.trTot,pl:h.gTR,c:'var(--te)',h:'#tr',sp:spark([...trS.map(x=>+x.tot),h.trTot],'#2ABFB0')}];
+  $('hAcc').innerHTML=ACC.filter(a=>M==='dg'||M==='tr'?a.k===M:true)
     .map(a=>`<a class="xacc" href="${a.h}"><i style="background:${a.c}"></i><div><b>${esc(a.n)}</b><small>${esc(a.s)}</small></div><div><div class="n">${a.k==='dg'&&!h.okDG?'…':E(a.v)}</div><small class="${cl(a.pl)}" style="text-align:right">${esc(eur(a.pl))}</small>${a.sp}</div></a>`).join('');
 }
-function trScadenze(soloPc){
-  const out=[],g={};
-  S.tr.piani.forEach(pn=>{if(!(+pn.importo>0)||!(+pn.giorno>0))return;if(soloPc&&pn.piano!=='pc')return;const d=nextRata(pn);if(!d)return;const k=pn.piano+'|'+d;(g[k]=g[k]||{d,piano:pn.piano,it:[]}).it.push(pn)});
-  Object.values(g).forEach(x=>{const v=x.it.reduce((a,p)=>a+(+p.importo||0),0);
-    out.push({d:x.d,w:'Rata '+PIANO[x.piano],s:x.it.map(p=>p.t+' € '+num(+p.importo,0)).join(' · ')+(x.piano==='pc'?' · metà a testa':''),v,c:x.piano==='pc'?'var(--or)':'var(--te)'})});
-  if(!soloPc){const pr={};S.tr.movimenti.filter(m=>m.stato==='programmato').forEach(m=>{(pr[m.d]=pr[m.d]||[]).push(m)});
-    Object.entries(pr).forEach(([d,ms])=>out.push({d,w:ms.some(m=>m.tipo==='tranche')?'Tranche programmata':'Lump sum programmato',s:ms.map(m=>m.t).join(' · ')+' · '+(/liquidit/i.test(ms[0].nota)?'dalla liquidità TR':'Trade Republic'),v:ms.reduce((a,m)=>a+(+m.importo||0),0),c:'var(--vi)'}))}
-  return out}
+const nomeE=e=>String(e.nome||e.id).split(' UCITS')[0]; // il nome come si legge nell'app, senza la coda
+const titTr=ms=>{const n=/^(\d+ª tranche)/.exec(ms[0].nota||'');return n?n[1]:ms.some(m=>m.tipo==='tranche')?'Tranche':ms.length>1?'Acquisto di '+ms.length+' ETF':'Acquisto singolo'};
+// tutto quello che è già deciso: rate dei piani, acquisti programmati, prelievo
+function trScadenze(){
+  const out=[],g={},pr={};
+  S.tr.piani.forEach(pn=>{if(!(+pn.importo>0)||!(+pn.giorno>0))return;const d=nextRata(pn);if(d)(g[d]=g[d]||[]).push(pn)});
+  const ord=t=>S.tr.etf.findIndex(e=>e.id===t);
+  Object.entries(g).forEach(([d,ps])=>{ps.sort((a,b)=>ord(a.t)-ord(b.t));const v=r2(ps.reduce((a,p)=>a+(+p.importo||0),0));
+    out.push({k:'rata',d,ps,w:'Rata del PAC di coppia',s:ps.map(p=>p.t+' € '+num(+p.importo,0)).join(' · '),v,c:'var(--te)'})});
+  S.tr.movimenti.filter(m=>m.stato==='programmato').forEach(m=>{if(m.tipo==='prelievo')out.push({k:'prelievo',id:m.id,d:m.d,w:'Prelievo di Vincenzo',s:'quando ti servono; se no si reinvestono',v:+m.importo||0,c:'var(--ye)'});else (pr[m.d]=pr[m.d]||[]).push(m)});
+  Object.entries(pr).forEach(([d,ms])=>out.push({k:'acq',d,ms,w:titTr(ms),s:ms.map(m=>m.t+' € '+num(+m.importo,0)).join(' · '),v:r2(ms.reduce((a,m)=>a+(+m.importo||0),0)),c:'var(--vi)'}));
+  return out.sort((a,b)=>a.d.localeCompare(b.d)||(a.k==='prelievo')-(b.k==='prelievo'))}
 
 function areaHome(h){
   const gPts=ptsHome(h,HM),gOk=grafico('ho',$('hBox'),gPts,HMODE,HPER,{vari:$('hVar')}),area=HMODE==='val'&&(HM==='tot'||HM==='mia');
   $('hBox').style.display=area?'none':'';$('hArea').style.display=area?'':'none';
-  if(!area){const NM={dg:'DeGiro',tr:'Trade Republic',pc:'PAC di coppia, intero',mia:'La mia parte',tot:'DeGiro e Trade Republic'};$('hLegA').innerHTML=`<span>${NM[HM]} · ${HMODE==='pl'?'guadagno, versamenti esclusi':'valore'}</span>`;return}
+  if(!area){const NM={dg:'DeGiro',tr:'Trade Republic',mia:'La mia parte, con Trade Republic a metà',tot:'DeGiro e Trade Republic'};$('hLegA').innerHTML=`<span>${NM[HM]} · ${HMODE==='pl'?'guadagno, versamenti esclusi':'valore'}</span>`;return}
   const box=$('hArea'),M=HM,td=ymd(new Date());
   const dg=new Map();S.storico.filter(x=>x.d&&+x.tot>0).forEach(x=>dg.set(x.d,+x.tot));if(h.okDG)dg.set(td,h.dg);
   const tr=new Map();S.tr.storico.filter(x=>x.d&&+x.tot>0).forEach(x=>tr.set(x.d,{tot:+x.tot,pc:+x.pc||0}));tr.set(td,{tot:h.trTot,pc:h.pcV});
   const dk=[...dg.keys()].sort(),tk=[...tr.keys()].sort(),trStart=tk[0];
   const at=(keys,map,d)=>{let v=null;for(const k of keys){if(k>d)break;v=map.get(k)}return v};
-  let dates=M==='dg'?dk:(M==='tr'||M==='pc')?tk:[...new Set([...dk,...tk])].sort().filter(d=>d>=trStart);
+  let dates=M==='dg'?dk:M==='tr'?tk:[...new Set([...dk,...tk])].sort().filter(d=>d>=trStart);
   const st=daQuando(AC_P.find(p=>p[0]===HPER)[1]);if(st)dates=dates.filter(d=>d>=st);
-  const single=M==='dg'||M==='tr'||M==='pc',C1=M==='pc'?'#FF6B1A':M==='tr'?'#2ABFB0':'#E85454';
+  const single=M==='dg'||M==='tr',C1=M==='tr'?'#2ABFB0':'#E85454';
   const pts=dates.map(d=>{const a=at(dk,dg,d),b=d>=trStart?at(tk,tr,d):null;
-    const trv=b==null?null:M==='mia'?r2(b.tot-b.pc/2):M==='pc'?b.pc:b.tot;
-    return {d,dgv:a||0,trv,y:M==='dg'?(a||0):(M==='tr'||M==='pc')?(trv||0):(a||0)+(trv||0)}});
+    const trv=b==null?null:M==='mia'?trMia(b.tot,b.pc,d):b.tot;
+    return {d,dgv:a||0,trv,y:M==='dg'?(a||0):M==='tr'?(trv||0):(a||0)+(trv||0)}});
   const om=box.querySelector('.msg');om&&om.remove();
-  $('hLegA').innerHTML=single?`<span><i style="background:${C1}"></i>${M==='dg'?'DeGiro':M==='tr'?'Trade Republic · titoli + liquidità':'PAC di coppia'}</span>`
-    :`<span><i style="background:var(--re)"></i>DeGiro</span><span><i style="background:var(--te)"></i>Trade Republic${M==='mia'?' · tua parte':''}</span>`;
+  $('hLegA').innerHTML=single?`<span><i style="background:${C1}"></i>${M==='dg'?'DeGiro':'Trade Republic · titoli + liquidità'}</span>`
+    :`<span><i style="background:var(--re)"></i>DeGiro</span><span><i style="background:var(--te)"></i>Trade Republic${M==='mia'?' · la mia parte: dal '+esc(it(COPPIA))+' tutto il conto è metà e metà':''}</span>`;
   if(pts.length<2){box.querySelector('svg').innerHTML='';toccaGrafico(box,null);
-    box.insertAdjacentHTML('beforeend',`<div class="msg"><div><b style="color:var(--ink);font-weight:500">${M==='dg'?'Pochi dati per questo periodo.':'Il grafico parte dal '+esc(it(trStart))+', il primo giorno con Trade Republic nel Diario.'}</b>${M==='dg'?'':`<br>Ogni sera alle 22:30 si aggiunge un punto e il grafico si riempie da solo.${M!=='pc'&&M!=='tr'?'<br><button type="button" class="xbtn" data-m="dg" style="margin-top:10px">Vedi lo storico DeGiro dal '+esc(it(dk[0]))+'</button>':''}`}</div></div>`);return}
+    box.insertAdjacentHTML('beforeend',`<div class="msg"><div><b style="color:var(--ink);font-weight:500">${M==='dg'?'Pochi dati per questo periodo.':'Il grafico parte dal '+esc(it(trStart))+', il primo giorno con Trade Republic nel Diario.'}</b>${M==='dg'?'':`<br>Ogni sera alle 22:30 si aggiunge un punto e il grafico si riempie da solo.${M!=='tr'?'<br><button type="button" class="xbtn" data-m="dg" style="margin-top:10px">Vedi lo storico DeGiro dal '+esc(it(dk[0]))+'</button>':''}`}</div></div>`);return}
   const [s,W,Hh]=svgOf(box),pl=46,pr=10,pt=10,pb=22,n=pts.length-1;
   let lo,hi;if(single){lo=Math.min(...pts.map(p=>p.y));hi=Math.max(...pts.map(p=>p.y));const pad=((hi-lo)||hi*.02||1)*.15;lo=Math.max(0,lo-pad);hi+=pad}else{lo=0;hi=Math.max(...pts.map(p=>p.y))*1.08}
   const X=i=>pl+(W-pl-pr)*i/n,Y=v=>pt+(Hh-pt-pb)*(1-(v-lo)/(hi-lo||1));let g='';
@@ -1276,7 +1301,7 @@ function areaHome(h){
     tip.innerHTML=single?`<div class="mute">${esc(dl)}</div><div><span style="color:${C1}">●</span> <b>${E(p.y)}</b></div>`
       :`<div class="mute">${esc(dl)}</div>${p.trv!=null?`<div>Totale <b>${E(r2(p.y))}</b></div><div><span style="color:var(--te)">●</span> Trade Republic <b>${E(p.trv)}</b></div>`:'<div class="mute">Trade Republic: storico dal '+esc(it(trStart))+'</div>'}<div><span style="color:var(--re)">●</span> DeGiro <b>${E(p.dgv)}</b></div>`},()=>{tip.style.display='none';cu.style.display='none';cd.style.display='none'});
 }
-$('v-home').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;HM=b.dataset.m;if(HM==='mia')Q='mia';else if(HM!=='dg')Q='tot';renderHome()});
+$('v-home').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;HM=b.dataset.m;renderHome()});
 $('hMode').addEventListener('click',e=>{const b=e.target.closest('[data-hm]');if(!b)return;HMODE=b.dataset.hm;try{localStorage.setItem('hMode',HMODE)}catch(err){}renderHome()});
 $('hPer').addEventListener('click',e=>{const b=e.target.closest('[data-hp]');if(!b)return;HPER=b.dataset.hp;renderHome()});
 $('dSel').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;DSEL=b.dataset.d;$('dSel').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderHome()});
@@ -1351,74 +1376,80 @@ $('mTabs').onclick=e=>{const k=e.target.closest('[data-mp]');if(k){mmPer=k.datas
 $('mMode').onclick=e=>{const k=e.target.closest('[data-mm]');if(k){mmMode=k.dataset.mm;renderMamma()}};
 
 /* ---------- TRADE REPUBLIC ---------- */
-let Q='tot',YP=10,MV_ALL=false,TPER='Tutto',TMODE='pl';try{TMODE=localStorage.getItem('tMode')||'pl'}catch(e){}
-function drawTR(h){$('tPer').innerHTML=perHtml(TPER,'tp');$('tMode').innerHTML=modoHtml(TMODE,'tm','Valore');grafico('tr',$('tBox'),ptsTR(h,Q),TMODE,TPER,{vari:$('tVar')});
-  $('tNote').textContent=(TMODE==='pl'?'Guadagno sui soldi versati negli ETF':'Valore, liquidità compresa')+(Q==='mia'?' · PAC Coppia a metà':'')}
+let YP=15,MV_ALL=false,TPER='Tutto',TMODE='pl';try{TMODE=localStorage.getItem('tMode')||'pl'}catch(e){}
+function drawTR(h){$('tPer').innerHTML=perHtml(TPER,'tp');$('tMode').innerHTML=modoHtml(TMODE,'tm','Valore');grafico('tr',$('tBox'),ptsTR(h,'tot'),TMODE,TPER,{vari:$('tVar')});
+  $('tNote').textContent=TMODE==='pl'?'Guadagno dall’inizio, tolti i versamenti'+(h.gInc?' · compresi '+E(h.gInc)+' già incassati con le vendite':''):'Valore del conto, liquidità compresa'}
 $('tPer').onclick=e=>{const b=e.target.closest('[data-tp]');if(b){TPER=b.dataset.tp;drawTR(H())}};
 $('tMode').onclick=e=>{const b=e.target.closest('[data-tm]');if(b){TMODE=b.dataset.tm;try{localStorage.setItem('tMode',TMODE)}catch(err){}drawTR(H())}};
+const nb=s=>s.replace(/€ (?=[0-9−])/g,'€ '); // il simbolo resta attaccato alla cifra quando si va a capo
+const MVA=new Set(); // dettagli aperti nei movimenti: restano aperti quando i prezzi si aggiornano
 function renderTR(){
-  const h=H(),mia=Q==='mia',f=e=>mia&&e.piano==='pc'?.5:1,rows=h.rows;
-  document.querySelectorAll('#qSel button').forEach(b=>b.classList.toggle('on',b.dataset.q===Q));
-  const tit=r2(h.pdV+(mia?h.pcMine:h.pcV)),tot=r2(tit+h.liq),cost=r2(h.costPd+h.costPc*(mia?.5:1)),pl=r2(h.plPd+h.plPc*(mia?.5:1)),day=h.dayPd+h.dayPc*(mia?.5:1);
-  $('tLab').textContent=mia?'Trade Republic · la mia parte':'Trade Republic · conto';
-  $('tTot').textContent=E(tot);
-  $('tSub').innerHTML=`<span>Titoli <b>${E(tit)}</b></span><span>Liquidità <b>${E(h.liq)}</b></span><span>Versato nei titoli <b>${E(cost)}</b></span>`;
-  $('tPL').innerHTML=`<span class="xpill ${cl(pl)}">P/L <b>${esc(eur(pl))}</b> · ${PCT(cost?pl/cost*100:0)}</span><span class="xpill ${cl(day)}">Oggi <b>${esc(eur(r2(day)))}</b></span>`;
+  const h=H(),o=ymd(today),rows=vivi(h),sc=trScadenze(),rt=sc.find(x=>x.k==='rata');
+  $('tTot').textContent=E(h.trTot);
+  $('tPL').innerHTML=`<span class="xpill ${cl(h.plTR)}">Guadagno sugli ETF <b>${esc(eur(h.plTR))}</b> · ${PCT(h.cost?h.plTR/h.cost*100:0)}</span><span class="xpill ${cl(h.dayTR)}">Oggi <b>${esc(eur(r2(h.dayTR)))}</b></span>`;
+  $('tKv').innerHTML=[['Valore dei '+rows.length+' ETF',h.tit],['Spesi per comprarli',h.cost],['Liquidità',h.liq]].map(x=>`<span>${esc(x[0])}</span><span class="n">${E(x[1])}</span>`).join('');
+  const mv0=r2(h.mine-h.prel),PZ=[['var(--te)','Vincenzo',mv0],['#1d6f67','Marta',h.marta],...(h.prel?[['var(--ye)','Vincenzo, da prelevare',h.prel]]:[])];
+  $('tHalf').innerHTML=PZ.map(x=>`<i style="flex:${Math.max(0,x[2])};background:${x[0]}"></i>`).join('');
+  $('tHl').innerHTML=PZ.map(x=>`<span><i style="background:${x[0]}"></i>${x[1]} <span class="n">${E(x[2])}</span></span>`).join('');
   const c=contoTR();
-  if(c.quadData){const sc=+c.scarto||0;$('tQd').className='qd'+(Math.abs(sc)>1?' ko':'');$('tQd').innerHTML=`<i></i><span>Quadratura con l'app al ${esc(it(c.quadData))}: titoli ${E(+c.quadTR||0)} · scarto ${E(sc)}</span>`}else $('tQd').innerHTML='';
+  if(c.quadData){const s=+c.scarto||0;$('tQd').className='qd'+(Math.abs(s)>=.01?' ko':'');$('tQd').innerHTML=`<i></i><span>Ultimo controllo con l'app Trade Republic: ${esc(it(c.quadData))} · titoli ${E(+c.quadTR||0)} · scarto ${E(s)}</span>`}else $('tQd').innerHTML='';
   drawTR(h);
-  $('tEq').innerHTML=equilibrioHtml(h);
-  // rate
-  const o=ymd(today),rg=regime();
-  const rl=piano=>{const now=rataAt(o,piano),fut=rataAt(rg,piano),k=piano==='pc'&&mia?.5:1;
-    const nx=S.tr.piani.filter(p=>p.piano===piano&&p.dal>o).map(p=>p.dal).sort()[0];
-    return `<span>${piano==='pd'?'Definitivo':'Coppia'} <b>${E(now*k,0)}</b>${fut!==now&&nx?` → <b>${E(fut*k,0)}</b> dal ${esc(pd(nx).toLocaleDateString('it-IT',{day:'numeric',month:'short',year:'numeric'}))}`:''}${piano==='pc'&&mia?' (tua metà)':''} · giorno ${giornoPiano(piano)}</span>`};
-  $('tRate').innerHTML=rl('pd')+rl('pc');
-  // striscia prezzi
-  $('tTape').innerHTML=rows.map(e=>{const q=S.pxTr[e.id];return `<a class="q" href="#etf/${encodeURIComponent(e.id)}"><div class="s1"><span>${esc(e.id)}</span><span class="${e.ch<0?'neg':'pos'}">${q&&q.src!=='riferimento'?(e.ch>0?'+':'')+num(e.ch)+'%':'—'}</span></div><div class="p">${e.p==null?'…':'€ '+num(e.p,e.p<50?3:2)}${e.src!=='tradegate'?'<span class="src">'+(e.src==='ultimo'?'ultimo':'rif.')+'</span>':''}</div></a>`}).join(''); // la fonte dei prezzi (Tradegate) resta nella scheda di ogni ETF
-  // Portafoglio Definitivo
-  const pdR=rows.filter(e=>e.piano!=='pc'),gT=g=>pdR.filter(e=>g==='az'?!isCp(e):isCp(e)).reduce((s,e)=>s+e.v,0);
-  $('pdSub').textContent=`rata ${E(rataAt(o,'pd'),0)}${rataAt(rg,'pd')!==rataAt(o,'pd')?' → '+E(rataAt(rg,'pd'),0):''} · giorno ${giornoPiano('pd')}`;
-  const pg={};[false,true].forEach(c=>{const g=pdR.filter(e=>isCp(e)===c),k=quote(g.map(e=>e.v));g.forEach((e,i)=>pg[e.id]=k[i])});
-  const riga=e=>{const w=pg[e.id]/100,dv=(w-(+e.peso||0))*100,ok=Math.abs(dv)<2.5,rn=rataAt(o,'pd',e.id),rf=rataAt(rg,'pd',e.id);
-    const nx=S.tr.piani.filter(p=>p.t===e.id&&p.dal>o).map(p=>p.dal).sort()[0];
-    return `<a class="xetf" href="#etf/${encodeURIComponent(e.id)}"><div class="nm"><b style="color:${e.col}">${esc(e.id)} ›</b><small>${esc(e.nome)}</small></div><div class="vv">${E(e.v)}<small class="${cl(e.pl)}">${esc(eur(e.pl))} · ${PCT(e.plp)}</small></div>
-     <div class="wb"><i style="width:${Math.min(100,w*100).toFixed(1)}%;background:${e.col}"></i><u style="left:calc(${((+e.peso||0)*100).toFixed(1)}% - 1px)"></u></div>
-     <div class="wl"><span>${PQ(pg[e.id])} ${isCp(e)?'dei contrappesi':'di queste azioni'} · obiettivo ${num((+e.peso||0)*100,0)}% <span class="${ok?'ok':'ko'}">${ok?'in linea':PCT(dv).replace('%',' pt')}</span></span><span>${rn?'rata '+E(rn,0):rf&&nx?'rata '+E(rf,0)+' dal '+esc(pd(nx).toLocaleDateString('it-IT',{day:'numeric',month:'short'})):'nessuna rata'} · ${num(+e.q,4)} quote</span></div></a>`};
-  const az=pdR.filter(e=>!isCp(e)),cp=pdR.filter(isCp);
-  $('pdEtf').innerHTML=`<div class="gh"><span>Azioni del Definitivo</span><span>${E(gT('az'))}</span></div>`+az.map(riga).join('')+(cp.length?`<div class="gh"><span>Contrappesi</span><span>${E(gT('cp'))}</span></div>`+cp.map(riga).join(''):'');
-  const prog=S.tr.movimenti.filter(m=>m.stato==='programmato');
-  // PAC Coppia
-  const v=rows.find(e=>e.piano==='pc');
-  $('pcSub').textContent=`con Marta 50/50 · rata ${E(rataAt(o,'pc'),0)} · giorno ${giornoPiano('pc')}`;
-  $('pcEtf').innerHTML=v?`<a class="xetf" href="#etf/${encodeURIComponent(v.id)}"><div class="nm"><b style="color:${v.col}">${esc(v.id)} ›</b><small>${esc(v.nome)}</small></div><div class="vv">${E(mia?h.pcMine:v.v)}<small class="${cl(v.pl)}">${esc(eur(r2(v.pl*f(v))))} · ${PCT(v.plp)}</small></div><div class="wl"><span>${num(+v.q,4)} quote · prezzo medio € ${num(+v.pmc,2)}</span><span>${mia?'tua metà':'intero'}</span></div></a>`:'<p class="mute">Nessun ETF nel PAC Coppia.</p>';
-  $('pcLeg').innerHTML=`<span><i style="background:var(--or)"></i>Vincenzo <b class="mono" style="color:var(--ink)">${E(h.pcMine)}</b></span><span><i style="background:rgba(255,107,26,.35)"></i>Marta <b class="mono" style="color:var(--ink)">${E(h.pcMarta)}</b></span>`;
-  // programmati
-  const byD={};prog.forEach(m=>{(byD[m.d]=byD[m.d]||[]).push(m)});
-  $('tProg').innerHTML=Object.keys(byD).sort().map(d=>{const ms=byD[d],tot=ms.reduce((a,m)=>a+(+m.importo||0),0),late=d<o;
-    return `<div class="xc" style="margin-bottom:12px${late?';border-color:rgba(245,200,66,.55)':''}"><div class="xph"><h2>${ms.some(m=>m.tipo==='tranche')?'Tranche programmata':'Lump sum programmato'} · ${esc(dmy(d))}</h2><span class="mute">${esc(PIANO[ms[0].piano])} · ${E(tot,0)} · ${/liquidit/i.test(ms[0].nota)?'dalla liquidità TR':'con bonifico'}${late?' · <span class="warn">da confermare</span>':''}</span></div>
-      <div class="xtr">${ms.map(m=>{const e=rows.find(x=>x.id===m.t);return `<div style="--c:${e?e.col:'#777'}">${esc(m.t)}<b>${E(+m.importo,0)}</b></div>`}).join('')}</div>
-      <div class="xbtns"><button class="xbtn p" type="button" data-act="trDone" data-id="${esc(d)}">Segna eseguito</button><button class="xbtn" type="button" data-act="trDel" data-id="${esc(d)}">Elimina</button></div></div>`}).join('');
+  // equilibrio
+  const q=equilibrio(h),N=['Azioni','Obbligazioni','Materie prime'],C=['#2ABFB0','#A78BFA','#F5C842'];
+  if(!(q.B>0))$('tEq').innerHTML='<p class="mute" style="margin:0">Attendo i prezzi…</p>';
+  else{const x=document.createElement('div');x.innerHTML=equilibrioHtml(h);
+    $('tEq').innerHTML=x.querySelector('.eqh').outerHTML+x.querySelector('.eqf').outerHTML+`<div class="teq">${N.map((n,i)=>`<div><span>${n} <small class="n">${E(q.v[i])}</small></span><span><span class="n" style="font-size:16.5px">${PQ(q.q[i])}</span> <small>obiettivo ${EQ_OB[i]}%</small></span><span class="tbar"><i style="width:${q.q[i]}%;background:${C[i]}"></i><u style="left:${EQ_OB[i]}%"></u></span></div>`).join('')}</div>`+(q.dopo?`<p class="eqn">Dopo gli acquisti programmati: ${q.dopo.q.map(PQ).join(' / ')}.</p>`:'')}
+  // da fare: acquisti, prelievo, bonifico per la rata, rata
+  const COMM=1,acq=sc.filter(x=>x.k==='acq'),LQ=acq.map((x,i)=>({n:x.w+', '+it(x.d)+', con le commissioni',v:r2(x.v+COMM*x.ms.length),c:['#2ABFB0','#1d6f67','#5B8DEF'][i%3],d:x.d}));
+  if(h.prel)LQ.push({n:'Vincenzo, da prelevare',v:h.prel,c:'#F5C842',d:''});
+  const av=r2(h.liq-LQ.reduce((a,x)=>a+x.v,0));
+  const riga=(d,w,s,v,b='')=>{const dt=d&&pd(d);return `<li><div class="tdd">${dt?`<span>${dt.getDate()}</span><small>${esc(mesi(dt))}</small>`:'<span>–</span>'}</div><div>${w}<small>${s}</small></div><span class="n">${v}</span>${b?`<div class="tba">${b}</div>`:''}</li>`};
+  const bt=(a,id,l)=>`<button class="xbtn" type="button" data-act="${a}" data-id="${esc(id)}">${l}</button>`;
+  $('tDo').innerHTML=nb(sc.map(x=>{
+    if(x.k==='prelievo')return riga('',esc(x.w),esc(x.s),E(x.v),bt('trPrel',x.id,'Segna prelevati')+bt('trNoPrel',x.id,'Non li prelevo'));
+    if(x.k==='acq')return riga(x.d,esc(x.w)+(x.d<o?' <span class="warn">· da confermare</span>':''),esc(x.s),E(x.v),bt('trDone',x.d,'Segna eseguito')+bt('trDel',x.d,'Elimina'));
+    let b=addDays(x.d,-1);while(!borsa(b))b=addDays(b,-1);const m=r2(x.v/2);
+    return (x===rt&&av<x.v?riga(b,'Bonifico per la rata',`entro questo giorno · ${E(m)} Vincenzo + ${E(r2(x.v-m))} Marta`,E(x.v)):'')+riga(x.d,esc(x.w),esc(x.s),E(x.v))}).join(''))||'<li style="display:block" class="mute">Niente in programma.</li>';
+  // ETF
+  $('tRate').innerHTML=rt?nb(`Rata <span class="n" style="color:var(--ink)">${E(rt.v)}</span> al mese, ${E(r2(rt.v/2))} a testa · prossima il ${esc(pd(rt.d).toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'}))}`):'nessuna rata attiva';
+  // stesse percentuali del riquadro Equilibrio: la somma degli ETF azionari dà proprio il peso delle azioni
+  const az=rows.filter(e=>!isCp(e)),av0=az.reduce((a,e)=>a+e.v,0),ex=az.map(e=>av0?e.v/av0*q.q[0]*10:0),fl=ex.map(Math.floor);let rs=Math.round(q.q[0]*10)-fl.reduce((a,x)=>a+x,0);
+  ex.map((x,i)=>[x-fl[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,Math.max(0,rs)).forEach(([,i])=>fl[i]++);
+  const qe=rows.map(e=>isCp(e)?q.q[e.blocco==='obbligazioni'?1:2]:fl[az.indexOf(e)]/10),ob=e=>(+e.peso||0)*(isCp(e)?20:80),sm=Math.max(60,...qe);
+  $('pdEtf').innerHTML=rows.map((e,i)=>{const p=rt&&rt.ps.find(x=>x.t===e.id);
+    return `<a class="te" href="#etf/${encodeURIComponent(e.id)}"><i style="background:${e.col}"></i><span><b>${esc(nomeE(e))}</b><small>${esc(e.id)}${p?' · rata € '+num(+p.importo,0):''}</small><small>${e.p==null?'attendo il prezzo':`<span class="ora">ora </span><span class="n">€ ${num(e.p,e.p<50?3:2)}</span> <span class="${cl(e.ch)}">${e.src!=='riferimento'?(e.ch>0?'+':e.ch<0?'−':'')+num(Math.abs(e.ch))+'%':''}</span>${e.src!=='tradegate'?' <span class="warn">'+(e.src==='ultimo'?'ultimo prezzo':'prezzo di riferimento')+'</span>':''}`}</small></span>
+     <span class="pw"><span class="n">${PQ(qe[i])}</span> <small>obiettivo ${num(ob(e),0)}%</small><span class="tbar"><i style="width:${(qe[i]/sm*100).toFixed(1)}%;background:${e.col}"></i><u style="left:${(ob(e)/sm*100).toFixed(1)}%"></u></span></span>
+     <span class="val n">${E(e.v)}<small class="${cl(e.pl)}">${esc(eur(e.pl))} · ${PCT(e.plp)}</small></span></a>`}).join('');
+  // liquidità
+  $('tLiq').textContent=E(h.liq);const LV=[...LQ,{n:av<0?'Mancano sul conto':LQ.length?'Avanzo':'Libera',v:Math.abs(av),c:av<0?'#E85454':'#6b6b72'}];
+  $('tLb').innerHTML=LV.map(x=>`<i style="flex:${x.v};background:${x.c}"></i>`).join('');
+  $('tLq').innerHTML=LV.map(x=>`<li><span class="n">${E(x.v)}</span><i style="background:${x.c}"></i>${esc(x.n)}</li>`).join('');
   projection(h);
-  // movimenti
-  const mv=[...S.tr.movimenti].sort((a,b)=>String(b.d).localeCompare(a.d)||String(b.ts).localeCompare(a.ts));
-  const CH={lump:'<span class="xchip ls">lump sum</span>',cambio:'<span class="xchip cl">cambio rata</span>',tranche:'<span class="xchip tr">tranche</span>',rata:'<span class="xchip">rata</span>'};
-  $('mv').innerHTML=(MV_ALL?mv:mv.slice(0,10)).map(m=>{const dt=pd(m.d);
-    const det=[m.t,m.q?num(+m.q,4)+' quote':'',m.p?'@ € '+num(+m.p,m.p<50?3:2):'',m.nota].filter(Boolean).join(' · ');
-    return `<li><div class="xdd" style="--c:${m.piano==='pc'?'var(--or)':'var(--te)'}"><b>${dt.getDate()}</b><small>${esc(mesi(dt))} ${String(dt.getFullYear()).slice(2)}</small></div><div class="w">${esc({pd:'Definitivo',pc:'Coppia'}[m.piano]||m.piano)}${CH[m.tipo]||''}${m.stato==='programmato'?'<span class="xchip pr">programmato</span>':''}<small>${esc(det)} · scritto da ${esc(m.autore||'—')}</small></div><div class="n">${m.tipo==='cambio'?'rata '+E(+m.importo,0):E(+m.importo)}</div></li>`}).join('')||'<li style="display:block" class="mute">Nessun movimento.</li>';
-  $('mvMore').innerHTML=mv.length>10?`<button class="xbtn" type="button" id="mvAll">${MV_ALL?'Mostra solo gli ultimi 10':'Mostra tutti ('+mv.length+')'}</button>`:'';
+  // movimenti: una riga per operazione, il dettaglio di ogni ETF si apre toccando
+  const gr=new Map();S.tr.movimenti.filter(m=>m.stato==='eseguito').forEach(m=>{const n=/^(\d+ª tranche)/.exec(m.nota||''),k=[m.d,m.tipo,m.tipo==='cambio'||m.tipo==='vendita'?(m.tipo==='vendita'?m.t:''):m.piano,m.tipo==='tranche'&&n?n[1]:''].join('|');gr.has(k)?gr.get(k).push(m):gr.set(k,[m])});
+  const G=[...gr.entries()].map(([k,ms])=>({k,ms,d:ms[0].d,ts:ms.map(m=>String(m.ts||'')).sort().pop()})).sort((a,b)=>String(b.d).localeCompare(a.d)||b.ts.localeCompare(a.ts));
+  const som=ms=>r2(ms.reduce((a,m)=>a+(+m.importo||0),0)),F=v=>'€ '+num(v,v<50?3:2);
+  $('mv').innerHTML=nb((MV_ALL?G:G.slice(0,8)).map(x=>{const t=x.ms[0].tipo,dt=pd(x.d),tot=som(x.ms);
+    const w=t==='rata'?'Rata mensile':t==='vendita'?'Venduto '+x.ms[0].t:t==='prelievo'?'Prelievo di Vincenzo':t==='spesa'?'Spesa con la carta':t==='cambio'?'Rate cambiate':t==='tranche'||t==='lump'?titTr(x.ms):t;
+    const s=t==='prelievo'?'dal conto Trade Republic':t==='spesa'?x.ms.map(m=>m.nota).join(' · '):t==='cambio'?x.ms.map(m=>m.t?(+m.importo?m.t+' € '+num(+m.importo,0):m.t+' fermato'):m.nota).join(' · '):x.ms.map(m=>m.t).join(' · ');
+    const v=t==='cambio'?E(tot,0)+' al mese':t==='vendita'?`<span class="pos">+${E(tot)}</span>`:t==='prelievo'||t==='spesa'?'−'+E(tot):E(tot);
+    return `<details data-k="${esc(x.k)}"${MVA.has(x.k)?' open':''}><summary><div class="tdd"><span>${dt.getDate()}</span><small>${esc(mesi(dt))} ${String(dt.getFullYear()).slice(2)}</small></div><div>${esc(w)}<small>${esc(s)}</small></div><span class="n">${v}</span></summary>
+     <div class="tmd">${x.ms.map(m=>`<div><span>${esc(m.t||w)}${+m.q?' · '+num(+m.q,6)+' quote a '+F(+m.p):''}<small>${esc([m.nota,'scritto da '+(m.autore||'—')].filter(Boolean).join(' · '))}</small></span><span class="n">${t==='cambio'?E(+m.importo,0):E(+m.importo)}</span></div>`).join('')}</div></details>`}).join(''))||'<p class="mute" style="margin:0">Nessun movimento.</p>';
+  $('mv').querySelectorAll('details').forEach(x=>x.ontoggle=()=>x.open?MVA.add(x.dataset.k):MVA.delete(x.dataset.k));
+  $('mvMore').innerHTML=G.length>8?`<button class="xbtn" type="button" id="mvAll">${MV_ALL?'Mostra solo gli ultimi 8':'Mostra tutti ('+G.length+')'}</button>`:'';
+  // archivio: ETF venduti per intero
+  $('tArc').innerHTML=S.tr.etf.filter(e=>!(+e.q>0)&&TRM().some(m=>m.t===e.id&&m.tipo==='vendita')).map(e=>{const mm=TRM().filter(m=>m.t===e.id),a=mm.filter(ACQ),s=mm.filter(m=>m.tipo==='vendita'),va=som(a),vs=som(s),k='arc'+e.id,ds=a.map(m=>m.d).sort();
+    return `<details class="tar" data-k="${esc(k)}"${MVA.has(k)?' open':''}><summary>Archivio: ${esc(e.id)}, venduto il ${esc(it(s.map(m=>m.d).sort().pop()))}</summary><div class="tkv" style="margin:0 0 12px"><span>Speso in ${a.length} acquisti dal ${esc(it(ds[0]))}</span><span class="n">${E(va)}</span><span>Incassato, tolte tasse e commissione</span><span class="n">${E(vs)}</span><span>Guadagno netto</span><span class="n ${cl(vs-va)}">${esc(eur(r2(vs-va)))}</span></div><a class="xbtn" style="display:inline-flex;align-items:center;color:inherit;text-decoration:none" href="#etf/${encodeURIComponent(e.id)}">Grafico e acquisti ›</a></details>`}).join('');
+  $('tArc').querySelectorAll('details').forEach(x=>x.ontoggle=()=>x.open?MVA.add(x.dataset.k):MVA.delete(x.dataset.k));
 }
 const SCEN=[{k:'Pessimistico',a:.04,b:.02,c:'#E85454'},{k:'Base',a:.07,b:.035,c:'#2ABFB0'},{k:'Ottimistico',a:.10,b:.05,c:'#F5C842'}];
 function proj(A0,C0,ve0,ra,rc,sc,anni){const ma=Math.pow(1+sc.a,1/12)-1,mc=Math.pow(1+sc.b,1/12)-1;let a=A0,c=C0,ve=ve0;const o=[{m:0,v:a+c,ve}];
   for(let m=1;m<=anni*12;m++){a=a*(1+ma)+ra;c=c*(1+mc)+rc;ve+=ra+rc;if(m%12===0){a*=.998;c*=.998}o.push({m,v:a+c,ve})}return o}
 function projection(h){
-  const mia=Q==='mia',f=e=>mia&&e.piano==='pc'?.5:1,rows=h.rows;
-  const prog=S.tr.movimenti.filter(m=>m.stato==='programmato'),pk=m=>(+m.importo||0)*(mia&&m.piano==='pc'?.5:1);
+  const rows=h.rows,prog=S.tr.movimenti.filter(m=>m.stato==='programmato'&&m.tipo!=='prelievo'),so=a=>a.reduce((s,m)=>s+(+m.importo||0),0);
   const isCpT=t=>{const e=S.tr.etf.find(x=>x.id===t);return e&&isCp(e)};
-  const A0=rows.filter(e=>!isCp(e)).reduce((s,e)=>s+e.v*f(e),0)+prog.filter(m=>!isCpT(m.t)).reduce((s,m)=>s+pk(m),0);
-  const C0=rows.filter(isCp).reduce((s,e)=>s+e.v*f(e),0)+prog.filter(m=>isCpT(m.t)).reduce((s,m)=>s+pk(m),0);
-  const ve0=rows.reduce((s,e)=>s+e.cost*f(e),0)+prog.reduce((s,m)=>s+pk(m),0);
-  const rg=regime();let ra=0,rc=0;pianiAt(rg).forEach(p=>{const k=(mia&&p.piano==='pc'?.5:1)*(+p.importo||0);if(isCpT(p.t))rc+=k;else ra+=k});
+  const A0=rows.filter(e=>!isCp(e)).reduce((s,e)=>s+e.v,0)+so(prog.filter(m=>!isCpT(m.t))),C0=rows.filter(isCp).reduce((s,e)=>s+e.v,0)+so(prog.filter(m=>isCpT(m.t)));
+  const ve0=h.cost+so(prog),rg=regime();let ra=0,rc=0;pianiAt(rg).forEach(p=>{if(isCpT(p.t))rc+=+p.importo||0;else ra+=+p.importo||0});
   const Sx=SCEN.map(sc=>({...sc,pts:proj(A0,C0,ve0,ra,rc,sc,YP)}));
   const box=$('pj');const [svg,W,Hh]=svgOf(box);const pl=50,pr=10,pt=10,pb=24,N=YP*12,max=Math.max(...Sx[2].pts.map(p=>p.v))*1.06;
   const X=m=>pl+(W-pl-pr)*m/N,Y=v=>pt+(Hh-pt-pb)*(1-v/max);
@@ -1439,11 +1470,10 @@ function projection(h){
     cu.setAttribute('x1',X(m));cu.setAttribute('x2',X(m));cu.style.display='';tip.style.display='block';tip.style.left=Math.max(90,Math.min(W-90,X(m)))+'px';
     const dt=new Date(y0,m0+m,1);tip.innerHTML=`<div class="mute">${esc(dt.toLocaleDateString('it-IT',{month:'long',year:'numeric'}))}</div>`+Sx.slice().reverse().map(s=>`<div><span style="color:${s.c}">●</span> ${s.k} <b>${E(s.pts[m].v,0)}</b></div>`).join('')+`<div class="mute">Versato <b>${E(Sx[0].pts[m].ve,0)}</b></div>`},()=>{tip.style.display='none';cu.style.display='none'});
   const p1=x=>num(x*100,1).replace(',0','');
-  $('sc').innerHTML=Sx.map(s=>{const fi=s.pts[N],gg=fi.v-fi.ve;return `<div class="xscc" style="--c:${s.c}"><h4><span>${s.k}</span><span>azioni ${p1(s.a)}% · contrappesi ${p1(s.b)}%</span></h4><div class="fin">${E(fi.v,0)}</div>
-    <dl><dt>Versato</dt><dd>${E(fi.ve,0)}</dd><dt>Guadagno</dt><dd class="${cl(gg)}">${esc(eur(Math.round(gg))).replace(',00','')}</dd><dt>Moltiplicatore</dt><dd>× ${num(fi.v/fi.ve,2)}</dd></dl></div>`}).join('');
-  $('hyp').innerHTML=`Rendimenti annui degli scenari del documento Portafoglio Definitivo, in linea con le medie storiche: l'azionario globale in euro ha reso circa l'8,5% l'anno dal 1992 e l'8,7% negli ultimi 20 anni, quindi il 7% del base è prudente; le obbligazioni globali oggi rendono circa il 4% a scadenza. Si parte da ${E(A0+C0,0)} (oggi${prog.length?' + programmato':''}), poi ${E(ra+rc,0)} al mese: azioni ${E(ra,0)}, contrappesi ${E(rc,0)}${mia?' (PAC Coppia: tua metà)':''}. Valori lordi con il bollo 0,20% l'anno: le tasse le calcola il broker. Non include il passaggio al 70/30 dal 2037.`;
+  $('sc').innerHTML=Sx.map(s=>{const fi=s.pts[N],gg=fi.v-fi.ve,ne=fi.v-Math.max(0,gg)*.26;return `<div class="xscc" style="--c:${s.c}"><h4><span>${s.k}</span><span>azioni ${p1(s.a)}% · contrappesi ${p1(s.b)}%</span></h4><div class="fin">${E(fi.v,0)}</div>
+    <dl><dt>Versato</dt><dd>${E(fi.ve,0)}</dd><dt>Guadagno</dt><dd class="${cl(gg)}">${esc(eur(Math.round(gg))).replace(',00','')}</dd><dt>Moltiplicatore</dt><dd>× ${num(fi.v/fi.ve,2)}</dd><dt>Netto dopo il 26%</dt><dd>${E(ne,0)}</dd><dt>Netto a testa</dt><dd>${E(ne/2,0)}</dd></dl></div>`}).join('');
+  $('hyp').innerHTML=nb(`Rendimenti annui degli scenari del documento Portafoglio Definitivo, in linea con le medie storiche: l'azionario globale in euro ha reso circa l'8,5% l'anno dal 1992 e l'8,7% negli ultimi 20 anni, quindi il 7% del base è prudente; le obbligazioni globali oggi rendono circa il 4% a scadenza. Si parte da ${E(A0+C0,0)} (oggi${prog.length?' + programmato':''}), poi ${E(ra+rc,0)} al mese: azioni ${E(ra,0)}, contrappesi ${E(rc,0)}. ${h.prel?'I '+E(h.prel,0)+' da prelevare non ci sono. ':''}Le cifre grandi e il grafico sono lordi, col bollo dello 0,20% l'anno; il netto toglie il 26% su tutto il guadagno, come se vendeste tutto alla fine. Sono ipotesi, non previsioni. Non include il passaggio al 70/30 dal 2037.`);
 }
-$('qSel').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;Q=b.dataset.q;HM=Q==='mia'?'mia':'tot';renderTR()});
 $('anni').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(!b)return;YP=+b.dataset.y;$('anni').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));projection(H())});
 document.addEventListener('click',e=>{if(e.target.closest('#mvAll')){MV_ALL=!MV_ALL;renderTR()}});
 function renderAvvisi(){const a=S.avvisi||[];$('avvisi').innerHTML=a.length?`<div class="avv" role="alert"><span class="ic">!</span><div><b>${a.length===1?'Qualcosa da controllare':a.length+' cose da controllare'}</b><ul>${a.map(x=>`<li>${esc(x.t)}</li>`).join('')}</ul></div></div>`:''}
@@ -1456,7 +1486,7 @@ const ETF_INFO={
   WSML:{y:'XETR:IUSN',tk:'IUSN',em:'iShares',idx:'MSCI World Small Cap',desc:'Piccole aziende dei paesi sviluppati.',rep:'Fisica (campionamento)',ter:0.35,ruolo:'Le piccole aziende, che crescono in modo diverso dalle grandi.'},
   VAGF:{y:'XETR:VAGF',tk:'VAGF',em:'Vanguard',idx:'Bloomberg Global Aggregate, coperto in euro',desc:'Obbligazioni governative e societarie di tutto il mondo, con il cambio coperto in euro.',rep:'Fisica (campionamento)',ter:0.08,ruolo:'Il contrappeso principale: frena le cadute delle azioni.'},
   ICOM:{y:'XETR:SXRS',tk:'SXRS',em:'iShares',idx:'Bloomberg Commodity',desc:'Materie prime tramite futures: energia, metalli, prodotti agricoli e bestiame.',rep:'Sintetica (swap)',ter:0.19,ruolo:'Il contrappeso contro l’inflazione.'},
-  VWCE:{y:'XETR:VWCE',tk:'VWCE',em:'Vanguard',idx:'FTSE All-World',desc:'Circa 3.800 aziende di paesi sviluppati ed emergenti.',rep:'Fisica (campionamento)',ter:0.14,ruolo:'Il PAC di coppia con Marta, metà a testa. La tua metà conta nei pesi 80/15/5.'}};
+  VWCE:{y:'XETR:VWCE',tk:'VWCE',em:'Vanguard',idx:'FTSE All-World',desc:'Circa 3.800 aziende di paesi sviluppati ed emergenti.',rep:'Fisica (campionamento)',ter:0.14,ruolo:'Il vecchio PAC di coppia con Marta, metà a testa. Chiuso il 28/12/2026.'}};
 let ET=null;
 async function fetchEtf(){const inf=ETF_INFO[ET.id];if(!inf||ET.busy||Date.now()-ET.at<120000)return;ET.busy=true;
   try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},credentials:'same-origin',
@@ -1483,7 +1513,7 @@ function renderEtf(){
   // piano di accumulo
   const pianiE=S.tr.piani.filter(p=>p.t===e.id).sort((a,b)=>String(a.dal).localeCompare(b.dal)),act=pianiAt(o,e.piano,e.id)[0],fut=pianiE.find(p=>p.dal>o);
   const mv=S.tr.movimenti.filter(m=>m.t===e.id).sort((a,b)=>String(b.d).localeCompare(a.d)||String(b.ts).localeCompare(a.ts));
-  const rate=mv.filter(m=>m.tipo==='rata'&&m.stato==='eseguito'),altri=mv.filter(m=>m.stato==='eseguito'&&m.tipo!=='rata'&&m.tipo!=='cambio');
+  const rate=mv.filter(m=>m.tipo==='rata'&&m.stato==='eseguito'),altri=mv.filter(m=>m.stato==='eseguito'&&m.tipo!=='rata'&&m.tipo!=='cambio'&&m.tipo!=='vendita');
   const nx=act?nextRata(act):fut?nextRata(fut):null,sm=a=>a.reduce((s,m)=>s+(+m.importo||0),0);
   let pianoH='<dl class="tl-kv">';
   if(act)pianoH+=`<dt>Rata</dt><dd>${E(+act.importo,0)} al mese${pc?' <small class="mute">metà a testa</small>':''}</dd><dt>Giorno</dt><dd>${esc(act.giorno)} del mese</dd>`;
@@ -1494,7 +1524,7 @@ function renderEtf(){
   pianoH+=`<dt>Rate eseguite</dt><dd>${rate.length} · ${E(sm(rate),0)}</dd><dt>Acquisti singoli</dt><dd>${altri.length} · ${E(sm(altri),0)}</dd></dl>
    <div class="xbtns"><button class="xbtn" type="button" data-act="trRata" data-id="${e.piano}">Cambia rata</button><button class="xbtn" type="button" data-act="trLump" data-id="${e.piano}">+ Lump sum</button></div>`;
   // movimenti
-  const CH={lump:'lump sum',tranche:'tranche',rata:'rata',cambio:'cambio rata'};
+  const CH={lump:'lump sum',tranche:'tranche',rata:'rata',cambio:'cambio rata',vendita:'vendita'};
   const mvH=mv.slice(0,ET.all?999:8).map(m=>`<div class="tl-ord"><span>${esc(it(m.d))} · ${esc(CH[m.tipo]||m.tipo)}<br><small>${m.q?num(+m.q,4)+' quote @ '+F(+m.p):esc(m.nota||'')}</small></span><span class="mono" style="text-align:right">${E(+m.importo)}${m.stato==='programmato'?'<br><span class="tl-pill v">programmato</span>':''}</span></div>`).join('')
     +(mv.length>8?`<div class="xbtns"><button class="xbtn" type="button" id="etAll">${ET.all?'Mostra solo gli ultimi 8':'Mostra tutti ('+mv.length+')'}</button></div>`:'')||'<p class="tl-txt" style="margin:0">Nessun movimento.</p>';
   // statistiche
@@ -1510,7 +1540,7 @@ function renderEtf(){
   box.innerHTML=`<a class="back" href="#tr">← Trade Republic</a>
    <section class="tl-head"><div class="tl-id"><div class="tl-av" style="background:${e.col}22;border-color:${e.col}66;color:${e.col}"><span>${esc(e.id)}</span></div>
      <div><h1>${esc(e.nome)}</h1><small>${esc(e.id)} · ${esc(inf.em)} · Xetra ${esc(inf.tk)} · EUR · accumulazione</small>
-     <span class="tl-chip in">● ${pc?'PAC Coppia · 50/50 con Marta':'Portafoglio Definitivo · obiettivo '+num((+e.peso||0)*100,0)+'% '+(isCp(e)?'dei contrappesi':'delle azioni del Definitivo')}</span></div></div>
+     <span class="tl-chip in">● ${pc?'Vecchio PAC VWCE · 50/50 con Marta':'Portafoglio Definitivo · obiettivo '+num((+e.peso||0)*100,0)+'% '+(isCp(e)?'dei contrappesi':'delle azioni del Definitivo')}</span></div></div>
      <div class="tl-px"><div class="now">${now==null?'…':esc(F(now))}</div><div class="ch">${chp==null?'':`<span class="${chp<0?'neg':'pos'}">${chE<0?'−':'+'}${num(Math.abs(chE),now<50?3:2)} (${PCT(chp)})</span>`}</div>
      <small>Tradegate${S.pxTrAt?' · aggiornato alle '+S.pxTrAt.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}):''} · tempo reale${e.src!=='tradegate'?' · <span class="warn">prezzo '+(e.src==='ultimo'?'ultimo noto':'di riferimento')+'</span>':''}</small></div></section>
    <div class="tl-grid"><div class="tl-col">
@@ -1534,13 +1564,13 @@ function drawEtf(e,now){
   if(!r){box.querySelector('svg').innerHTML='';box.insertAdjacentHTML('beforeend',`<p class="msg">${ET.err&&!ET.busy?'Grafico non disponibile in questo momento: riprovo tra poco.':'Carico il grafico…'}</p>`);return}
   const s=r.s,F=v=>'€ '+num(v,v<50?3:2),lines=[{v:+e.pmc,c:'#2ABFB0',n:'Tuo prezzo medio '+F(+e.pmc)}];
   const marks=[];if(ET.per!=='1G'){const idx={get:d=>nearIdx(s,d)};
-    S.tr.movimenti.filter(m=>m.t===e.id&&m.stato==='eseguito'&&m.tipo!=='cambio').forEach(m=>{const i=idx.get(dayN(m.d));if(i!=null)marks.push({i,v:+m.p||s[i].y,c:m.tipo==='rata'?'#F15BB5':'#F5C842'})})}
+    S.tr.movimenti.filter(m=>m.t===e.id&&m.stato==='eseguito'&&m.tipo!=='cambio').forEach(m=>{const i=idx.get(dayN(m.d));if(i!=null)marks.push({i,v:+m.p||s[i].y,c:m.tipo==='rata'?'#F15BB5':m.tipo==='vendita'?'#E85454':'#F5C842'})})}
   const ln=lines;
   const fuori=lineChart(box,s,{id:'et',base:r.base,showBase:ET.per==='1G',lines:ln,marks,fy:v=>num(v,v<50?3:2),ft:F});
   const last=s[s.length-1].y,v=(last/r.base-1)*100;
   $('etVar').innerHTML=`<span class="${v<0?'neg':'pos'}">${PCT(v)}</span>`;$('etMx').textContent=num(Math.max(...s.map(x=>x.y)),last<50?3:2);$('etMn').textContent=num(Math.min(...s.map(x=>x.y)),last<50?3:2);
   $('etLeg').innerHTML=ln.map(l=>`<span><i style="border-color:${l.c}"></i>${esc(l.n)}${fuori.includes(l)?' (fuori scala)':''}</span>`).join('')
-    +(marks.some(m=>m.c==='#F15BB5')?'<span><i class="d" style="background:#F15BB5"></i>Rata del piano</span>':'')+(marks.some(m=>m.c==='#F5C842')?'<span><i class="d" style="background:#F5C842"></i>Acquisto singolo</span>':'')
+    +(marks.some(m=>m.c==='#F15BB5')?'<span><i class="d" style="background:#F15BB5"></i>Rata del piano</span>':'')+(marks.some(m=>m.c==='#F5C842')?'<span><i class="d" style="background:#F5C842"></i>Acquisto singolo</span>':'')+(marks.some(m=>m.c==='#E85454')?'<span><i class="d" style="background:#E85454"></i>Vendita</span>':'')
     +(ET.per==='1G'?'<span><i style="border-color:rgba(255,255,255,.4);border-top-style:dotted"></i>Chiusura precedente</span>':'');
 }
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-ep]');if(b&&ET){ET.per=b.dataset.ep;document.querySelectorAll('#etTabs button').forEach(x=>x.classList.toggle('on',x===b));const e=trRows().find(x=>x.id===ET.id);e&&drawEtf(e,e.p);return}
@@ -1618,53 +1648,61 @@ const stripId=o=>{const{id,...r}=o;return r};
 /* ---------- azioni Trade Republic (le stesse che fa il progetto Portafoglio Definitivo) ---------- */
 const etfOf=t=>S.tr.etf.find(x=>x.id===t);
 const nowIso=()=>new Date().toISOString();
-function compra(e,imp,comm,p){ // aggiorna quote e prezzo medio dell'ETF dopo un acquisto
-  const q=Math.round((imp-comm)/p*1e6)/1e6,nq=Math.round(((+e.q||0)+q)*1e6)/1e6,npmc=Math.round((((+e.pmc||0)*(+e.q||0))+imp)/nq*1e4)/1e4;
-  e.q=nq;e.pmc=npmc;return q}
+// speso = quanto esce dal conto, commissione compresa. Con le quote vere (qv) il conto è esatto al centesimo e il prezzo viene da lì.
+function compra(e,speso,comm,p,qv){
+  const q=qv>0?qv:Math.floor((speso-comm)/p*1e6)/1e6,px=qv>0?Math.round((speso-comm)/qv*1e4)/1e4:p,nq=Math.round(((+e.q||0)+q)*1e6)/1e6,npmc=Math.round((((+e.pmc||0)*(+e.q||0))+speso)/nq*1e4)/1e4;
+  e.q=nq;e.pmc=npmc;return {q,p:px}}
 Object.assign(A,{
  trLump(piano){
   const etf=S.tr.etf.filter(e=>e.piano===piano),liq=r2(contoTR().liquidita);
   const w=e=>piano==='pc'?1/etf.length:(isCp(e)?.2:.8)*(+e.peso||0);
   const rows=[];for(let i=0;i<etf.length;i+=2)rows.push(etf.slice(i,i+2).map(e=>({k:'a_'+e.id,l:e.id+' €',type:'number',v:''})));
-  openDlg('Lump sum · '+PIANO[piano],piano==='pd'?'Scrivi il totale: lo divido per arrivare all\'80/15/5 (azioni 65/20/15, contrappesi 75/25). Puoi cambiare ogni importo.':'Va tutto su VWCE, metà a testa con Marta.',
+  openDlg('Acquisto · '+PIANO[piano],'Scrivi il totale: lo divido per arrivare all\'80/15/5 (azioni 65/20/15, contrappesi 75/25). Puoi cambiare ogni importo. Sono gli importi che scrivi su Trade Republic: la commissione si aggiunge.',
    [[{k:'tot',l:'Totale €',type:'number'},{k:'d',l:'Data',type:'date',v:ymd(today)}],
     [{k:'stato',l:'Stato',type:'select',v:'eseguito',opts:[['eseguito','Già eseguito'],['programmato','Programmato']]},{k:'fonte',l:'Pagato con',type:'select',v:'liq',opts:[['liq','Liquidità Trade Republic (€ '+num(liq)+')'],['bon','Bonifico nuovo']]}],
     ...(piano==='pd'?rows:[]),[{k:'comm',l:'Commissione per ordine €',type:'number',v:1}]],async()=>{
    const d=val('d')||ymd(today),stato=val('stato'),fonte=val('fonte'),comm=nv('comm')??1;
    const imp=piano==='pd'?etf.map(e=>({e,v:r2(nv('a_'+e.id)||0)})).filter(x=>x.v>0):[{e:etf[0],v:r2(nv('tot')||0)}];
-   const tot=r2(imp.reduce((a,x)=>a+x.v,0));if(!(tot>0))return 'Scrivi gli importi.';
+   const tot=r2(imp.reduce((a,x)=>a+x.v+(stato==='eseguito'?comm:0),0));if(!imp.length||!(tot>0))return 'Scrivi gli importi.';
    if(fonte==='liq'&&stato==='eseguito'&&tot>liq+0.005)return 'La liquidità Trade Republic è € '+num(liq)+': non basta.';
    if(stato==='eseguito'&&imp.some(x=>!trPrice(x.e.id)))return 'Manca il prezzo di un ETF: riprova tra un minuto.';
    const nota=(fonte==='liq'?'dalla liquidità Trade Republic':'con bonifico')+(piano==='pc'?' · € '+num(tot/2)+' + € '+num(tot/2):'');
-   for(const x of imp){const id='m'+d.replace(/-/g,'')+'-'+x.e.id.toLowerCase()+'-'+uid().slice(0,4);let q='',p='';
-     if(stato==='eseguito'){p=trPrice(x.e.id);q=compra(x.e,x.v,comm,p);await putT('etf',x.e.id,x.e)}
-     await putT('movimenti',id,{d,piano,tipo:'lump',t:x.e.id,importo:x.v,q,p,stato,autore:'Vincenzo',nota:nota+(stato==='eseguito'?' · prezzo Tradegate alla registrazione · commissione € '+num(comm):''),ts:nowIso()})}
+   for(const x of imp){const id='m'+d.replace(/-/g,'')+'-'+x.e.id.toLowerCase()+'-'+uid().slice(0,4);let q='',p='',sp=x.v;
+     if(stato==='eseguito'){p=trPrice(x.e.id);sp=r2(x.v+comm);q=compra(x.e,sp,comm,p).q;await putT('etf',x.e.id,x.e)}
+     await putT('movimenti',id,{d,piano,tipo:'lump',t:x.e.id,importo:sp,q,p,stato,autore:'Vincenzo',nota:nota+(stato==='eseguito'?' · stima, da riallineare: prezzo Tradegate alla registrazione · commissione € '+num(comm):''),ts:nowIso()})}
    if(stato==='eseguito'&&fonte==='liq')await putT('conto','main',{...contoTR(),liquidita:r2(liq-tot),data:ymd(today)});
-   toast(stato==='eseguito'?'Lump sum registrato: '+E(tot):'Lump sum programmato per il '+it(d),null,'ok')});
+   toast(stato==='eseguito'?'Acquisto registrato: '+E(tot):'Acquisto programmato per il '+it(d),null,'ok')});
   if(piano==='pd'){const t=$('f_tot');t&&t.addEventListener('input',()=>{const v=parseFloat(t.value.replace(',','.'))||0;let left=r2(v);
     etf.forEach((e,i)=>{const el=$('f_a_'+e.id);if(!el)return;const a=i===etf.length-1?left:r2(Math.round(v*w(e)));left=r2(left-a);el.value=a?String(a):''})})}},
  trDone(d){
-  const ms=S.tr.movimenti.filter(m=>m.stato==='programmato'&&m.d===d),liq=r2(contoTR().liquidita);if(!ms.length)return;
-  const daLiq=/liquidit/i.test(ms[0].nota);
-  const rows=[];for(let i=0;i<ms.length;i+=2)rows.push(ms.slice(i,i+2).map(m=>({k:'p_'+m.id,l:'Prezzo '+m.t+' (€ '+num(+m.importo,0)+')',type:'number',v:trPrice(m.t)?String(trPrice(m.t)):''})));
-  openDlg('Eseguito · '+dmy(d),'Controlla i prezzi con Trade Republic: le quote si calcolano da importo, commissione e prezzo.',
+  const ms=S.tr.movimenti.filter(m=>m.stato==='programmato'&&m.d===d&&m.tipo!=='prelievo'),liq=r2(contoTR().liquidita);if(!ms.length)return;
+  const tuttoP=r2(ms.reduce((a,m)=>a+(+m.importo||0),0)),daLiq=/liquidit|reinvest/i.test(ms[0].nota)||tuttoP+ms.length<=liq;
+  const rows=ms.map(m=>[{k:'s_'+m.id,l:'Addebito '+m.t+' €',type:'number',v:(+m.importo+1).toFixed(2)},{k:'q_'+m.id,l:'Quote '+m.t,type:'number',v:''}]);
+  openDlg('Eseguito · '+dmy(d),'Copia da Trade Republic l’addebito (Profilo, Transazioni) e le quote comprate: così il conto torna al centesimo. Se lasci vuote le quote le calcolo dal prezzo di adesso, ma è una stima.',
    [[{k:'ed',l:'Eseguito il',type:'date',v:d<=ymd(today)?d:ymd(today)},{k:'comm',l:'Commissione per ordine €',type:'number',v:1}],
     [{k:'fonte',l:'Pagato con',type:'select',v:daLiq?'liq':'bon',opts:[['liq','Liquidità Trade Republic (€ '+num(liq)+')'],['bon','Bonifico nuovo']]}],...rows],async()=>{
-   const comm=nv('comm')??1,ed=val('ed')||d,fonte=val('fonte'),tot=r2(ms.reduce((a,m)=>a+(+m.importo||0),0));
-   if(ms.some(m=>!(nv('p_'+m.id)>0)))return 'Scrivi tutti i prezzi.';
+   const comm=nv('comm')??1,ed=val('ed')||d,fonte=val('fonte'),tot=r2(ms.reduce((a,m)=>a+(nv('s_'+m.id)||0),0));
+   if(ms.some(m=>!(nv('s_'+m.id)>comm)))return 'Scrivi tutti gli addebiti.';if(ms.some(m=>!(nv('q_'+m.id)>0)&&!trPrice(m.t)))return 'Manca il prezzo di un ETF: scrivi le quote.';
    if(fonte==='liq'&&tot>liq+0.005)return 'La liquidità Trade Republic è € '+num(liq)+': non basta.';
-   for(const m of ms){const e=etfOf(m.t),p=nv('p_'+m.id);let q='';if(e){q=compra(e,+m.importo,comm,p);await putT('etf',e.id,e)}
-     await putT('movimenti',m.id,{...m,d:ed,q,p,stato:'eseguito',nota:(m.nota||'')+' · confermato da Vincenzo · commissione € '+num(comm),ts:nowIso()})}
+   for(const m of ms){const e=etfOf(m.t),qv=nv('q_'+m.id),sp=r2(nv('s_'+m.id));let q='',p='';if(e){const f=compra(e,sp,comm,trPrice(m.t),qv);q=f.q;p=f.p;await putT('etf',e.id,e)}
+     await putT('movimenti',m.id,{...m,d:ed,importo:sp,q,p,stato:'eseguito',nota:(m.nota||'')+' · confermato da Vincenzo'+(qv>0?'':' · quote stimate, da riallineare')+' · commissione € '+num(comm),ts:nowIso()})}
    if(fonte==='liq')await putT('conto','main',{...contoTR(),liquidita:r2(liq-tot),data:ymd(today)});
    toast('Segnato come eseguito: '+E(tot),null,'ok')})},
- trDel(d){const ms=S.tr.movimenti.filter(m=>m.stato==='programmato'&&m.d===d);ms.forEach(m=>delT('movimenti',m.id));
+ trPrel(id){const m=S.tr.movimenti.find(x=>x.id===id),liq=r2(contoTR().liquidita);if(!m)return;
+  openDlg('Prelievo di Vincenzo','Segnalo quando il bonifico è uscito da Trade Republic. Se ne prelevi solo una parte, il resto torna nella coppia.',
+   [[{k:'imp',l:'Importo prelevato €',type:'number',v:String(+m.importo||0)},{k:'ed',l:'Data',type:'date',v:ymd(today)}]],async()=>{
+   const v=r2(nv('imp')||0);if(!(v>0))return 'Scrivi un importo valido.';if(v>liq+.005)return 'La liquidità Trade Republic è € '+num(liq)+': non basta.';
+   await putT('movimenti',m.id,{...m,d:val('ed')||ymd(today),importo:v,stato:'eseguito',nota:(m.nota||'')+' · confermato da Vincenzo',ts:nowIso()});
+   await putT('conto','main',{...contoTR(),liquidita:r2(liq-v),data:ymd(today)});toast('Prelievo segnato: '+E(v),null,'ok')})},
+ trNoPrel(id){const m=S.tr.movimenti.find(x=>x.id===id);if(!m)return;delT('movimenti',m.id);toast('Prelievo tolto: i '+E(+m.importo,0)+' tornano nella coppia',()=>putT('movimenti',m.id,m))},
+ trDel(d){const ms=S.tr.movimenti.filter(m=>m.stato==='programmato'&&m.d===d&&m.tipo!=='prelievo');ms.forEach(m=>delT('movimenti',m.id));
   toast('Programmato del '+it(d)+' eliminato',()=>{ms.forEach(m=>putT('movimenti',m.id,m))})},
  trRata(piano){
   const o=ymd(today),ts=[...new Set(S.tr.piani.filter(p=>p.piano===piano&&(!p.al||p.al>=o)).map(p=>p.t))];
   const g=giornoPiano(piano),nx=(()=>{const [y,m]=o.split('-').map(Number);for(let k=0;k<3;k++){const yy=y+Math.floor((m-1+k)/12),mm=(m-1+k)%12+1,d=dataRata(yy,mm,g);if(d>o)return ymd(new Date(yy,mm-1,g))}return o})();
   const cur=t=>{const a=pianiAt(nx,piano,t)[0]||S.tr.piani.filter(p=>p.piano===piano&&p.t===t&&p.dal>nx).sort((a,b)=>a.dal.localeCompare(b.dal))[0];return a?+a.importo:0};
   const rows=[];for(let i=0;i<ts.length;i+=2)rows.push(ts.slice(i,i+2).map(t=>({k:'r_'+t,l:t+' € al mese',type:'number',v:cur(t)})));
-  openDlg('Cambia rata · '+PIANO[piano],(piano==='pc'?'Importo totale del PAC Coppia (metà a testa con Marta). ':'')+'Vale dalla rata scelta in poi: le rate passate restano com\'erano. Con 0 il piano si ferma.',
+  openDlg('Cambia rata · '+PIANO[piano],'Importi interi, metà a testa con Marta. Vale dalla rata scelta in poi: le rate passate restano com\'erano. Con 0 il piano si ferma.',
    [[{k:'dal',l:'Valida dalla rata del',type:'date',v:nx}],...rows],async()=>{
    const dal=val('dal');if(!dal)return 'Scegli la data.';const prima=pianiAt(dal,piano).reduce((a,p)=>a+(+p.importo||0),0);let cambi=0;
    for(const t of ts){const nuovo=nv('r_'+t);if(nuovo==null||nuovo<0)return 'Controlla gli importi.';
